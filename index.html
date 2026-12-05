@@ -22,14 +22,46 @@
 <meta name="twitter:description" content="Do edital ao contrato, com você. Responda em 2 minutos.">
 <meta name="twitter:image" content="https://cjlicita.github.io/capa.png">
 <style>
-html,body{margin:0;height:100%;background:#14213D}
+html,body{margin:0;background:#14213D}
+html{scroll-behavior:smooth}
 iframe{display:block;border:0;width:100%;height:100vh;height:100dvh}
+/* apresentação em vídeo antes do questionário */
+.intro{color:#F7F5EF;font-family:system-ui,"Segoe UI",Arial,sans-serif;padding:44px 20px 52px;
+  background:radial-gradient(ellipse at 50% 0%,#1d2d52 0%,#14213D 60%)}
+.intro .in{max-width:1040px;margin:0 auto}
+.intro .k{font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;text-transform:uppercase;color:#E9A23B}
+.intro h1{font-size:clamp(26px,4.2vw,44px);line-height:1.08;letter-spacing:-1px;margin:14px 0 10px;font-weight:800}
+.intro p{margin:0 0 26px;color:#c9cbd3;font-size:clamp(15px,1.8vw,18px);max-width:640px;line-height:1.45}
+.intro .v{position:relative;border-radius:18px;overflow:hidden;background:#000;
+  box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
+.intro video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.intro .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
+.intro .b{display:inline-flex;align-items:center;gap:10px;background:#E9A23B;color:#14213D;text-decoration:none;
+  font-weight:800;font-size:17px;padding:15px 26px;border-radius:999px;transition:transform .15s}
+.intro .b:hover{transform:translateY(-2px)}
+.intro .s{color:#9ea3b3;font-size:14px}
 .alt{position:fixed;left:0;right:0;bottom:0;text-align:center;padding:10px;background:#14213D;color:#F7F5EF;font:14px/1.4 system-ui,Arial,sans-serif;display:none}
 .alt a{color:#E9A23B}
 noscript .alt{display:block}
 </style>
 </head>
 <body>
+<section class="intro">
+  <div class="in">
+    <div class="k">Cj Licita · 38 segundos</div>
+    <h1>Antes de começar, conheça a gente.</h1>
+    <p>Como o Radar lê os editais, filtra o que é do seu ramo e chega na sua caixa toda segunda e quinta.</p>
+    <div class="v">
+      <video controls playsinline preload="metadata" poster="sobre-nos.jpg">
+        <source src="sobre-nos.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="cta">
+      <a class="b" href="#f">Responder o questionário&nbsp;↓</a>
+      <span class="s">Leva 2 minutos. A gente monta o seu radar sob medida.</span>
+    </div>
+  </div>
+</section>
 <iframe id="f" title="Questionário do Radar de Licitações" src="https://script.google.com/macros/s/AKfycbwRPw1ueIs7tqE2ohBrAYz5EsTZPkE-phHAl1niXFksoEffb0HBREEV8TqEsuekksC12A/exec"></iframe>
 <noscript><div class="alt">Para responder, <a href="https://script.google.com/macros/s/AKfycbwRPw1ueIs7tqE2ohBrAYz5EsTZPkE-phHAl1niXFksoEffb0HBREEV8TqEsuekksC12A/exec">abra o questionário</a>.</div></noscript>
 </body>
