@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cj Licita · Conte o que a sua empresa quer disputar</title>
-<meta name="description" content="Do edital ao contrato, com você. Responda em 2 minutos e montamos o seu Radar de Licitações sob medida.">
+<meta name="description" content="Do edital ao contrato, com você. Responda em 4 minutos e receba uma amostra grátis com licitações abertas do seu perfil.">
 <meta name="theme-color" content="#14213D">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%23E9A23B'/%3E%3Cpath d='M152.4 92.7A58 58 0 1 0 152.4 167.3' fill='none' stroke='%2314213D' stroke-width='24' stroke-linecap='round'/%3E%3Ccircle cx='108' cy='130' r='8' fill='%2314213D'/%3E%3Cpath d='M192 104V166Q192 198 164 198' fill='none' stroke='%2314213D' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='192' cy='66' r='13' fill='%2314213D'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cj Licita">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Cj Licita · Conte o que a sua empresa quer disputar">
-<meta property="og:description" content="Do edital ao contrato, com você. Responda em 2 minutos e montamos o seu Radar de Licitações sob medida.">
+<meta property="og:description" content="Do edital ao contrato, com você. Responda em 4 minutos e receba uma amostra grátis com licitações abertas do seu perfil.">
 <meta property="og:image" content="https://cjlicita.github.io/capa.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,6 @@
 <style>
 html,body{margin:0;background:#14213D}
 html{scroll-behavior:smooth}
-iframe{display:block;border:0;width:100%;height:100vh;height:100dvh}
 /* apresentação em vídeo antes do questionário */
 .intro{color:#F7F5EF;font-family:system-ui,"Segoe UI",Arial,sans-serif;padding:44px 20px 52px;
   background:radial-gradient(ellipse at 50% 0%,#1d2d52 0%,#14213D 60%)}
@@ -43,7 +42,12 @@ iframe{display:block;border:0;width:100%;height:100vh;height:100dvh}
 .alt{position:fixed;left:0;right:0;bottom:0;text-align:center;padding:10px;background:#14213D;color:#F7F5EF;font:14px/1.4 system-ui,Arial,sans-serif;display:none}
 .alt a{color:#E9A23B}
 noscript .alt{display:block}
+.rod{background:#14213D;color:#9aa3b8;font:13px/1.5 system-ui,Arial,sans-serif;text-align:center;padding:22px}
+.rod a{color:#E9A23B}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="q.css?v=2">
 </head>
 <body>
 <section class="intro">
@@ -58,11 +62,189 @@ noscript .alt{display:block}
     </div>
     <div class="cta">
       <a class="b" href="#f">Responder o questionário&nbsp;↓</a>
-      <span class="s">Leva 2 minutos. A gente monta o seu radar sob medida.</span>
+      <span class="s">Leva 4 minutos. Você recebe uma amostra grátis no e-mail.</span>
     </div>
   </div>
 </section>
-<iframe id="f" title="Questionário do Radar de Licitações" src="https://script.google.com/macros/s/AKfycbwRPw1ueIs7tqE2ohBrAYz5EsTZPkE-phHAl1niXFksoEffb0HBREEV8TqEsuekksC12A/exec"></iframe>
-<noscript><div class="alt">Para responder, <a href="https://script.google.com/macros/s/AKfycbwRPw1ueIs7tqE2ohBrAYz5EsTZPkE-phHAl1niXFksoEffb0HBREEV8TqEsuekksC12A/exec">abra o questionário</a>.</div></noscript>
+<section class="q" id="f" aria-label="Questionário do Radar de Licitações">
+<div class="barra" id="barra"><div class="in"><span class="bt">Monte o seu Radar</span>
+  <div class="trilho"><i id="prog"></i></div><span class="pc mono" id="pct">0%</span></div></div>
+
+<div class="qin">
+<form id="form" novalidate>
+<div class="hp" aria-hidden="true"><label>Não preencha<input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
+
+<header class="qtopo">
+  <span class="k">Questionário · 4 minutos</span>
+  <h2>Conte o que a sua empresa quer disputar.</h2>
+  <ol class="passos">
+    <li><b>1</b><span>Você responde</span></li>
+    <li><b>2</b><span>Em poucas horas chega no seu e-mail uma <em>amostra grátis</em> com licitações abertas do seu perfil</span></li>
+    <li><b>3</b><span>A gente conversa e monta o seu Radar</span></li>
+  </ol>
+</header>
+
+<!-- 1 -->
+<section class="bloco" data-n="01">
+  <h3>A empresa</h3>
+  <p class="sub">Comece pelo CNPJ: buscamos os dados públicos da Receita e preenchemos o que der.</p>
+  <div class="cnpj">
+    <label class="c">CNPJ<input type="text" id="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00" autocomplete="off"></label>
+    <button type="button" class="btn" id="cnpjBusca">Buscar dados</button>
+  </div>
+  <div class="ficha" id="ficha" hidden></div>
+  <div class="grade">
+    <label class="c">Nome da empresa *<input type="text" id="empresa" autocomplete="organization"></label>
+    <label class="c">Porte<select id="porte"><option value="">Selecione</option><option>MEI</option><option>ME</option><option>EPP</option><option>Médio ou grande</option></select></label>
+    <label class="c">Seu nome *<input type="text" id="responsavel" autocomplete="name"></label>
+    <label class="c">WhatsApp *<input type="tel" id="whatsapp" autocomplete="tel" placeholder="(11) 90000-0000"></label>
+    <label class="c full">E-mail para receber o Radar e a amostra *<input type="email" id="email" autocomplete="email" placeholder="voce@empresa.com.br"></label>
+  </div>
+  <label class="c" style="margin-top:14px">Atividades (CNAEs)<small>Vem do CNPJ. Pode completar ou corrigir.</small><textarea id="cnaes" rows="2" placeholder="Ex.: 4313-4/00 Obras de terraplenagem; 4211-1/01 Construção de rodovias"></textarea></label>
+</section>
+
+<!-- 2 -->
+<section class="bloco" data-n="02">
+  <h3>O que o Radar deve procurar</h3>
+  <p class="sub">Escolha o ramo e marque as especialidades. É isso que dá nota a cada edital.</p>
+  <div class="ramos" role="radiogroup" aria-label="Ramo principal">
+    <label class="ramo"><input type="radio" name="ramo" value="Obras e engenharia" checked>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36M10 40V22l14-10 14 10v18M18 40V28h12v12"/></svg>
+      <b>Obras e engenharia</b><small>pavimentação, edificações, saneamento</small></label>
+    <label class="ramo"><input type="radio" name="ramo" value="Instalações elétricas e iluminação pública">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 4 12 28h12l-2 16 14-24H24z"/></svg>
+      <b>Elétrica e iluminação</b><small>iluminação pública, subestações, solar</small></label>
+    <label class="ramo"><input type="radio" name="ramo" value="Limpeza e conservação">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 4v18M22 22h16l4 22H18zM26 34v10M34 34v10"/></svg>
+      <b>Limpeza e facilities</b><small>conservação, portaria, mão de obra</small></label>
+    <label class="ramo"><input type="radio" name="ramo" value="outro">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="18"/><path d="M24 14v20M14 24h20"/></svg>
+      <b>Outro ramo</b><small>materiais, TI, saúde, veículos...</small></label>
+  </div>
+  <label class="c" id="outroRamoBox" hidden style="margin-top:14px">Qual ramo?
+    <select id="outroRamo">
+      <optgroup label="Veículos, máquinas e locações"><option>Peças automotivas, pneus e manutenção de veículos</option><option>Locação de veículos</option><option>Combustíveis e lubrificantes</option><option>Locação de máquinas e equipamentos</option></optgroup>
+      <optgroup label="Materiais"><option>Material de construção</option><option>Material elétrico</option><option>Material de escritório e papelaria</option><option>Mobiliário e equipamentos de escritório</option><option>Uniformes e EPIs</option></optgroup>
+      <optgroup label="Serviços"><option>Coleta de resíduos</option><option>Vigilância e segurança</option><option>Jardinagem e paisagismo</option><option>Eventos e estrutura</option><option>Transporte e logística</option><option>Treinamento e consultoria</option></optgroup>
+      <optgroup label="Tecnologia, saúde e alimentação"><option>Informática, TI e telecomunicações</option><option>Medicamentos e material hospitalar</option><option>Equipamentos médicos e laboratoriais</option><option>Gêneros alimentícios e merenda</option></optgroup>
+      <optgroup label="Outro"><option>Outro (conte nas observações)</option></optgroup>
+    </select></label>
+  <div class="esp"><span class="lab">Especialidades <small>marque quantas quiser</small></span><div class="pills" id="esp"></div></div>
+  <div class="grade" style="margin-top:16px">
+    <div class="c">Outras palavras do que a empresa faz<small>Digite e tecle Enter. Ex.: CBUQ, muro de contenção</small><div class="tags" data-t="faz"><input type="text" placeholder="adicionar..."></div></div>
+    <div class="c">O que a empresa NÃO faz<small>O Radar descarta editais com estas palavras</small><div class="tags" data-t="nao_faz"><input type="text" placeholder="Ex.: projeto, fornecimento de asfalto"></div></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="bloco" data-n="03">
+  <h3>Onde e de que tamanho</h3>
+  <p class="sub">Toque nos estados onde a empresa quer trabalhar, ou numa região inteira.</p>
+  <div class="regioes" id="regioes"></div>
+  <div class="ufs" id="ufs" role="group" aria-label="Estados"></div>
+  <p class="nota" id="ufNota"></p>
+  <div class="c" style="margin-top:14px">Alguma cidade em especial? <small>Opcional. A busca segue no estado todo; essas cidades a gente olha com mais atenção. Ex.: Niterói, São Gonçalo</small><div class="tags" data-t="cidades"><input type="text" placeholder="adicionar cidade..."></div></div>
+  <div class="lab" style="margin-top:20px">Tamanho das licitações</div>
+  <div class="pills" id="faixas"></div>
+  <div class="grade" style="margin-top:12px">
+    <label class="c">Valor mínimo<input type="text" id="vmin" class="rs" inputmode="numeric" placeholder="R$ 30.000"></label>
+    <label class="c">Valor máximo<input type="text" id="vmax" class="rs" inputmode="numeric" placeholder="R$ 3.000.000"></label>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="bloco" data-n="04">
+  <h3>O que a empresa aguenta</h3>
+  <p class="sub">Muitos editais exigem capital social ou patrimônio líquido de até 10% do valor. Com isso o Radar avisa antes de você perder tempo.</p>
+  <div class="grade">
+    <label class="c">Capital social<small>Vem do CNPJ</small><input type="text" id="capital" class="rs" inputmode="numeric" placeholder="R$ 100.000"></label>
+    <label class="c">Patrimônio líquido<small>Do último balanço, se souber</small><input type="text" id="patrimonio" class="rs" inputmode="numeric" placeholder="R$ 250.000"></label>
+  </div>
+  <div class="teto" id="teto" hidden></div>
+  <div class="c" style="margin-top:16px">Tem atestado de quê?<small>Obras ou serviços que a empresa já fez e consegue comprovar</small><div class="tags" data-t="atestados_tipos"><input type="text" placeholder="Ex.: pavimentação 5.000 m²"></div></div>
+  <details class="opc"><summary>Mais detalhes (opcional, 1 minuto)</summary>
+    <div class="grade" style="margin-top:12px">
+      <label class="c">Faturamento anual<select id="fat"><option value="">Prefiro não informar</option><option>Até R$ 360 mil</option><option>R$ 360 mil a R$ 4,8 milhões</option><option>R$ 4,8 a R$ 20 milhões</option><option>Acima de R$ 20 milhões</option></select></label>
+      <label class="c">Balanço do último exercício<select id="bal"><option value="">Não sei</option><option>Tenho, em dia</option><option>Tenho, desatualizado</option><option>Não tenho</option></select></label>
+      <label class="c">Responsável técnico (CREA/CAU)<select id="rt"><option value="">Não sei</option><option>Sim, no quadro da empresa</option><option>Sim, contratado quando precisa</option><option>Não tenho</option><option>Não se aplica ao meu ramo</option></select></label>
+      <label class="c">Quantidade de atestados<select id="ate"><option value="">Não sei</option><option>Vários</option><option>Poucos</option><option>Nenhum ainda</option></select></label>
+      <label class="c">SICAF<select id="sicaf"><option value="">Não sei</option><option>Em dia</option><option>Vencido</option><option>Não tenho</option></select></label>
+      <label class="c">Certificado digital<select id="cert"><option value="">Não sei</option><option>Tenho</option><option>Não tenho</option></select></label>
+      <label class="c">Experiência em licitações<select id="exp"><option value="">Selecione</option><option>Nunca participou</option><option>Já participou, ainda sem contrato</option><option>Já ganhou contratos públicos</option></select></label>
+      <label class="c">Desconto máximo que aceita (%)<input type="number" id="desc" min="0" max="60" step="1" placeholder="Ex.: 10"></label>
+    </div>
+    <div class="lab" style="margin-top:14px">Portais em que já tem cadastro</div>
+    <div class="pills" id="portais"></div>
+    <div class="lab" style="margin-top:14px">Modalidades que interessam</div>
+    <div class="pills" id="modais"></div>
+    <label class="c" style="margin-top:14px">Cidades ou órgãos que não quer ou não pode disputar<input type="text" id="evitar" maxlength="200" placeholder="Ex.: Prefeitura de Exemplo/SP"></label>
+  </details>
+</section>
+
+<!-- 5 -->
+<section class="bloco" data-n="05">
+  <h3>Plano e ajuda</h3>
+  <p class="sub">Escolha a base. O valor vem na proposta, depois da conversa.</p>
+  <div class="planos" role="radiogroup" aria-label="Plano">
+    <label class="plano"><input type="radio" name="plano" value="essencial"><b>Essencial</b><ul><li>Lista toda segunda e quinta</li><li>Planilha de acompanhamento</li><li>Até 3 estados</li></ul></label>
+    <label class="plano"><input type="radio" name="plano" value="profissional" checked><b>Profissional <span class="tag">Indicado</span></b><ul><li>Tudo do Essencial</li><li>Edital lido e preço de referência</li><li>Até 6 estados</li></ul></label>
+    <label class="plano"><input type="radio" name="plano" value="assessoria"><b>Assessoria</b><ul><li>Tudo do Profissional</li><li>2 propostas por mês feitas por nós</li><li>Até 10 estados</li></ul></label>
+  </div>
+  <div class="lab" style="margin-top:18px">Também quer ajuda com</div>
+  <div class="pills" id="ajudas"></div>
+  <div class="grade" style="margin-top:12px">
+    <label class="c">Propostas feitas por nós, por mês<input type="number" id="avl" min="0" max="30" value="0"></label>
+    <label class="c">Contratos ativos para orientar<input type="number" id="ges" min="0" max="20" value="0"></label>
+  </div>
+  <div class="aviso"><b>Sem robô de lances.</b> Lance automático pode ferir as regras do portal e do edital. O Radar procura, confere e prepara; quem disputa é a sua empresa ou um profissional.</div>
+</section>
+
+<!-- 6 -->
+<section class="bloco" data-n="06">
+  <h3>Para fechar</h3>
+  <div class="grade">
+    <label class="c">Como prefere ser contatado<select id="cpref"><option>WhatsApp</option><option>Ligação</option><option>E-mail</option></select></label>
+    <label class="c">Quando quer começar<select id="inicio"><option value="">Selecione</option><option>Quero começar já</option><option>Em até 30 dias</option><option>Só estou conhecendo</option></select></label>
+    <label class="c">Como nos conheceu<select id="conheceu"><option value="">Selecione</option><option>LinkedIn</option><option>Indicação</option><option>Instagram</option><option>Busca na internet</option><option>Já conhecia a equipe</option><option>Outro</option></select></label>
+  </div>
+  <label class="c" style="margin-top:14px">Algo mais que a gente deva saber?<textarea id="obs" maxlength="800" placeholder="Ex.: já participamos de pregões; queremos começar por pavimentação na Baixada."></textarea></label>
+  <div class="chk"><input type="checkbox" id="lgpd"><label for="lgpd">Autorizo a Cj Licita a usar estas informações para montar o meu Radar e entrar em contato. Sigilo total; não repassamos a terceiros.</label></div>
+  <p class="erro" id="erro" role="alert"></p>
+  <div class="envio">
+    <button type="submit" class="btn grande" id="enviar">Enviar e receber a amostra grátis</button>
+    <a class="btn sec" id="zap" href="https://wa.me/5511995588455" target="_blank" rel="noopener">Prefiro falar no WhatsApp</a>
+  </div>
+</section>
+</form>
+
+<aside class="previa" aria-live="polite">
+  <div class="pv">
+    <div class="pvk">Prévia do seu Radar</div>
+    <svg class="mini" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="38"/><circle cx="60" cy="60" r="20"/><g class="gira"><path d="M60 60 L60 4 A56 56 0 0 1 108.5 32 Z"/></g><g id="pvBlips"></g></svg>
+    <div class="pvemp" id="pvEmp">Sua empresa</div>
+    <dl>
+      <dt>Ramo</dt><dd id="pvRamo">-</dd>
+      <dt>Estados</dt><dd id="pvUf">nenhum ainda</dd>
+      <dt>Faixa</dt><dd id="pvFaixa">-</dd>
+      <dt>Teto pelo capital</dt><dd id="pvTeto">-</dd>
+      <dt>Plano</dt><dd id="pvPlano">Profissional</dd>
+    </dl>
+    <div class="pvok">Ao enviar: amostra grátis no seu e-mail em poucas horas.</div>
+  </div>
+</aside>
+</div>
+
+<div class="okbox" id="okbox" hidden>
+  <div class="okin">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 17-19"/></svg>
+    <h3>Recebemos, <span id="okNome"></span>!</h3>
+    <p>Protocolo <b id="proto" class="mono"></b>. Nas próximas horas chega no <b id="okMail"></b> a sua <b>amostra grátis</b>: licitações abertas agora para o seu perfil, com nota e edital lido. Respostas depois das 20h saem às 8h.</p>
+    <p>Enquanto isso, se quiser adiantar: <a href="https://wa.me/5511995588455" target="_blank" rel="noopener">WhatsApp (11) 99558-8455</a>.</p>
+  </div>
+</div>
+</section>
+
+<footer class="rod">Cj Licita · Do edital ao contrato, com você · WhatsApp <a href="https://wa.me/5511995588455">(11) 99558-8455</a> · cjlicitacoes@gmail.com</footer>
+<script src="q.js?v=2"></script>
 </body>
 </html>
