@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Amostra do Radar · Cj Licita</title>
+<style>
+  body{margin:0;background:#14213D;color:#F7F5EF;font:16px/1.5 system-ui,"Segoe UI",Arial,sans-serif;
+       min-height:100vh;display:grid;place-items:center;text-align:center}
+  .k{font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;text-transform:uppercase;color:#E9A23B}
+  .radar{width:84px;height:84px;margin:0 auto 22px;border-radius:50%;border:2px solid rgba(233,162,59,.45);position:relative;overflow:hidden}
+  .radar:before{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(233,162,59,.55),transparent 28%);animation:g 1.6s linear infinite}
+  @keyframes g{to{transform:rotate(360deg)}}
+  h1{font-size:24px;margin:12px 0 6px} p{color:#c9cbd3;margin:0 20px} a{color:#E9A23B}
+</style>
+</head>
+<body>
+<div id="st">
+  <div class="radar"></div>
+  <div class="k">Cj Licita · Radar de Licitações</div>
+  <h1>Abrindo a sua amostra…</h1>
+  <p>Leva alguns segundos.</p>
+</div>
+<script>
+// A página da amostra fica guardada na ponte da Cj (Apps Script); o código no link é o que dá acesso.
+var PONTE = "https://script.google.com/macros/s/AKfycby10hU4-hv6ij6GScT44Do5FpERjMcIbKaMbqRyrFxisdpAU3x0FnlXvCbK1VtVYuUe/exec";
+function falha(t) {
+  document.getElementById("st").innerHTML = '<div class="k">Cj Licita · Radar de Licitações</div><h1>' + t + '</h1>'
+    + '<p>Fale com a gente no <a href="https://wa.me/5511995588455">WhatsApp (11) 99558-8455</a> '
+    + 'ou em <a href="mailto:cjlicitacoes@gmail.com">cjlicitacoes@gmail.com</a>.</p>';
+}
+var cod = new URLSearchParams(location.search).get("a") || "";
+if (!/^[A-Za-z0-9_-]{20,64}$/.test(cod)) falha("Este link não está completo.");
+else fetch(PONTE + "?a=" + encodeURIComponent(cod))
+  .then(function (r) { return r.json(); })
+  .then(function (j) {
+    if (!j.ok || !j.html) return falha(j.erro === "amostra não encontrada" ? "Não achamos esta amostra." : "Este link não está completo.");
+    document.open(); document.write(j.html); document.close();
+  })
+  .catch(function () { falha("Não conseguimos abrir agora. Tente de novo em instantes."); });
+</script>
+</body>
+</html>
