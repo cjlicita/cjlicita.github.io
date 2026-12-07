@@ -168,10 +168,15 @@
   }
   document.addEventListener('input', calc); document.addEventListener('change', calc); calc();
 
+  // ---- de onde veio (?de=instagram no link da bio) ----
+  var DE = (new URLSearchParams(location.search).get('de') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+  var DE_CONHECEU = {instagram: 'Instagram', insta: 'Instagram', linkedin: 'LinkedIn'};
+  if (DE_CONHECEU[DE] && !el('conheceu').value) el('conheceu').value = DE_CONHECEU[DE];
+
   // ---- envio ----
   function dados(proto) {
     var r = ramoEscolhido(), faz = vals('#esp input:checked').concat(tags.faz);
-    return {v: 2, protocolo: proto, quando: new Date().toISOString(), origem: 'cjlicita.github.io',
+    return {v: 2, protocolo: proto, quando: new Date().toISOString(), origem: 'cjlicita.github.io' + (DE ? '/' + DE : ''),
       empresa: el('empresa').value.trim(), cnpj: el('cnpj').value.trim(), responsavel: el('responsavel').value.trim(), whatsapp: el('whatsapp').value.trim(), email: el('email').value.trim(),
       porte: el('porte').value, capital: num('capital') ? String(num('capital')) : '', cnaes: el('cnaes').value.trim(), ramo: r === 'outro' ? el('outroRamo').value : r,
       servicos_adicionais: [], servicos_escritos: [], ufs: vals('#ufs input:checked'), valor_min: num('vmin') ? String(num('vmin')) : '', valor_max: num('vmax') ? String(num('vmax')) : '',
