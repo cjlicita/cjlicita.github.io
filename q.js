@@ -2,7 +2,7 @@
 // mostra a prévia ao vivo e envia para o receptor (Apps Script), que grava na planilha Respostas.
 (function () {
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwRPw1ueIs7tqE2ohBrAYz5EsTZPkE-phHAl1niXFksoEffb0HBREEV8TqEsuekksC12A/exec';
-  var ZAP = '5511995588455';
+  var ZAP = '5524988176659';
   var UFS = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
   var NOMES = {AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',DF:'Distrito Fed.',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MT:'Mato Grosso',MS:'M. G. do Sul',MG:'Minas Gerais',PA:'Pará',PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',RN:'R. G. do Norte',RS:'R. G. do Sul',RO:'Rondônia',RR:'Roraima',SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'};
   var REGIOES = [['Sudeste',['ES','MG','RJ','SP']],['Sul',['PR','RS','SC']],['Centro-Oeste',['DF','GO','MT','MS']],['Nordeste',['AL','BA','CE','MA','PB','PE','PI','RN','SE']],['Norte',['AC','AP','AM','PA','RO','RR','TO']]];
