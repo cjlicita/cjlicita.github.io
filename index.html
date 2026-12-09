@@ -44,6 +44,16 @@ html{scroll-behavior:smooth}
 noscript .alt{display:block}
 .rod{background:#14213D;color:#9aa3b8;font:13px/1.5 system-ui,Arial,sans-serif;text-align:center;padding:22px}
 .rod a{color:#E9A23B}
+/* botão flutuante do WhatsApp */
+.wpp{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px;text-decoration:none;
+  background:#14213D;color:#F7F5EF;font:700 15px/1 system-ui,"Segoe UI",Arial,sans-serif;padding:8px 18px 8px 8px;
+  border-radius:999px;border:1px solid rgba(233,162,59,.55);box-shadow:0 12px 32px rgba(0,0,0,.45);transition:transform .15s}
+.wpp:hover{transform:translateY(-2px)}
+.wpp i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#25D366;flex:none}
+.wpp svg{width:26px;height:26px;fill:#fff}
+.wpp b{font-weight:800;color:#E9A23B}
+@media (max-width:600px){.wpp{padding:0;border:0;background:none;box-shadow:none;right:14px;bottom:14px}
+  .wpp span{display:none}.wpp i{width:56px;height:56px;box-shadow:0 10px 26px rgba(0,0,0,.45)}.wpp svg{width:30px;height:30px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
@@ -245,6 +255,17 @@ noscript .alt{display:block}
 </section>
 
 <footer class="rod">Cj Licita · Do edital ao contrato, com você · WhatsApp <a href="https://wa.me/5524988176659">(24) 98817-6659</a> · cjlicitacoes@gmail.com</footer>
+<a class="wpp" id="wpp" href="https://wa.me/5524988176659" target="_blank" rel="noopener" aria-label="Falar com a Cj Licita no WhatsApp">
+  <i><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2a13.2 13.2 0 0 0 6.6 1.7c7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.5 10.5 0 0 1-1.7-5.8C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></i>
+  <span>Dúvidas? <b>WhatsApp</b></span>
+</a>
+<script>
+(function () {
+  var de = (new URLSearchParams(location.search).get('de') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 20);
+  var txt = 'Olá! Vim pelo site' + (de ? ' (' + de + ')' : '') + ' e quero saber mais sobre o Radar de Licitações.';
+  document.getElementById('wpp').href = 'https://wa.me/5524988176659?text=' + encodeURIComponent(txt);
+})();
+</script>
 <script src="q.js?v=4"></script>
 </body>
 </html>
