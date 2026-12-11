@@ -1,0 +1,116 @@
+/* Seção "Por dentro": demonstração do Radar com dados reais do PNCP (ponte Supabase), sem cadastro */
+.pd{--navy:#14213D;--navy2:#1b2b4f;--gold:#E9A23B;--creme:#F7F5EF;--cinza:#9ea3b3;--linha:rgba(255,255,255,.09);
+  --verde:#3fbf7f;--verm:#ef6b5b;color:var(--creme);font-family:Manrope,system-ui,"Segoe UI",Arial,sans-serif;
+  background:linear-gradient(180deg,#14213D 0%,#101a31 100%);padding:64px 20px 72px;border-top:1px solid var(--linha)}
+.pd .in{max-width:1080px;margin:0 auto}
+.pd .k{font:700 12px/1 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.pd h2{font-size:clamp(26px,4vw,42px);line-height:1.08;letter-spacing:-1px;margin:14px 0 10px;font-weight:800;max-width:760px}
+.pd h2 em{font-style:normal;color:var(--gold)}
+.pd .lead{color:#c9cbd3;font-size:clamp(15px,1.8vw,18px);line-height:1.5;max-width:680px;margin:0 0 34px}
+.pd .fonte{font:500 12px/1.4 "JetBrains Mono",monospace;color:var(--cinza);margin-top:14px}
+.pd .fonte b{color:var(--creme);font-weight:700}
+
+/* palco: passos à esquerda, tela à direita */
+.pd .palco{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:34px;align-items:start}
+.pd .pdp{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pd .pdpi{position:relative;border:1px solid var(--linha);border-radius:16px;padding:16px 18px 16px 62px;cursor:pointer;
+  background:rgba(255,255,255,.02);transition:background .2s,border-color .2s;overflow:hidden}
+.pd .pdpi:hover{background:rgba(255,255,255,.04)}
+.pd .pdpi[aria-selected=true]{background:rgba(233,162,59,.08);border-color:rgba(233,162,59,.55)}
+.pd .pdpi .n{position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  font:800 14px/1 "JetBrains Mono",monospace;background:rgba(255,255,255,.06);color:var(--cinza)}
+.pd .pdpi[aria-selected=true] .n{background:var(--gold);color:var(--navy)}
+.pd .pdpi h3{margin:0 0 4px;font-size:17px;font-weight:800}
+.pd .pdpi p{margin:0;color:#b9bdc9;font-size:14.5px;line-height:1.45}
+.pd .pdpi .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--gold)}
+.pd .pdpi[aria-selected=true] .bar{animation:pdbar var(--dur,7s) linear forwards}
+.pd.pausado .pdpi .bar{animation-play-state:paused}
+@keyframes pdbar{to{width:100%}}
+
+/* tela (caixa de e-mail do Radar) */
+.pd .tela{position:sticky;top:20px;border-radius:20px;background:#0c1426;border:1px solid var(--linha);
+  box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;min-height:470px}
+.pd .topo{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--linha);
+  font:600 12px/1 "JetBrains Mono",monospace;color:var(--cinza)}
+.pd .topo i{width:10px;height:10px;border-radius:50%;background:#2a3657}
+.pd .topo span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd .cena{display:none;padding:20px 20px 22px;animation:pdin .35s ease}
+.pd .cena.on{display:block}
+@keyframes pdin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pd .rot{font:700 11px/1 "JetBrains Mono",monospace;letter-spacing:2px;text-transform:uppercase;color:var(--cinza);margin:0 0 12px}
+.pd .exemplo{display:inline-block;margin-left:8px;padding:3px 7px;border-radius:6px;background:rgba(255,255,255,.07);
+  color:var(--cinza);font:700 10px/1 "JetBrains Mono",monospace;letter-spacing:1px;vertical-align:middle}
+
+/* cena 1: funil por estado */
+.pd .grande{font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-2px;line-height:1}
+.pd .grande small{font-size:.38em;letter-spacing:0;color:var(--cinza);font-weight:700;margin-left:6px}
+.pd .pdu{display:grid;grid-template-columns:38px 1fr 118px;align-items:center;gap:10px;margin:10px 0;font-size:14px}
+.pd .pdu b{font:800 14px/1 "JetBrains Mono",monospace;color:var(--gold)}
+.pd .pdu .t{height:26px;border-radius:7px;background:rgba(255,255,255,.05);overflow:hidden}
+.pd .pdu .t i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E9A23B,#f3c06b);border-radius:7px;
+  transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.pd .pdu span{text-align:right;color:#c9cbd3;font:600 13px/1.2 "JetBrains Mono",monospace}
+.pd .descarte{margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(239,107,91,.08);border:1px dashed rgba(239,107,91,.35);
+  color:#f0b4ab;font-size:13.5px;line-height:1.45}
+.pd .descarte s{color:#c98d85}
+
+/* cena 2: lista */
+.pd .item{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:12px 14px;border-radius:12px;
+  border:1px solid var(--linha);margin-bottom:8px;background:rgba(255,255,255,.02)}
+.pd .item.dest{border-color:rgba(233,162,59,.6);background:rgba(233,162,59,.07)}
+.pd .item .o{font-weight:800;font-size:15px}
+.pd .item .v{font:800 15px/1.2 "JetBrains Mono",monospace;color:var(--gold);text-align:right}
+.pd .item .s{color:#aeb3c1;font-size:13px;grid-column:1}
+.pd .item .d{font:700 12px/1.2 "JetBrains Mono",monospace;text-align:right;color:var(--cinza)}
+.pd .item .d.q{color:var(--verm)}
+
+/* cena 3: edital lido */
+.pd .pdf h4{margin:0 0 6px;font-size:19px;font-weight:800;line-height:1.25}
+.pd .pdf .org{color:var(--cinza);font-size:13.5px;margin-bottom:14px}
+.pd .campos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.pd .campo{border:1px solid var(--linha);border-radius:10px;padding:10px}
+.pd .campo small{display:block;font:700 10px/1 "JetBrains Mono",monospace;letter-spacing:1px;text-transform:uppercase;color:var(--cinza);margin-bottom:6px}
+.pd .campo b{font-size:15px}
+.pd .alerta{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;margin-bottom:6px;
+  background:rgba(233,162,59,.09);font-size:14px;line-height:1.4}
+.pd .alerta i{flex:none;width:20px;height:20px;border-radius:6px;background:var(--gold);color:var(--navy);display:grid;place-items:center;
+  font:800 12px/1 "JetBrains Mono",monospace;font-style:normal}
+.pd .parecer{margin-top:12px;padding:12px 14px;border-radius:12px;border-left:4px solid var(--verde);background:rgba(63,191,127,.08);
+  font-size:14px;line-height:1.45}
+.pd .parecer b{color:#8fe0b5}
+
+/* cena 4: vigia */
+.pd .linha-t{position:relative;margin-left:8px;padding-left:22px;border-left:2px solid var(--linha)}
+.pd .ev{position:relative;margin-bottom:16px}
+.pd .ev:before{content:"";position:absolute;left:-29px;top:4px;width:12px;height:12px;border-radius:50%;background:#2a3657;border:2px solid #0c1426}
+.pd .ev.ok:before{background:var(--verde)}
+.pd .ev.at:before{background:var(--gold)}
+.pd .ev.ru:before{background:var(--verm)}
+.pd .ev time{font:700 12px/1 "JetBrains Mono",monospace;color:var(--cinza)}
+.pd .ev p{margin:4px 0 0;font-size:14.5px;line-height:1.4}
+
+/* comparação */
+.pd .comp{margin-top:56px}
+.pd .comp h3{font-size:clamp(20px,2.6vw,28px);margin:0 0 16px;font-weight:800;letter-spacing:-.5px}
+.pd table{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px}
+.pd th,.pd td{padding:13px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linha);line-height:1.45}
+.pd thead th{font:700 11px/1.2 "JetBrains Mono",monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--cinza)}
+.pd th[scope=row]{font-weight:800;color:var(--creme);width:17%}
+.pd td{color:#b9bdc9}
+.pd td.cj,.pd thead th.cj{background:rgba(233,162,59,.07);color:var(--creme)}
+.pd thead th.cj{color:var(--gold);border-radius:12px 12px 0 0}
+.pd .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px}
+.pd .b{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#0b2a17;text-decoration:none;
+  font-weight:800;font-size:17px;padding:15px 26px;border-radius:999px;transition:transform .15s}
+.pd .b:hover{transform:translateY(-2px)}
+.pd .b2{color:var(--gold);font-weight:800;text-decoration:none;border-bottom:2px solid rgba(233,162,59,.4)}
+.pd .s{color:var(--cinza);font-size:14px}
+
+@media (max-width:860px){
+  .pd .palco{grid-template-columns:1fr}
+  .pd .tela{position:relative;top:0;min-height:0;order:-1}
+  .pd .pdpi p{display:none}.pd .pdpi[aria-selected=true] p{display:block}
+  .pd .campos{grid-template-columns:1fr 1fr}
+  .pd .tabw{overflow-x:auto}.pd table{min-width:640px}
+}
+@media (prefers-reduced-motion:reduce){.pd .cena{animation:none}.pd .pdu .t i{transition:none}}

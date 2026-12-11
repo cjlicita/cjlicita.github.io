@@ -58,6 +58,7 @@ noscript .alt{display:block}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="q.css?v=2">
+<link rel="stylesheet" href="pd.css?v=1">
 </head>
 <body>
 <section class="intro">
@@ -76,6 +77,72 @@ noscript .alt{display:block}
     </div>
   </div>
 </section>
+<section class="pd" id="por-dentro" aria-label="O Radar por dentro">
+  <div class="in">
+    <div class="k">Por dentro · sem cadastro, sem senha</div>
+    <h2>Achar licitação é fácil. Difícil é saber <em>qual obra vale a sua proposta.</em></h2>
+    <p class="lead">Plataforma de busca entrega milhares de resultados para você filtrar. O Radar faz o contrário: lê, separa só obra e engenharia, confere as exigências e manda pronto. Veja com dados de verdade, de hoje.</p>
+    <div class="palco">
+      <ol class="pdp" role="tablist">
+        <li class="pdpi" role="tab" tabindex="0"><span class="n">1</span><h3>O Radar lê tudo, todo dia</h3><p>Toda madrugada ele lê o portal nacional (PNCP) e joga fora compra de material, merenda, limpeza, locação. Sobra só obra.</p><span class="bar"></span></li>
+        <li class="pdpi" role="tab" tabindex="0"><span class="n">2</span><h3>Só o que cabe na sua empresa</h3><p>Pelo seu ramo, sua região e o tamanho das obras que você já fez, sai uma lista curta. Não 1.284 resultados.</p><span class="bar"></span></li>
+        <li class="pdpi" role="tab" tabindex="0"><span class="n">3</span><h3>O edital já chega lido</h3><p>Visita técnica, patrimônio líquido, atestado, prazo: o que pode te eliminar aparece antes de você gastar com orçamento.</p><span class="bar"></span></li>
+        <li class="pdpi" role="tab" tabindex="0"><span class="n">4</span><h3>Depois, a gente vigia</h3><p>Duas vezes por dia o Radar confere no PNCP cada edital que te mandou. Prazo mudou ou suspendeu: você sabe no mesmo dia.</p><span class="bar"></span></li>
+      </ol>
+      <div class="tela" aria-live="polite">
+        <div class="topo"><i></i><i></i><i></i><span>Radar de Licitações · Cj Licita</span></div>
+        <div class="cena">
+          <p class="rot">Obras com proposta aberta agora</p>
+          <div class="grande" id="pdTot">92<small>obras abertas</small></div>
+          <p style="color:#c9cbd3;margin:8px 0 14px" id="pdTotV"></p>
+          <div id="pdUf"></div>
+          <div class="descarte">Fica de fora: <s>aquisição de material de escritório</s> · <s>merenda escolar</s> · <s>locação de veículos</s> · <s>serviço de limpeza</s> · <s>medicamentos</s>…</div>
+        </div>
+        <div class="cena">
+          <p class="rot">Sua lista da semana <span class="exemplo">exemplo · 4 estados</span></p>
+          <div id="pdLista"></div>
+        </div>
+        <div class="cena pdf">
+          <p class="rot">Edital lido pelo Radar</p>
+          <h4 id="pdTit"></h4>
+          <div class="org" id="pdOrg"></div>
+          <div class="campos" id="pdCampos"></div>
+          <div id="pdAl"></div>
+          <div class="parecer" id="pdPar"></div>
+        </div>
+        <div class="cena">
+          <p class="rot">Vigia do edital <span class="exemplo">exemplo</span></p>
+          <div class="linha-t">
+            <div class="ev ok"><time id="pdV1"></time><p>Edital enviado na sua lista de segunda. Entra na vigia.</p></div>
+            <div class="ev at"><time>12h10 e 17h10, todo dia</time><p id="pdV2"></p></div>
+            <div class="ev ru"><time>se acontecer</time><p>Suspenso, revogado ou anulado: e-mail no mesmo dia, antes de você perder tempo com a proposta.</p></div>
+            <div class="ev ok"><time>depois da disputa</time><p>Quem ganhou e por quanto: vira histórico de concorrentes para a próxima.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="fonte" id="pdFonte">Dados reais do PNCP · levantamento do Radar</p>
+
+    <div class="comp">
+      <h3>A diferença, lado a lado</h3>
+      <div class="tabw"><table>
+        <thead><tr><th></th><th>Sozinho</th><th>Plataforma de busca</th><th class="cj">Cj Licita</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Encontrar</th><td>Abrir portal por portal, todo dia.</td><td>Muitas fontes num lugar só; você monta os filtros.</td><td class="cj">O Radar lê o PNCP toda madrugada e já separa só obra e engenharia.</td></tr>
+          <tr><th scope="row">Escolher</th><td>Ler edital por edital.</td><td>Centenas de resultados para você mesmo triar.</td><td class="cj">Lista curta pelo seu ramo, região e porte, com o motivo de cada uma.</td></tr>
+          <tr><th scope="row">Avaliar</th><td>Descobrir a exigência que elimina na hora da habilitação.</td><td>Resumo automático; a decisão fica com você.</td><td class="cj">Visita, patrimônio, atestados e prazo destacados, e parecer quando você pede.</td></tr>
+          <tr><th scope="row">Depois</th><td>Torcer para ver a mudança de prazo.</td><td>Alertas que você configura.</td><td class="cj">Vigia 2x por dia no PNCP e histórico de quem ganhou.</td></tr>
+          <tr><th scope="row">Para começar</th><td>-</td><td>Cadastro, senha, ligação do vendedor e contrato de meses.</td><td class="cj">Uma mensagem no WhatsApp. A amostra do seu estado chega grátis.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="cta">
+        <a class="b" id="pdZap" href="https://wa.me/5524988176659" target="_blank" rel="noopener">Ver as obras do meu estado no WhatsApp</a>
+        <a class="b2" href="#f">ou responda o questionário ↓</a>
+        <span class="s">Grátis. Sem cadastro, sem senha.</span>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="q" id="f" aria-label="Questionário do Radar de Licitações">
 <div class="barra" id="barra"><div class="in"><span class="bt">Monte o seu Radar</span>
   <div class="trilho"><i id="prog"></i></div><span class="pc mono" id="pct">0%</span></div></div>
@@ -87,7 +154,7 @@ noscript .alt{display:block}
 <header class="qtopo">
   <span class="k">Questionário · 4 minutos</span>
   <h2>Conte o que a sua empresa quer disputar.</h2>
-  <ol class="passos">
+  <ol class="pdp">
     <li><b>1</b><span>Você responde</span></li>
     <li><b>2</b><span>Em poucas horas chega no seu e-mail uma <em>amostra grátis</em> com licitações abertas do seu perfil</span></li>
     <li><b>3</b><span>A gente conversa e monta o seu Radar</span></li>
@@ -267,5 +334,6 @@ noscript .alt{display:block}
 })();
 </script>
 <script src="q.js?v=4"></script>
+<script src="pd.js?v=1"></script>
 </body>
 </html>
