@@ -199,7 +199,7 @@
     if (d.hp) return;
     if (!d.empresa) return falha('Preencha o nome da empresa.', 'empresa');
     if (!d.responsavel) return falha('Preencha o seu nome.', 'responsavel');
-    if (!d.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return falha('Confira o e-mail: é nele que chega a amostra grátis.', 'email');
+    if (!d.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return falha('Confira o e-mail: é nele que chega o teste do Radar.', 'email');
     if (d.whatsapp && d.whatsapp.replace(/\D/g, '').length < 10) return falha('Confira o WhatsApp: informe o DDD e o número.', 'whatsapp');
     if (d.cnpj && d.cnpj.replace(/\D/g, '').length !== 14) return falha('Confira o CNPJ: ele tem 14 números. Pode deixar em branco.', 'cnpj');
     if (!d.ufs.length) { el('ufs').scrollIntoView({behavior: 'smooth', block: 'center'}); return falha('Marque pelo menos um estado.'); }
@@ -212,7 +212,7 @@
       document.querySelector('.qin').hidden = true; el('okbox').hidden = false; el('prog').style.width = '100%'; el('pct').textContent = '100%';
       el('f').scrollIntoView({behavior: 'smooth'});
     }
-    function deuErro() { b.disabled = false; b.textContent = 'Enviar e receber a amostra grátis'; falha('Não foi possível enviar agora. Tente de novo ou fale com a gente no WhatsApp.'); }
+    function deuErro() { b.disabled = false; b.textContent = 'Enviar e testar o Radar'; falha('Não foi possível enviar agora. Tente de novo ou fale com a gente no WhatsApp.'); }
     fetch(ENDPOINT, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: corpo})
       .then(function (r) { return r.json(); })
       .then(function (j) { if (j && j.ok) pronto(); else deuErro(); })
