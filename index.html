@@ -3,68 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cj Licita · Conte o que a sua empresa quer disputar</title>
-<meta name="description" content="Do edital ao contrato, com você. Responda em 4 minutos e teste o Radar com licitações abertas do seu perfil.">
-<meta name="theme-color" content="#14213D">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Crect width='256' height='256' rx='56' fill='%23E9A23B'/%3E%3Cpath d='M152.4 92.7A58 58 0 1 0 152.4 167.3' fill='none' stroke='%2314213D' stroke-width='24' stroke-linecap='round'/%3E%3Ccircle cx='108' cy='130' r='8' fill='%2314213D'/%3E%3Cpath d='M192 104V166Q192 198 164 198' fill='none' stroke='%2314213D' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='192' cy='66' r='13' fill='%2314213D'/%3E%3C/svg%3E">
+<title>Cj Licita · Obras públicas com parecer: vale ou não disputar</title>
+<meta name="description" content="Licitações de obra perto de você, com o edital conferido e parecer de quem é da área: vale ou não disputar. Segunda e quinta, no seu e-mail. Teste o Radar.">
+<meta name="theme-color" content="#1C1C1E">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cj Licita">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Cj Licita · Conte o que a sua empresa quer disputar">
-<meta property="og:description" content="Do edital ao contrato, com você. Responda em 4 minutos e teste o Radar com licitações abertas do seu perfil.">
-<meta property="og:image" content="https://cjlicita.github.io/capa.png">
+<meta property="og:title" content="Cj Licita · Obras públicas com parecer: vale ou não disputar">
+<meta property="og:description" content="Licitações de obra perto de você, com o edital conferido e parecer de quem é da área: vale ou não disputar. Segunda e quinta, no seu e-mail. Teste o Radar.">
+<meta property="og:image" content="https://cjlicita.github.io/capa-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cj Licita: Do edital ao contrato, com você.">
+<meta property="og:image:alt" content="Cj Licita: obras públicas perto de você, com parecer de quem é da área.">
 <meta property="og:url" content="https://cjlicita.github.io/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cj Licita · Conte o que a sua empresa quer disputar">
-<meta name="twitter:description" content="Do edital ao contrato, com você. Responda em 2 minutos.">
-<meta name="twitter:image" content="https://cjlicita.github.io/capa.png">
+<meta name="twitter:title" content="Cj Licita · Obras públicas com parecer: vale ou não disputar">
+<meta name="twitter:description" content="Licitações de obra com parecer: vale ou não disputar. Teste o Radar.">
+<meta name="twitter:image" content="https://cjlicita.github.io/capa-v2.png">
 <style>
-html,body{margin:0;background:#14213D}
+html,body{margin:0;background:#1C1C1E}
 html{scroll-behavior:smooth}
 /* apresentação em vídeo antes do questionário */
-.intro{color:#F7F5EF;font-family:system-ui,"Segoe UI",Arial,sans-serif;padding:44px 20px 52px;
-  background:radial-gradient(ellipse at 50% 0%,#1d2d52 0%,#14213D 60%)}
+.intro{color:#F4F1EA;font-family:system-ui,"Segoe UI",Arial,sans-serif;padding:44px 20px 52px;
+  background:radial-gradient(ellipse at 50% 0%,#2A2A2E 0%,#1C1C1E 60%)}
 .intro .in{max-width:1040px;margin:0 auto}
-.intro .k{font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;text-transform:uppercase;color:#E9A23B}
-.intro h1{font-size:clamp(26px,4.2vw,44px);line-height:1.08;letter-spacing:-1px;margin:14px 0 10px;font-weight:800}
-.intro p{margin:0 0 26px;color:#c9cbd3;font-size:clamp(15px,1.8vw,18px);max-width:640px;line-height:1.45}
+.intro .k{font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;text-transform:uppercase;color:#D9A441}
+.intro h1,.intro .h1{font-family:Manrope,system-ui,sans-serif;font-size:clamp(26px,4.2vw,44px);line-height:1.08;letter-spacing:-1px;margin:14px 0 10px;font-weight:800}
+.intro p{margin:0 0 26px;color:#CCC9C2;font-size:clamp(15px,1.8vw,18px);max-width:640px;line-height:1.45}
 .intro .v{position:relative;border-radius:18px;overflow:hidden;background:#000;
   box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
 .intro video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 .intro .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
-.intro .b{display:inline-flex;align-items:center;gap:10px;background:#E9A23B;color:#14213D;text-decoration:none;
+.intro .b{display:inline-flex;align-items:center;gap:10px;background:#D9A441;color:#1C1C1E;text-decoration:none;
   font-weight:800;font-size:17px;padding:15px 26px;border-radius:999px;transition:transform .15s}
 .intro .b:hover{transform:translateY(-2px)}
-.intro .s{color:#9ea3b3;font-size:14px}
-.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;padding:10px;background:#14213D;color:#F7F5EF;font:14px/1.4 system-ui,Arial,sans-serif;display:none}
-.alt a{color:#E9A23B}
+.intro .s{color:#A3A09A;font-size:14px}
+.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;padding:10px;background:#1C1C1E;color:#F4F1EA;font:14px/1.4 system-ui,Arial,sans-serif;display:none}
+.alt a{color:#D9A441}
 noscript .alt{display:block}
-.rod{background:#14213D;color:#9aa3b8;font:13px/1.5 system-ui,Arial,sans-serif;text-align:center;padding:22px}
-.rod a{color:#E9A23B}
+.rod{background:#1C1C1E;color:#A19E97;font:13px/1.5 system-ui,Arial,sans-serif;text-align:center;padding:22px}
+.rod a{color:#D9A441}
 /* botão flutuante do WhatsApp */
 .wpp{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px;text-decoration:none;
-  background:#14213D;color:#F7F5EF;font:700 15px/1 system-ui,"Segoe UI",Arial,sans-serif;padding:8px 18px 8px 8px;
-  border-radius:999px;border:1px solid rgba(233,162,59,.55);box-shadow:0 12px 32px rgba(0,0,0,.45);transition:transform .15s}
+  background:#1C1C1E;color:#F4F1EA;font:700 15px/1 system-ui,"Segoe UI",Arial,sans-serif;padding:8px 18px 8px 8px;
+  border-radius:999px;border:1px solid rgba(217,164,65,.55);box-shadow:0 12px 32px rgba(0,0,0,.45);transition:transform .15s}
 .wpp:hover{transform:translateY(-2px)}
 .wpp i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#25D366;flex:none}
 .wpp svg{width:26px;height:26px;fill:#fff}
-.wpp b{font-weight:800;color:#E9A23B}
+.wpp b{font-weight:800;color:#D9A441}
 @media (max-width:600px){.wpp{padding:0;border:0;background:none;box-shadow:none;right:14px;bottom:14px}
   .wpp span{display:none}.wpp i{width:56px;height:56px;box-shadow:0 10px 26px rgba(0,0,0,.45)}.wpp svg{width:30px;height:30px}}
+
+/* topo novo (16/12): marca + posicionamento */
+.top{position:sticky;top:0;z-index:40;background:rgba(28,28,30,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(217,164,65,.18)}
+.top .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 20px;font-family:Manrope,system-ui,sans-serif}
+.top .mk{display:flex;align-items:center;gap:10px;color:#F4F1EA;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.2px}
+.top .mk img{width:38px;height:38px;border-radius:10px}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:22px}
+.top nav a{color:#CCC9C2;text-decoration:none;font-size:14px;font-weight:600}
+.top nav a:hover{color:#D9A441}
+.top nav .nb{background:#D9A441;color:#1C1C1E;padding:9px 16px;border-radius:999px;font-weight:800}
+@media (max-width:720px){.top nav a:not(.nb){display:none}}
+.hero{color:#F4F1EA;font-family:Manrope,system-ui,sans-serif;padding:64px 20px 56px;position:relative;overflow:hidden;
+  background:linear-gradient(rgba(217,164,65,.06) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(217,164,65,.06) 1px,transparent 1px) 0 0/48px 48px,#1C1C1E}
+.hero .in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero .k{font:700 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:3px;text-transform:uppercase;color:#D9A441}
+.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.04;letter-spacing:-1.5px;margin:16px 0 18px;font-weight:800}
+.hero h1 em{font-style:normal;color:#D9A441}
+.hero .lead{font-size:clamp(16px,1.9vw,19px);line-height:1.5;color:#CCC9C2;max-width:560px;margin:0 0 28px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.hero .b{background:#D9A441;color:#1C1C1E;text-decoration:none;font-weight:800;font-size:17px;padding:15px 26px;border-radius:999px;transition:transform .15s}
+.hero .b:hover{transform:translateY(-2px)}
+.hero .b2{color:#F4F1EA;text-decoration:none;font-weight:700;font-size:16px;padding:14px 22px;border-radius:999px;border:1px solid rgba(244,241,234,.25)}
+.hero .b2:hover{border-color:#D9A441;color:#D9A441}
+.hero .nums{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px;padding-top:24px;border-top:1px solid rgba(244,241,234,.1)}
+.hero .nums div{min-width:120px}
+.hero .nums b{display:block;font:800 28px/1 'JetBrains Mono',monospace;color:#F4F1EA}
+.hero .nums span{font-size:13px;color:#A3A09A}
+.par{background:#F4F1EA;color:#1C1C1E;border-radius:18px;padding:22px 22px 18px;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:rotate(1.2deg);position:relative}
+.par .t{font:700 11px/1 'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:#8C6314;display:flex;justify-content:space-between}
+.par h3{font-size:19px;line-height:1.25;margin:12px 0 4px}
+.par .o{font-size:13px;color:#62615D;margin-bottom:14px}
+.par ul{list-style:none;margin:0 0 16px;padding:0;font-size:14px}
+.par li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #D8D3C6}
+.par li b{font-weight:800}
+.par li .ok{color:#1f7a46}.par li .at{color:#B8862E}
+.par .v{display:flex;align-items:center;gap:12px;background:#1C1C1E;color:#F4F1EA;border-radius:12px;padding:12px 14px}
+.par .v i{font-style:normal;font:800 13px/1 'JetBrains Mono',monospace;background:#D9A441;color:#1C1C1E;padding:7px 10px;border-radius:8px;white-space:nowrap}
+.par .v span{font-size:13px;line-height:1.35;color:#CCC9C2}
+.par .ex{position:absolute;top:-12px;right:18px;background:#D9A441;color:#1C1C1E;font:800 11px/1 Manrope,sans-serif;padding:6px 10px;border-radius:999px}
+@media (max-width:880px){.hero .in{grid-template-columns:1fr;gap:40px}.par{transform:none}.hero{padding-top:40px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="q.css?v=2">
-<link rel="stylesheet" href="pd.css?v=1">
+<link rel="stylesheet" href="q.css?v=3">
+<link rel="stylesheet" href="pd.css?v=2">
 </head>
 <body>
-<section class="intro">
+<header class="top"><div class="in">
+  <a class="mk" href="#"><img src="logo-cj.png" alt="" width="38" height="38">Cj Licita</a>
+  <nav><a href="#como">Como funciona</a><a href="#por-dentro">O Radar por dentro</a><a class="nb" href="#f">Testar o Radar</a></nav>
+</div></header>
+<section class="hero">
   <div class="in">
-    <div class="k">Cj Licita · 38 segundos</div>
-    <h1>Antes de começar, conheça a gente.</h1>
+    <div>
+      <div class="k">Licitações de obra e engenharia</div>
+      <h1>Obras públicas perto de você, com parecer de <em>quem é da área.</em></h1>
+      <p class="lead">Toda segunda e quinta chegam no seu e-mail as licitações de obra que cabem na sua empresa, com o edital conferido e a resposta que importa: vale ou não disputar.</p>
+      <div class="cta">
+        <a class="b" href="#f">Testar o Radar com obras do meu ramo</a>
+        <a class="b2" id="heroZap" href="https://wa.me/5524988176659" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+      <div class="nums">
+        <div><b id="heroTot">—</b><span>obras com proposta aberta agora<br>no PNCP (RJ, SP, MG e ES)</span></div>
+        <div><b>2x/dia</b><span>vigia de prazo, suspensão<br>e revogação</span></div>
+        <div><b>0</b><span>cadastro e senha<br>para testar</span></div>
+      </div>
+    </div>
+    <div class="par" aria-label="Exemplo de parecer">
+      <span class="ex">exemplo ilustrativo</span>
+      <div class="t"><span>Parecer Cj Licita</span><span>Concorrência · obra</span></div>
+      <h3>Pavimentação e drenagem de vias urbanas</h3>
+      <div class="o">Prefeitura · proposta até a data do edital</div>
+      <ul>
+        <li><span>Atestado de pavimentação exigido</span><b class="ok">Você tem</b></li>
+        <li><span>Capital ou patrimônio mínimo</span><b class="ok">Cumpre</b></li>
+        <li><span>Visita técnica obrigatória</span><b class="at">Agendar</b></li>
+        <li><span>Distância da sua sede</span><b class="ok">Viável</b></li>
+      </ul>
+      <div class="v"><i>VALE DISPUTAR</i><span>Agende a visita técnica com antecedência; o resto da habilitação você já cumpre.</span></div>
+    </div>
+  </div>
+</section>
+<section class="intro" id="como">
+  <div class="in">
+    <div class="k">Conheça a gente · 38 segundos</div>
+    <h2 class="h1">Quem lê o edital por você.</h2>
     <p>Como o Radar lê os editais, filtra o que é do seu ramo e chega na sua caixa toda segunda e quinta.</p>
     <div class="v">
       <video controls playsinline preload="metadata" poster="sobre-nos.jpg">
@@ -94,7 +170,7 @@ noscript .alt{display:block}
         <div class="cena">
           <p class="rot">Obras com proposta aberta agora</p>
           <div class="grande" id="pdTot">92<small>obras abertas</small></div>
-          <p style="color:#c9cbd3;margin:8px 0 14px" id="pdTotV"></p>
+          <p style="color:#CCC9C2;margin:8px 0 14px" id="pdTotV"></p>
           <div id="pdUf"></div>
           <div class="descarte">Fica de fora: <s>aquisição de material de escritório</s> · <s>merenda escolar</s> · <s>locação de veículos</s> · <s>serviço de limpeza</s> · <s>medicamentos</s>…</div>
         </div>
@@ -130,7 +206,7 @@ noscript .alt{display:block}
         <tbody>
           <tr><th scope="row">Encontrar</th><td>Abrir portal por portal, todo dia.</td><td>Muitas fontes num lugar só; você monta os filtros.</td><td class="cj">O Radar lê o PNCP toda madrugada e já separa só obra e engenharia.</td></tr>
           <tr><th scope="row">Escolher</th><td>Ler edital por edital.</td><td>Centenas de resultados para você mesmo triar.</td><td class="cj">Lista curta pelo seu ramo, região e porte, com o motivo de cada uma.</td></tr>
-          <tr><th scope="row">Avaliar</th><td>Descobrir a exigência que elimina na hora da habilitação.</td><td>Resumo automático; a decisão fica com você.</td><td class="cj">Visita, patrimônio, atestados e prazo destacados, e parecer quando você pede.</td></tr>
+          <tr><th scope="row">Avaliar</th><td>Descobrir a exigência que elimina na hora da habilitação.</td><td>A IA resume o edital; a decisão fica com você.</td><td class="cj">Visita, patrimônio, atestados e prazo conferidos, e o parecer de quem é da área: vale ou não disputar.</td></tr>
           <tr><th scope="row">Depois</th><td>Torcer para ver a mudança de prazo.</td><td>Alertas que você configura.</td><td class="cj">Vigia 2x por dia no PNCP e histórico de quem ganhou.</td></tr>
           <tr><th scope="row">Para começar</th><td>-</td><td>Cadastro, senha, ligação do vendedor e contrato de meses.</td><td class="cj">Uma mensagem no WhatsApp e o teste com editais do seu estado já chega.</td></tr>
         </tbody>
@@ -335,5 +411,11 @@ noscript .alt{display:block}
 </script>
 <script src="q.js?v=4"></script>
 <script src="pd.js?v=1"></script>
+<script>
+(function(){var a=document.getElementById('pdTot'),b=document.getElementById('heroTot');if(!a||!b)return;
+ function cp(){var n=(a.firstChild&&a.firstChild.nodeType===3)?a.firstChild.nodeValue.trim():'';if(/^\d+$/.test(n))b.textContent=n;}
+ new MutationObserver(cp).observe(a,{childList:true,subtree:true,characterData:true});
+ var z=document.getElementById('wpp');if(z)document.getElementById('heroZap').href=z.href;})();
+</script>
 </body>
 </html>
