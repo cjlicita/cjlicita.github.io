@@ -20,6 +20,18 @@
 .form textarea{width:100%;min-height:90px;margin-bottom:10px;font:600 15px Manrope;padding:12px;border-radius:12px;border:1px solid var(--linha);background:var(--bg)}
 .b[disabled]{opacity:.55;cursor:wait}
 .rod a{color:var(--cinza)}
+/* indique e ganhe (21/12) */
+.indg{margin:22px auto 0;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:22px;padding:22px 26px}
+.indg .ic{width:58px;height:58px;border-radius:16px;background:rgba(185,133,31,.12);display:grid;place-items:center;color:var(--ouro)}
+.indg .ic svg{width:30px;height:30px}
+.indg h3{margin:0 0 4px;font:800 20px Manrope,sans-serif;color:var(--navy)}.indg h3 em{font-style:normal;color:var(--ouro)}
+.indg p{margin:0;color:var(--txt);font-size:14.5px}
+.indg .pas{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.indg .pas span{font:700 12px "JetBrains Mono",monospace;color:var(--navy);background:var(--bg);border:1px solid var(--linha);border-radius:999px;padding:5px 10px}
+.indok{font:700 13px Manrope,sans-serif;margin:-4px 0 10px;min-height:16px}
+.indok.s{color:#1F7A4A}.indok.n{color:var(--verm)}
+.tot s{color:var(--cinza);font-size:15px;margin-right:8px;font-weight:600}
+@media (max-width:900px){.indg{grid-template-columns:1fr}}
 /* o que você recebe + lupa (21/12) */
 .receb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:34px;align-items:center;margin:56px auto 0}
 .receb h2{font:800 clamp(26px,3vw,36px)/1.15 Manrope,sans-serif;color:var(--navy);margin:6px 0 12px}
@@ -164,6 +176,13 @@ body:has(.barra.on) .lupa{bottom:92px}
     <p>Sem contrato, sem assinatura, sem ficar preso a ninguém. Você diz o que procura, paga só pelo que quiser receber e pronto.</p></div>
     <div class="bts"><button class="b ouro" onclick="document.querySelector('.busca').scrollIntoView({behavior:'smooth',block:'center'})">Buscar agora</button><button class="b cl" onclick="abrirLupa()">Não achou? Use a lupa</button></div>
   </div></div>
+  <div class="wrap"><div class="indg" id="indique">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.6"/><path d="M2.5 20c.6-3.4 2.8-5.3 5.5-5.3s4.9 1.9 5.5 5.3M14.2 14.8c.9-.6 1.8-.9 2.8-.9 2.3 0 4 1.6 4.5 4.6"/></svg></div>
+    <div><h3>Indique e ganhe. <em>Quem chega por você também ganha.</em></h3>
+      <p>Toda compra gera o seu código de indicação. A construtora que comprar com ele ganha <b id="indPct">10%</b> de desconto na primeira compra; você ganha <b id="indBon">1 parecer avulso de bônus</b> a cada indicação que fechar.</p>
+      <div class="pas"><span>1 · compre e receba seu código</span><span>2 · mande o link para outra construtora</span><span>3 · ela compra, você ganha</span></div></div>
+    <button class="b ouro" onclick="document.querySelector('.busca').scrollIntoView({behavior:'smooth',block:'center'})">Começar</button>
+  </div></div>
 </section>
 
 <section class="tela" id="t2"><div class="wrap">
@@ -199,6 +218,8 @@ body:has(.barra.on) .lupa{bottom:92px}
       <input id="fNome" placeholder="Seu nome">
       <input id="fEmail" type="email" placeholder="E-mail para receber os pareceres *" required>
       <input id="fZap" placeholder="WhatsApp com DDD" inputmode="tel">
+      <input id="fInd" placeholder="Código de indicação (opcional)" autocomplete="off" style="text-transform:uppercase">
+      <div class="indok" id="indOk"></div>
       <textarea id="fLivre" placeholder="Sob encomenda: descreva a obra (tipo, região, valor, quantas você quer)" hidden></textarea>
       <label class="ck"><input type="checkbox" id="fOk" required><span>Li e aceito a <a href="/privacidade/" target="_blank">política de privacidade</a>. Os dados servem só para entregar este pedido.</span></label>
       <div class="erro" id="erro"></div>
@@ -246,18 +267,20 @@ function desenhar(){var g=$('grade');
 $('grade').addEventListener('click',function(ev){var c=ev.target.closest('.ed');if(!c||!ev.target.closest('.add'))return;var e=res.itens[+c.dataset.i];
   if(sel.has(e.token))sel.delete(e.token);else{if(sel.size>=10)return;sel.set(e.token,e)}desenhar();atual()});
 function atual(){$('nCart').textContent=sel.size;$('bN').textContent=sel.size;$('barra').classList.toggle('on',sel.size>0&&$('t2').classList.contains('on'))}
-function total(){var p=precos[pacote];if(!p||!p.valor_centavos)return null;return pacote==='avulso'?p.valor_centavos*sel.size:p.valor_centavos}
+function bruto(){var p=precos[pacote];if(!p||!p.valor_centavos)return null;return pacote==='avulso'?p.valor_centavos*sel.size:p.valor_centavos}
+var indPct=0;
+function total(){var b=bruto();if(b==null)return null;return indPct?Math.max(100,b-Math.round(b*indPct/100)):b}
 function pedido(){var l=[...sel.values()];
   $('listaSel').innerHTML=l.length?l.map(function(e){return '<li>'+esc(e.municipio)+' · '+esc(e.tipo)+'<span>'+esc(e.faixa)+'</span></li>'}).join(''):'<li>Nenhum edital escolhido<span>'+(pacote==='avulso'?'escolha pelo menos 1':'a gente escolhe por você')+'</span></li>';
   $('pedSub').textContent=l.length+' edita'+(l.length===1?'l':'is')+' · '+({avulso:'Avulso',p4:'Pacote 4',sob:'Sob encomenda'})[pacote];
-  var t=total();$('tot').textContent=t?reais(t):'em breve';$('fLivre').hidden=pacote!=='sob';
+  var t=total(),bb=bruto();$('tot').innerHTML=t?(indPct&&bb!==t?'<s>'+reais(bb)+'</s>':'')+reais(t):'em breve';$('fLivre').hidden=pacote!=='sob';
   [].forEach.call(document.querySelectorAll('.pac'),function(x){x.classList.toggle('on',x.dataset.p===pacote)})}
 $('pacs').addEventListener('click',function(ev){var p=ev.target.closest('.pac');if(!p)return;pacote=p.dataset.p;pedido()});
 function erro(m){var e=$('erro');e.textContent=m;e.classList.toggle('on',!!m)}
 var MSG={cnpj_invalido:'Confira o CNPJ.',email_invalido:'Confira o e-mail.',escolha_editais:'No avulso, escolha pelo menos 1 edital.',editais_demais:'O Pacote 4 vai até 4 editais.',
-  precos_nao_definidos:'A loja ainda não está vendendo. Fale com a gente no WhatsApp.',edital_fechou:'Algum edital escolhido fechou. Refaça a busca.',pagamento_nao_configurado:'Pagamento em configuração. Fale com a gente no WhatsApp.'};
+  precos_nao_definidos:'A loja ainda não está vendendo. Fale com a gente no WhatsApp.',edital_fechou:'Algum edital escolhido fechou. Refaça a busca.',pagamento_nao_configurado:'Pagamento em configuração. Fale com a gente no WhatsApp.',indicacao_invalida:'Código de indicação não encontrado.',indicacao_propria:'Não dá para usar o próprio código de indicação.',indicacao_so_primeira:'O desconto de indicação vale só na primeira compra do CNPJ.'};
 function pagar(ev){ev.preventDefault();erro('');if(pacote==='sob'&&$('fLivre').value.trim().length<8){erro('Descreva a obra que você procura.');$('fLivre').focus();return}var b=$('bPagar');b.disabled=true;b.textContent='Gerando o pagamento…';
-  var corpo={pacote:pacote,uf:uf,tokens:[...sel.keys()],cnpj:$('fCnpj').value,empresa:$('fEmp').value,nome:$('fNome').value,email:$('fEmail').value,whatsapp:$('fZap').value,
+  var corpo={pacote:pacote,uf:uf,tokens:[...sel.keys()],cnpj:$('fCnpj').value,empresa:$('fEmp').value,nome:$('fNome').value,email:$('fEmail').value,whatsapp:$('fZap').value,indicacao:indPct?$('fInd').value:null,
     pedido_livre:pacote==='sob'?$('fLivre').value:null,filtro:{uf:uf,vmin:+$('vmin').value,vmax:+$('vmax').value,prazo:+$('prazo').value}};
   api('/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})
   .then(function(j){try{localStorage.setItem('cj_loja_pedido',j.codigo)}catch(_){}location.href=j.url})
@@ -269,13 +292,22 @@ document.querySelectorAll('#steps li[data-s]').forEach(function(li){li.onclick=f
 $('ufs').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;uf=b.dataset.uf;sel.clear();atual();[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});[].forEach.call(document.querySelectorAll('#rd .uf'),function(x){x.classList.toggle('on',x.dataset.uf===uf)})});
 $('tipos').addEventListener('click',function(ev){var b=ev.target.closest('button');if(b)b.classList.toggle('on')});
 radar();
+function checaInd(){var c=$('fInd').value.toUpperCase().replace(/[^A-Z0-9]/g,''),o=$('indOk');
+  if(c.length<6){indPct=0;o.textContent='';o.className='indok';if($('t3').classList.contains('on'))pedido();return}
+  api('/indicacao?c='+encodeURIComponent(c)).then(function(j){indPct=j.valido?j.desconto_pct:0;
+    o.textContent=j.valido?'✓ Indicação aceita: '+j.desconto_pct+'% de desconto na primeira compra.':'Código não encontrado.';o.className='indok '+(j.valido?'s':'n');
+    try{if(j.valido)localStorage.setItem('cj_loja_ind',c)}catch(_){}
+    if($('t3').classList.contains('on'))pedido()}).catch(function(e){console.warn('indicacao',e)})}
+var indT;$('fInd').addEventListener('input',function(){clearTimeout(indT);indT=setTimeout(checaInd,500)});
+(function(){var c=new URLSearchParams(location.search).get('ind');try{c=c||localStorage.getItem('cj_loja_ind')}catch(_){}
+  if(c){$('fInd').value=c.toUpperCase();checaInd()}})();
 function abrirLupa(){$('mLupa').classList.add('on');setTimeout(function(){$('lupaTxt').focus()},50)}
 function fecharLupa(){$('mLupa').classList.remove('on')}
 document.querySelector('#mLupa .ex').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var t=$('lupaTxt');t.value=(t.value?t.value+'; ':'')+b.textContent;t.focus()});
 function enviarLupa(){var t=$('lupaTxt').value.trim();if(t.length<8){$('lupaTxt').focus();return}
   pacote='sob';$('fLivre').value=t;fecharLupa();ir(3);setTimeout(function(){$('fLivre').scrollIntoView({block:'center'})},80)}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharLupa()});
-api('/precos').then(function(j){j.forEach(function(p){precos[p.pacote]=p;$('pz-'+p.pacote).textContent=p.valor_centavos?reais(p.valor_centavos):'em breve'})}).catch(function(e){console.warn('precos',e)});
+api('/precos').then(function(j){j.forEach(function(p){precos[p.pacote]=p;if(p.indicacao_desconto_pct){$('indPct').textContent=p.indicacao_desconto_pct+'%';$('indBon').textContent=p.indicacao_bonus}$('pz-'+p.pacote).textContent=p.valor_centavos?reais(p.valor_centavos):'em breve'})}).catch(function(e){console.warn('precos',e)});
 function radar(){var K='sb_publishable_eC3eg6R9GswbMee6IQpe6g_CtTvUfIq',GIRO=6;
   // posição aproximada no mapa (ângulo a partir do norte, sentido horário; raio em % do círculo)
   var POS={MG:{a:330,r:30},ES:{a:60,r:34},RJ:{a:135,r:30},SP:{a:235,r:32}};

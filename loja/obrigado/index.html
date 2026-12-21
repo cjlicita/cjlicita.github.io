@@ -8,6 +8,17 @@
 <link rel="icon" href="/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/loja/loja.css?v=1">
+<style>
+.indica{display:none;margin-top:20px;background:var(--navy);color:#F4F1EA;border-radius:18px;padding:20px 22px}
+.indica.on{display:block}
+.indica .k{color:#E0B354}
+.indica h4{margin:6px 0 8px;font:800 20px Manrope,sans-serif;color:#fff}
+.indica p{margin:0 0 12px;color:#C9D2DD;font-size:15px}
+.indica .cod{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.indica .cod b{font:800 22px "JetBrains Mono",monospace;letter-spacing:2px;color:#E0B354;background:rgba(224,179,84,.12);border:1px dashed #E0B354;border-radius:12px;padding:8px 14px}
+.indica button,.indica a.zap{border:0;border-radius:999px;padding:10px 16px;font:800 14px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.indica button{background:#E0B354;color:#14213D}.indica a.zap{background:#25D366;color:#fff}
+</style>
 </head>
 <body>
 <header class="top"><div class="in"><a class="mk" href="/"><img src="/logo-cj.png" alt="">Cj Licita <small>Loja de licitações</small></a></div></header>
@@ -20,6 +31,11 @@
     <h2 style="margin:8px 0 12px;font-size:30px" id="tit">Conferindo o pagamento…</h2>
     <p style="color:var(--txt);font-size:17px" id="txt">Isso leva poucos segundos.</p>
     <div class="ent" style="margin-top:18px"><div><h4>O que acontece agora</h4><div class="o">1) A gente lê cada edital inteiro e confere com uma segunda leitura. 2) O parecer chega no e-mail informado, com órgão, objeto, link do edital e o veredito. 3) Se o prazo mudar ou o edital for suspenso, você é avisado.</div></div></div>
+    <div class="indica" id="indica"><div class="k">Indique e ganhe</div>
+      <h4>Conhece outra construtora que disputa obra pública?</h4>
+      <p id="indTxt">—</p>
+      <div class="cod"><b id="indCod">—</b><button onclick="copiar()" id="bCop">Copiar link</button><a class="zap" id="indZap" target="_blank" rel="noopener">Mandar no WhatsApp</a></div>
+    </div>
     <p style="margin-top:18px"><a class="b2" href="https://wa.me/5524988176659?text=Oi%2C%20fiz%20um%20pedido%20na%20Loja%20de%20Licita%C3%A7%C3%B5es" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
   </div>
 </div></div>
@@ -35,10 +51,16 @@ function ver(){if(!cod){$('tit').textContent='Não achei o número do pedido';$(
     $('cod').textContent=j.codigo;$('pc').textContent=NOME[j.pacote]||j.pacote;$('ne').textContent=j.editais||'a escolher';
     $('vl').textContent='R$ '+(j.valor_centavos/100).toLocaleString('pt-BR',{minimumFractionDigits:2});
     var pago=['pago','em_leitura','entregue'].indexOf(j.status)>=0;$('st').textContent=pago?'pago':j.status;
-    if(pago){$('tit').textContent='Pagamento confirmado.';$('txt').textContent='Seu pedido '+j.codigo+' entrou na fila de leitura. O parecer chega no seu e-mail.'}
+    if(pago){$('tit').textContent='Pagamento confirmado.';$('txt').textContent='Seu pedido '+j.codigo+' entrou na fila de leitura. O parecer chega no seu e-mail.';
+      if(j.cod_indicacao){LINK='https://cjlicita.github.io/loja/?ind='+j.cod_indicacao;$('indCod').textContent=j.cod_indicacao;
+        $('indTxt').textContent='Mande seu código. Ela ganha '+j.indicacao_desconto_pct+'% de desconto na primeira compra, e você ganha '+j.indicacao_bonus+' a cada indicação que comprar.';
+        $('indZap').href='https://wa.me/?text='+encodeURIComponent('Uso a Cj Licita para achar obra pública com o edital já lido e o parecer. Com meu código '+j.cod_indicacao+' você ganha '+j.indicacao_desconto_pct+'% na primeira compra: '+LINK);
+        $('indica').classList.add('on')}}
     else if(++tent<6){setTimeout(ver,5000)}
     else{$('tit').textContent='Ainda não vimos o pagamento';$('txt').textContent='Se você pagou com Pix, pode levar alguns minutos. Guarde o comprovante; se não chegar e-mail em 1 hora, fale com a gente.'}
   }).catch(function(e){console.warn(e);$('tit').textContent='Não consegui conferir agora';$('txt').textContent='Seu pagamento não se perde. Fale com a gente no WhatsApp informando o pedido.'})}
+var LINK='';
+function copiar(){var b=$('bCop');(navigator.clipboard?navigator.clipboard.writeText(LINK):Promise.reject()).then(function(){b.textContent='Link copiado'},function(){prompt('Copie o link:',LINK)})}
 ver();
 </script>
 </body>
