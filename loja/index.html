@@ -20,6 +20,44 @@
 .form textarea{width:100%;min-height:90px;margin-bottom:10px;font:600 15px Manrope;padding:12px;border-radius:12px;border:1px solid var(--linha);background:var(--bg)}
 .b[disabled]{opacity:.55;cursor:wait}
 .rod a{color:var(--cinza)}
+/* o que você recebe + lupa (21/12) */
+.receb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:34px;align-items:center;margin:56px auto 0}
+.receb h2{font:800 clamp(26px,3vw,36px)/1.15 Manrope,sans-serif;color:var(--navy);margin:6px 0 12px}
+.receb h2 em{font-style:normal;color:var(--ouro)}
+.receb ol{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.receb ol li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;font-size:15px;color:var(--txt)}
+.receb ol li i{font:800 12px "JetBrains Mono",monospace;color:#fff;background:var(--navy);border-radius:9px;height:30px;display:grid;place-items:center;font-style:normal}
+.receb ol li b{display:block;color:var(--navy)}
+.parecer{background:#fff;border:1px solid var(--linha);border-radius:20px;box-shadow:0 30px 60px -36px rgba(20,33,61,.55);overflow:hidden;font-size:14px}
+.parecer .cab{background:var(--navy);color:#F4F1EA;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.parecer .cab b{font:800 14px Manrope,sans-serif}.parecer .cab small{font:600 11px "JetBrains Mono",monospace;color:#E0B354;letter-spacing:1px}
+.parecer .corpo{padding:16px 18px;display:grid;gap:10px}
+.parecer .lin{display:grid;grid-template-columns:120px 1fr;gap:10px;border-bottom:1px dashed var(--linha);padding-bottom:8px}
+.parecer .lin span{font:700 11px "JetBrains Mono",monospace;color:var(--cinza);text-transform:uppercase;letter-spacing:.5px;padding-top:2px}
+.parecer .ok{color:#1F7A4A;font-weight:700}.parecer .nao{color:var(--verm);font-weight:700}
+.parecer .vered{display:block;color:var(--navy);font-size:14px;background:rgba(185,133,31,.1);border:1px solid rgba(185,133,31,.4);border-radius:14px;padding:12px 14px}
+.parecer .vered b{font:800 16px Manrope,sans-serif;color:var(--navy)}
+.parecer .rot{font:600 11px "JetBrains Mono",monospace;color:var(--cinza);text-align:center;padding:0 18px 14px}
+.semmens{margin:44px auto 0;background:var(--navy);color:#F4F1EA;border-radius:22px;padding:26px 28px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+.semmens:before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(224,179,84,.25);box-shadow:0 0 0 40px rgba(224,179,84,.05),0 0 0 80px rgba(224,179,84,.03)}
+.semmens h3{font:800 22px/1.25 Manrope,sans-serif;margin:0 0 6px;color:#fff}.semmens h3 em{font-style:normal;color:#E0B354}
+.semmens p{margin:0;color:#C9D2DD;font-size:15px;max-width:620px}
+.semmens .bts{display:flex;gap:10px;flex-wrap:wrap;position:relative}
+.semmens .b.cl{background:transparent;border:1px solid rgba(224,179,84,.6);color:#E0B354}
+.lupa{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:10px;background:var(--ouro);color:#fff;border:0;border-radius:999px;padding:12px 18px 12px 14px;font:800 14px Manrope,sans-serif;cursor:pointer;box-shadow:0 16px 34px -14px rgba(20,33,61,.7);transition:bottom .2s}
+.lupa svg{width:22px;height:22px}
+body:has(.barra.on) .lupa{bottom:92px}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(14,24,48,.55);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.on{display:flex}
+.modal .cx{background:var(--bg);border-radius:22px;max-width:560px;width:100%;padding:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.modal h3{margin:0 0 6px;font:800 22px Manrope,sans-serif;color:var(--navy)}
+.modal p{margin:0 0 12px;color:var(--cinza);font-size:14.5px}
+.modal textarea{width:100%;min-height:110px;font:600 15px Manrope,sans-serif;padding:12px;border-radius:12px;border:1px solid var(--linha);background:#fff;margin-bottom:10px}
+.modal .ex{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.modal .ex button{border:1px dashed var(--ouro);background:#fff;color:var(--navy);border-radius:999px;padding:6px 12px;font:700 12.5px Manrope,sans-serif;cursor:pointer}
+.modal .acs{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.modal .fechar{background:none;border:0;color:var(--cinza);font:700 14px Manrope,sans-serif;cursor:pointer}
+@media (max-width:900px){.receb{grid-template-columns:1fr}.parecer .lin{grid-template-columns:96px 1fr}.lupa span{display:none}.lupa{padding:14px}}
 .selos{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}.selos span{background:#fff;border:1px solid var(--linha);border-radius:999px;padding:8px 14px;font:700 13px Manrope,sans-serif;color:var(--navy)}
 /* radar girando (21/12) */
 .topo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:34px;align-items:center}
@@ -94,6 +132,38 @@
     <div><span class="n">03</span><b>Pague por edital ou pacote</b><p>Pix ou cartão, pela InfinitePay. Sem assinatura, sem contrato de meses.</p></div>
     <div><span class="n">04</span><b>Receba com parecer</b><p>Edital lido, conferido e com o veredito, no seu e-mail.</p></div>
   </div></div>
+  <div class="wrap"><div class="receb">
+    <div>
+      <div class="k">O que chega no seu e-mail</div>
+      <h2>Não é uma lista de editais. <em>É a obra lida e decidida.</em></h2>
+      <p class="lead" style="margin:0">Para cada licitação escolhida, você recebe um parecer de uma página com o que importa para decidir, e o edital completo junto.</p>
+      <ol>
+        <li><i>01</i><div><b>Identificação completa</b>Órgão, objeto, valor estimado, data e hora da sessão e link oficial do PNCP.</div></li>
+        <li><i>02</i><div><b>Habilitação contra o seu CNPJ</b>Atestados, capital social e índices exigidos: o que você já cumpre e o que falta.</div></li>
+        <li><i>03</i><div><b>Pontos de atenção</b>Cláusulas que eliminam, visita técnica, garantia, prazo de execução e medição.</div></li>
+        <li><i>04</i><div><b>Veredito com o porquê</b>Vale ou não vale disputar, revisado por uma pessoa antes de sair.</div></li>
+        <li><i>05</i><div><b>Acompanhamento até a sessão</b>Se mudar prazo, sair errata ou suspender, a gente avisa.</div></li>
+      </ol>
+    </div>
+    <div class="parecer" aria-label="Exemplo ilustrativo de parecer">
+      <div class="cab"><b>Parecer · Pavimentação e drenagem</b><small>EXEMPLO</small></div>
+      <div class="corpo">
+        <div class="lin"><span>Onde</span><div>Prefeitura no interior do RJ · Concorrência eletrônica</div></div>
+        <div class="lin"><span>Valor</span><div>R$ 4,8 milhões · execução em 10 meses</div></div>
+        <div class="lin"><span>Sessão</span><div>em 18 dias · visita técnica facultativa</div></div>
+        <div class="lin"><span>Atestados</span><div><span class="ok">✓ cumpre</span> pavimentação asfáltica 50% do quantitativo</div></div>
+        <div class="lin"><span>Capital</span><div><span class="ok">✓ cumpre</span> capital social mínimo de 10%</div></div>
+        <div class="lin"><span>Atenção</span><div><span class="nao">! garantia de 5%</span> da proposta, prever no caixa</div></div>
+        <div class="vered"><b>Vale disputar.</b> Exigências compatíveis com o seu porte; o risco está no prazo apertado de mobilização.</div>
+      </div>
+      <div class="rot">exemplo ilustrativo · o seu vem com os dados reais do edital</div>
+    </div>
+  </div></div>
+  <div class="wrap"><div class="semmens">
+    <div><h3>Não quer a burocracia de mensalidade? <em>Busque e receba por encomenda.</em></h3>
+    <p>Sem contrato, sem assinatura, sem ficar preso a ninguém. Você diz o que procura, paga só pelo que quiser receber e pronto.</p></div>
+    <div class="bts"><button class="b ouro" onclick="document.querySelector('.busca').scrollIntoView({behavior:'smooth',block:'center'})">Buscar agora</button><button class="b cl" onclick="abrirLupa()">Não achou? Use a lupa</button></div>
+  </div></div>
 </section>
 
 <section class="tela" id="t2"><div class="wrap">
@@ -130,7 +200,7 @@
       <input id="fEmail" type="email" placeholder="E-mail para receber os pareceres *" required>
       <input id="fZap" placeholder="WhatsApp com DDD" inputmode="tel">
       <textarea id="fLivre" placeholder="Sob encomenda: descreva a obra (tipo, região, valor, quantas você quer)" hidden></textarea>
-      <label class="ck"><input type="checkbox" id="fOk" required> Li e aceito a <a href="/privacidade/" target="_blank">política de privacidade</a>. Os dados servem só para entregar este pedido.</label>
+      <label class="ck"><input type="checkbox" id="fOk" required><span>Li e aceito a <a href="/privacidade/" target="_blank">política de privacidade</a>. Os dados servem só para entregar este pedido.</span></label>
       <div class="erro" id="erro"></div>
       <button class="b ouro" id="bPagar" style="width:100%;justify-content:center">Ir para o pagamento</button>
     </form>
@@ -141,6 +211,14 @@
 <footer class="rod">Cj Licita · <a href="/">site</a> · <a href="/o-que-fazemos/">o que fazemos e não fazemos</a> · <a href="/privacidade/">privacidade</a> · dados de licitações: PNCP</footer>
 <div class="barra" id="barra"><div class="in"><span class="t"><b id="bN">0</b> selecionadas para receber com parecer</span><button class="b" onclick="ir(3)">Continuar</button></div></div>
 
+<button class="lupa" onclick="abrirLupa()" aria-label="Pedir uma obra que não está na busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Procura algo específico?</span></button>
+<div class="modal" id="mLupa" onclick="if(event.target===this)fecharLupa()"><div class="cx" role="dialog" aria-labelledby="lupaT">
+  <h3 id="lupaT">Procura algo que não está na busca?</h3>
+  <p>Descreva a obra. A gente caça no PNCP e em outros portais e entrega o que encontrar, com parecer. É o formato <b>Sob encomenda</b>.</p>
+  <textarea id="lupaTxt" placeholder="Ex.: 4 obras de pavimentação de até R$ 5 milhões no RJ, com prazo de pelo menos 15 dias"></textarea>
+  <div class="ex"><button>4 obras de R$ 5 mi no RJ</button><button>Contenção de encosta em SP</button><button>Reforma de escola em MG</button><button>Obras de estatal ou concessionária</button></div>
+  <div class="acs"><button class="fechar" onclick="fecharLupa()">Fechar</button><button class="b ouro" onclick="enviarLupa()">Continuar com o pedido</button></div>
+</div></div>
 <script>
 var API='https://kgpbbvfvwhvlzahkxmqm.supabase.co/functions/v1/loja';
 var uf='RJ', res=null, sel=new Map(), pacote='p4', precos={};
@@ -178,7 +256,7 @@ $('pacs').addEventListener('click',function(ev){var p=ev.target.closest('.pac');
 function erro(m){var e=$('erro');e.textContent=m;e.classList.toggle('on',!!m)}
 var MSG={cnpj_invalido:'Confira o CNPJ.',email_invalido:'Confira o e-mail.',escolha_editais:'No avulso, escolha pelo menos 1 edital.',editais_demais:'O Pacote 4 vai até 4 editais.',
   precos_nao_definidos:'A loja ainda não está vendendo. Fale com a gente no WhatsApp.',edital_fechou:'Algum edital escolhido fechou. Refaça a busca.',pagamento_nao_configurado:'Pagamento em configuração. Fale com a gente no WhatsApp.'};
-function pagar(ev){ev.preventDefault();erro('');var b=$('bPagar');b.disabled=true;b.textContent='Gerando o pagamento…';
+function pagar(ev){ev.preventDefault();erro('');if(pacote==='sob'&&$('fLivre').value.trim().length<8){erro('Descreva a obra que você procura.');$('fLivre').focus();return}var b=$('bPagar');b.disabled=true;b.textContent='Gerando o pagamento…';
   var corpo={pacote:pacote,uf:uf,tokens:[...sel.keys()],cnpj:$('fCnpj').value,empresa:$('fEmp').value,nome:$('fNome').value,email:$('fEmail').value,whatsapp:$('fZap').value,
     pedido_livre:pacote==='sob'?$('fLivre').value:null,filtro:{uf:uf,vmin:+$('vmin').value,vmax:+$('vmax').value,prazo:+$('prazo').value}};
   api('/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})
@@ -191,6 +269,12 @@ document.querySelectorAll('#steps li[data-s]').forEach(function(li){li.onclick=f
 $('ufs').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;uf=b.dataset.uf;sel.clear();atual();[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});[].forEach.call(document.querySelectorAll('#rd .uf'),function(x){x.classList.toggle('on',x.dataset.uf===uf)})});
 $('tipos').addEventListener('click',function(ev){var b=ev.target.closest('button');if(b)b.classList.toggle('on')});
 radar();
+function abrirLupa(){$('mLupa').classList.add('on');setTimeout(function(){$('lupaTxt').focus()},50)}
+function fecharLupa(){$('mLupa').classList.remove('on')}
+document.querySelector('#mLupa .ex').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var t=$('lupaTxt');t.value=(t.value?t.value+'; ':'')+b.textContent;t.focus()});
+function enviarLupa(){var t=$('lupaTxt').value.trim();if(t.length<8){$('lupaTxt').focus();return}
+  pacote='sob';$('fLivre').value=t;fecharLupa();ir(3);setTimeout(function(){$('fLivre').scrollIntoView({block:'center'})},80)}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharLupa()});
 api('/precos').then(function(j){j.forEach(function(p){precos[p.pacote]=p;$('pz-'+p.pacote).textContent=p.valor_centavos?reais(p.valor_centavos):'em breve'})}).catch(function(e){console.warn('precos',e)});
 function radar(){var K='sb_publishable_eC3eg6R9GswbMee6IQpe6g_CtTvUfIq',GIRO=6;
   // posição aproximada no mapa (ângulo a partir do norte, sentido horário; raio em % do círculo)
