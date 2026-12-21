@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /amostra/
+Sitemap: https://cjlicita.github.io/sitemap.xml
