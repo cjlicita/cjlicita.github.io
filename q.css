@@ -1,5 +1,5 @@
 /* ---------- questionário ---------- */
-.q{--navy:#1C1C1E;--gold:#D9A441;--creme:#F4F1EA;--tinta:#1F1F22;--apagado:#62615D;--linha:#e3dfd3;--verde:#1f7a46;--erro:#b42318;
+.q{--navy:#14213D;--gold:#D9A441;--creme:#F4F1EA;--tinta:#1F1F22;--apagado:#62615D;--linha:#e3dfd3;--verde:#1f7a46;--erro:#b42318;
   background:var(--creme);color:var(--tinta);font:16px/1.55 Manrope,system-ui,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 .q *{box-sizing:border-box} .mono{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
 .q [hidden]{display:none!important}
@@ -37,7 +37,7 @@
 .btn.grande{font-size:17px;padding:16px 28px;box-shadow:0 14px 28px -12px rgba(217,164,65,.9)}
 .cnpj{display:flex;gap:10px;align-items:flex-end;margin-bottom:16px}
 .cnpj .c{flex:1;max-width:340px} .cnpj .btn{padding:12px 18px;margin-bottom:1px}
-.ficha{background:linear-gradient(135deg,#1C1C1E,#2E2E33);color:#F4F1EA;border-radius:16px;padding:16px 18px;margin:0 0 18px;font-size:14px}
+.ficha{background:linear-gradient(135deg,#14213D,#1E3B58);color:#F4F1EA;border-radius:16px;padding:16px 18px;margin:0 0 18px;font-size:14px}
 .ficha b{color:#fff} .ficha .fk{font:700 11px "JetBrains Mono",monospace;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
 .ficha .fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin-top:10px}
 .ficha .fl small{display:block;color:#A19E97;font-size:11px;text-transform:uppercase;letter-spacing:1px}
