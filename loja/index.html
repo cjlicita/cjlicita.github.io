@@ -31,7 +31,24 @@
 .indok{font:700 13px Manrope,sans-serif;margin:-4px 0 10px;min-height:16px}
 .indok.s{color:#1F7A4A}.indok.n{color:var(--verm)}
 .tot s{color:var(--cinza);font-size:15px;margin-right:8px;font-weight:600}
-@media (max-width:900px){.indg{grid-template-columns:1fr}}
+.niveis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.niveis div{background:var(--bg);border:1px solid var(--linha);border-radius:14px;padding:10px 12px}
+.niveis div.top{border-color:var(--ouro);background:rgba(185,133,31,.08)}
+.niveis small{display:block;font:700 11px "JetBrains Mono",monospace;color:var(--ouro);letter-spacing:.5px;text-transform:uppercase}
+.niveis b{display:block;font:800 15px Manrope,sans-serif;color:var(--navy);margin-top:2px}
+.niveis span{font-size:12.5px;color:var(--cinza)}
+.faq{margin:44px auto 0}
+.faq h2{font:800 clamp(24px,2.6vw,32px) Manrope,sans-serif;color:var(--navy);margin:6px 0 16px}
+.faq details{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font:800 16px Manrope,sans-serif;color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--ouro);font-size:20px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq details p{margin:10px 0 0;color:var(--txt);font-size:15px;line-height:1.55}
+.ordem{display:flex;align-items:center;gap:8px;font:700 13px Manrope,sans-serif;color:var(--cinza);width:100%}
+.ordem button{border:1px solid var(--linha);background:#fff;color:var(--navy);border-radius:999px;padding:6px 12px;font:700 13px Manrope,sans-serif;cursor:pointer}
+.ordem button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (max-width:900px){.indg{grid-template-columns:1fr}.niveis{grid-template-columns:1fr}}
 /* o que você recebe + lupa (21/12) */
 .receb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:34px;align-items:center;margin:56px auto 0}
 .receb h2{font:800 clamp(26px,3vw,36px)/1.15 Manrope,sans-serif;color:var(--navy);margin:6px 0 12px}
@@ -179,15 +196,32 @@ body:has(.barra.on) .lupa{bottom:92px}
   <div class="wrap"><div class="indg" id="indique">
     <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.6"/><path d="M2.5 20c.6-3.4 2.8-5.3 5.5-5.3s4.9 1.9 5.5 5.3M14.2 14.8c.9-.6 1.8-.9 2.8-.9 2.3 0 4 1.6 4.5 4.6"/></svg></div>
     <div><h3>Indique e ganhe. <em>Quem chega por você também ganha.</em></h3>
-      <p>Toda compra gera o seu código de indicação. A construtora que comprar com ele ganha <b id="indPct">10%</b> de desconto na primeira compra; você ganha <b id="indBon">1 parecer avulso de bônus</b> a cada indicação que fechar.</p>
-      <div class="pas"><span>1 · compre e receba seu código</span><span>2 · mande o link para outra construtora</span><span>3 · ela compra, você ganha</span></div></div>
+      <p>Toda compra gera o seu código de indicação. A construtora que comprar com ele ganha <b id="indPct">10%</b> de desconto na primeira compra. Você sobe de pacote conforme as indicações fecham:</p>
+      <div class="niveis">
+        <div><small>1ª e 2ª indicação</small><b>1 parecer avulso</b><span>de bônus a cada uma</span></div>
+        <div><small>3ª indicação</small><b>Pacote 4 de bônus</b><span>4 editais com parecer</span></div>
+        <div class="top"><small>5ª indicação</small><b>Busca sob encomenda</b><span>você diz a obra, a gente caça</span></div>
+      </div>
+      <div class="pas"><span>1 · compre e receba seu código</span><span>2 · mande o link para outra construtora</span><span>3 · ela compra, você sobe de pacote</span></div></div>
     <button class="b ouro" onclick="document.querySelector('.busca').scrollIntoView({behavior:'smooth',block:'center'})">Começar</button>
+  </div></div>
+  <div class="wrap"><div class="faq" id="faq">
+    <div class="k">Perguntas da loja</div><h2>Antes de comprar</h2>
+    <details><summary>Preciso assinar alguma coisa ou pagar mensalidade?</summary><p>Não. Você paga só pelo pedido que fizer: por edital, pacote de 4 ou busca sob encomenda. Sem contrato e sem renovação automática.</p></details>
+    <details><summary>Em quanto tempo recebo o parecer?</summary><p>Em até 2 dias úteis depois do pagamento, no e-mail informado. Se a sessão da licitação for antes disso, a gente prioriza o seu pedido.</p></details>
+    <details><summary>Por que não aparece o órgão nem o edital antes de comprar?</summary><p>Porque o trabalho está justamente em achar, ler e conferir. Antes da compra você vê cidade, tipo de obra, faixa de valor, prazo e quantas exigências podem eliminar; o resto chega no parecer.</p></details>
+    <details><summary>E se a licitação for suspensa ou o prazo mudar?</summary><p>A gente acompanha até a sessão e avisa você. Se o edital for revogado antes de o parecer sair, você troca por outra obra da mesma faixa.</p></details>
+    <details><summary>Vocês garantem que eu vou ganhar?</summary><p>Não. Ninguém garante vitória em licitação. O parecer mostra se vale a pena disputar e o que precisa estar pronto; quem disputa é a sua empresa.</p></details>
+    <details><summary>Não achei a obra que eu queria. E agora?</summary><p>Use a lupa e descreva o que procura. Na busca sob encomenda a gente caça no PNCP e em outros portais e entrega o que encontrar, com parecer.</p></details>
+    <details><summary>Como funciona a indicação?</summary><p>Depois de pagar, você recebe um código. Quem comprar com ele ganha 10% na primeira compra. Você ganha 1 parecer avulso na 1ª e na 2ª indicação, um Pacote 4 na 3ª e uma busca sob encomenda na 5ª. Contam só as indicações pagas, e não vale usar o próprio código.</p></details>
+    <details><summary>Quais formas de pagamento?</summary><p>Pix ou cartão de crédito, pela InfinitePay. O link de pagamento vale por 2 dias.</p></details>
   </div></div>
 </section>
 
 <section class="tela" id="t2"><div class="wrap">
   <div class="res-top">
     <div><div class="k">Resultado da busca · fonte PNCP</div><h2 id="resT">—</h2></div>
+    <div class="ordem" id="ordem">Ordenar: <button data-o="prazo" class="on">prazo mais curto</button><button data-o="folga">mais tempo para preparar</button><button data-o="valor">maior valor</button><button data-o="cidade">cidade A–Z</button></div>
     <div class="resumo"><div><b id="rN">0</b><span>licitações abertas</span></div><div><b id="rV">—</b><span>somadas</span></div><div><b id="rC">0</b><span>cidades</span></div></div>
   </div>
   <div class="grade" id="grade"></div>
@@ -254,7 +288,13 @@ function filtroQS(){var t=[].map.call(document.querySelectorAll('#tipos .on'),fu
 function buscar(){var b=$('bBuscar');b.disabled=true;$('aoVivo').textContent='consultando o PNCP…';
   api('/catalogo?'+filtroQS()).then(function(j){res=j;$('aoVivo').innerHTML='<b>'+j.total+'</b> abertas agora em '+uf+' · '+brl(j.soma)+' somadas';ir(2);desenhar()})
   .catch(function(e){console.warn(e);$('aoVivo').textContent='Não consegui consultar agora. Tente de novo em instantes.'}).finally(function(){b.disabled=false})}
-function desenhar(){var g=$('grade');
+var ORD='prazo';
+function vfaixa(f){var m=String(f||'').match(/R\$ ([\d.,]+) (mi|mil)/);if(!m)return String(f).indexOf('acima')>=0?2e7:0;return parseFloat(m[1].replace(',','.'))*(m[2]==='mi'?1e6:1e3)}
+function ordenar(){if(!res||!res.itens)return;var f={prazo:function(a,b){return a.dias-b.dias},folga:function(a,b){return b.dias-a.dias},
+  valor:function(a,b){return vfaixa(b.faixa)-vfaixa(a.faixa)},cidade:function(a,b){return String(a.municipio).localeCompare(b.municipio,'pt-BR')}}[ORD];res.itens.sort(f)}
+$('ordem').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;ORD=b.dataset.o;
+  [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});desenhar()});
+function desenhar(){var g=$('grade');ordenar();
   $('resT').innerHTML=res.total?'Obras abertas em <em>'+uf+'</em>, de '+$('vmin').selectedOptions[0].text+' a '+$('vmax').selectedOptions[0].text:'Nada com esses filtros';
   $('rN').textContent=res.total;$('rV').textContent=brl(res.soma);$('rC').textContent=res.cidades;
   if(!res.total){g.innerHTML='<div class="vazio">Nenhuma licitação aberta com esses filtros. Amplie a faixa ou peça <a href="#" onclick="pacote=\'sob\';ir(3);return false">sob encomenda</a>.</div>';return}
@@ -307,7 +347,7 @@ document.querySelector('#mLupa .ex').addEventListener('click',function(ev){var b
 function enviarLupa(){var t=$('lupaTxt').value.trim();if(t.length<8){$('lupaTxt').focus();return}
   pacote='sob';$('fLivre').value=t;fecharLupa();ir(3);setTimeout(function(){$('fLivre').scrollIntoView({block:'center'})},80)}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharLupa()});
-api('/precos').then(function(j){j.forEach(function(p){precos[p.pacote]=p;if(p.indicacao_desconto_pct){$('indPct').textContent=p.indicacao_desconto_pct+'%';$('indBon').textContent=p.indicacao_bonus}$('pz-'+p.pacote).textContent=p.valor_centavos?reais(p.valor_centavos):'em breve'})}).catch(function(e){console.warn('precos',e)});
+api('/precos').then(function(j){j.forEach(function(p){precos[p.pacote]=p;if(p.indicacao_desconto_pct)$('indPct').textContent=p.indicacao_desconto_pct+'%';$('pz-'+p.pacote).textContent=p.valor_centavos?reais(p.valor_centavos):'em breve'})}).catch(function(e){console.warn('precos',e)});
 function radar(){var K='sb_publishable_eC3eg6R9GswbMee6IQpe6g_CtTvUfIq',GIRO=6;
   // posição aproximada no mapa (ângulo a partir do norte, sentido horário; raio em % do círculo)
   var POS={MG:{a:330,r:30},ES:{a:60,r:34},RJ:{a:135,r:30},SP:{a:235,r:32}};

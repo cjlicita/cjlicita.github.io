@@ -53,7 +53,7 @@ function ver(){if(!cod){$('tit').textContent='Não achei o número do pedido';$(
     var pago=['pago','em_leitura','entregue'].indexOf(j.status)>=0;$('st').textContent=pago?'pago':j.status;
     if(pago){$('tit').textContent='Pagamento confirmado.';$('txt').textContent='Seu pedido '+j.codigo+' entrou na fila de leitura. O parecer chega no seu e-mail.';
       if(j.cod_indicacao){LINK='https://cjlicita.github.io/loja/?ind='+j.cod_indicacao;$('indCod').textContent=j.cod_indicacao;
-        $('indTxt').textContent='Mande seu código. Ela ganha '+j.indicacao_desconto_pct+'% de desconto na primeira compra, e você ganha '+j.indicacao_bonus+' a cada indicação que comprar.';
+        $('indTxt').textContent='Mande seu código. Ela ganha '+j.indicacao_desconto_pct+'% de desconto na primeira compra. Você ganha 1 parecer avulso na 1ª e na 2ª indicação que comprar, um Pacote 4 na 3ª e uma busca sob encomenda na 5ª.';
         $('indZap').href='https://wa.me/?text='+encodeURIComponent('Uso a Cj Licita para achar obra pública com o edital já lido e o parecer. Com meu código '+j.cod_indicacao+' você ganha '+j.indicacao_desconto_pct+'% na primeira compra: '+LINK);
         $('indica').classList.add('on')}}
     else if(++tent<6){setTimeout(ver,5000)}
