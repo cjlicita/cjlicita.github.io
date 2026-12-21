@@ -15,7 +15,7 @@ DOMINIO = "https://cjlicita.github.io"
 RAIZ = pathlib.Path(__file__).resolve().parent
 ZAP = "https://wa.me/5524988176659"
 ABAS = [("/como-funciona/", "Como funciona"), ("/o-que-fazemos/", "Fazemos e não fazemos"),
-        ("/planos/", "Planos"), ("/perguntas/", "Perguntas")]
+        ("/planos/", "Planos"), ("/perguntas/", "Perguntas"), ("/loja/", "Loja")]
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 log = logging.getLogger("paginas")
@@ -114,9 +114,10 @@ def montar() -> int:
     hoje = dt.date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"  <url><loc>{DOMINIO}{r}</loc><lastmod>{hoje}</lastmod></url>" for r in rotas]
+    sm += [f"  <url><loc>{DOMINIO}/loja/</loc><lastmod>{hoje}</lastmod></url>"]  # loja é página própria (não vem de _paginas)
     sm.append("</urlset>")
     (RAIZ / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
-    (RAIZ / "robots.txt").write_text(f"User-agent: *\nDisallow: /amostra/\nSitemap: {DOMINIO}/sitemap.xml\n", encoding="utf-8")
+    (RAIZ / "robots.txt").write_text(f"User-agent: *\nDisallow: /amostra/\nDisallow: /loja/obrigado/\nSitemap: {DOMINIO}/sitemap.xml\n", encoding="utf-8")
     log.info("sitemap com %d páginas", len(rotas))
     return 0
 

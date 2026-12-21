@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /amostra/
+Disallow: /loja/obrigado/
 Sitemap: https://cjlicita.github.io/sitemap.xml

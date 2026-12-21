@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://cjlicita.github.io/loja/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cj Licita">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Loja de Licitações · Cj Licita">
+<meta property="og:description" content="Escolha a obra pública que você quer e receba com o edital lido e o parecer: vale ou não disputar. Sem mensalidade.">
+<meta property="og:image" content="https://cjlicita.github.io/loja/capa-loja.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Loja de Licitações da Cj Licita: obras públicas com parecer, sem mensalidade.">
+<meta property="og:url" content="https://cjlicita.github.io/loja/">
+<meta name="twitter:card" content="summary_large_image">
 <title>Loja de Licitações · Cj Licita</title>
 <meta name="description" content="Escolha as licitações de obra que você quer e receba cada uma com o edital lido e o parecer: vale ou não disputar.">
 <meta name="theme-color" content="#FAF7F0">
@@ -20,6 +31,44 @@
 .form textarea{width:100%;min-height:90px;margin-bottom:10px;font:600 15px Manrope;padding:12px;border-radius:12px;border:1px solid var(--linha);background:var(--bg)}
 .b[disabled]{opacity:.55;cursor:wait}
 .rod a{color:var(--cinza)}
+/* fecha em breve, Luiz, avise, ranking, barra celular (21/12) */
+.fecha{margin:18px auto 0;display:flex;align-items:center;gap:0;background:var(--navy);border-radius:16px;overflow:hidden;color:#F4F1EA}
+.fecha .rot{flex:0 0 auto;background:#B42318;color:#fff;font:800 12px "JetBrains Mono",monospace;letter-spacing:1px;padding:14px 16px;display:flex;align-items:center;gap:8px}
+.fecha .rot i{width:8px;height:8px;border-radius:50%;background:#fff;animation:pisca 1.2s infinite}
+@keyframes pisca{50%{opacity:.2}}
+.fecha .trilho{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.fecha .fila{display:flex;gap:28px;width:max-content;animation:rola 60s linear infinite;padding:0 14px}
+.fecha:hover .fila{animation-play-state:paused}
+@keyframes rola{to{transform:translateX(-50%)}}
+.fecha .it{display:flex;gap:8px;align-items:center;white-space:nowrap;font-size:14px;cursor:pointer;background:none;border:0;color:inherit;font-family:Manrope,sans-serif}
+.fecha .it b{font:800 13px "JetBrains Mono",monospace;color:#E0B354}
+.fecha .it em{font-style:normal;font:800 12px "JetBrains Mono",monospace;background:rgba(255,255,255,.1);border-radius:6px;padding:3px 7px}
+.fecha .it em.u{background:#B42318}
+.baixar{display:inline-flex;align-items:center;gap:10px;margin-top:14px;background:var(--navy);color:#fff;text-decoration:none;border-radius:12px;padding:12px 16px;font:800 14px Manrope,sans-serif}
+.baixar small{display:block;font:600 11.5px Manrope,sans-serif;color:#C9D2DD}
+.baixar svg{width:22px;height:22px;color:#E0B354}
+.luiz{margin:44px auto 0;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:22px;padding:26px 28px}
+.luiz .ft{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#1E3B58,#14213D);display:grid;place-items:center;font:800 40px Manrope,sans-serif;color:#E0B354;box-shadow:0 0 0 6px rgba(185,133,31,.18)}
+.luiz h2{font:800 clamp(22px,2.4vw,30px) Manrope,sans-serif;color:var(--navy);margin:6px 0 8px}.luiz h2 em{font-style:normal;color:var(--ouro)}
+.luiz p{margin:0 0 10px;color:var(--txt);font-size:15px}
+.luiz ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.luiz li{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--txt)}.luiz li b{display:block;color:var(--navy);font-size:14px}
+.avise{margin:26px 0 10px;background:#fff;border:1px dashed var(--ouro);border-radius:18px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:center}
+.avise h3{margin:0 0 6px;font:800 19px Manrope,sans-serif;color:var(--navy)}.avise p{margin:0;color:var(--txt);font-size:14.5px}
+.avise form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:start}
+.avise input[type=email],.avise input[type=tel]{border:1px solid var(--linha);background:var(--bg);border-radius:10px;padding:11px 12px;font:600 14.5px Manrope,sans-serif;width:100%}
+.avise label{grid-column:1/-1;font-size:12.5px;color:var(--cinza);display:flex;gap:8px;align-items:flex-start}
+.avise .msg{grid-column:1/-1;font:700 13px Manrope,sans-serif;min-height:16px}
+.cidades{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.cidades button{border:1px solid var(--linha);background:#fff;color:var(--navy);border-radius:999px;padding:6px 12px;font:700 13px Manrope,sans-serif;cursor:pointer}
+.cidades button b{font-family:"JetBrains Mono",monospace;color:var(--ouro);margin-left:4px}
+.cidades button.on{background:var(--ouro);border-color:var(--ouro);color:#fff}.cidades button.on b{color:#fff}
+.barra3{display:none}
+@media (max-width:900px){.luiz{grid-template-columns:1fr;text-align:left}.luiz ul{grid-template-columns:1fr}.avise{grid-template-columns:1fr}.avise form{grid-template-columns:1fr}
+  .barra3.on{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--navy);color:#fff;padding:12px 16px;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 -10px 30px -10px rgba(0,0,0,.5)}
+  .barra3 span{font:700 13px Manrope,sans-serif;color:#C9D2DD}.barra3 b{display:block;font:800 18px "JetBrains Mono",monospace;color:#fff}
+  body:has(.barra3.on) .lupa{bottom:100px}
+  .fecha .rot span{display:none}}
 .ufs{flex-wrap:wrap}.ufs button{flex:1 1 0}.ufs select.uf-outro{flex:1 1 100%}
 .ufs select.uf-outro{appearance:none;-webkit-appearance:none;border:1px dashed var(--ouro);background:#fff;color:var(--navy);border-radius:12px;padding:0 14px;min-height:38px;font:800 13px "JetBrains Mono",monospace;cursor:pointer;width:100%}
 #tipos button.lp{border-style:dashed;border-color:var(--ouro);color:var(--ouro);background:#fff;display:inline-flex;align-items:center;gap:6px}
@@ -158,6 +207,7 @@ body:has(.barra.on) .lupa{bottom:92px}
       </div>
     </div>
   </div></div>
+  <div class="wrap"><div class="fecha" id="fecha" hidden><div class="rot"><i></i><span>FECHA EM BREVE</span></div><div class="trilho"><div class="fila" id="fila"></div></div></div></div>
   <div class="wrap"><div class="selos"><span>🔒 Pagamento pela InfinitePay · Pix ou cartão em até 12x</span><span>📡 Dados oficiais do PNCP, atualizados todo dia</span><span>👷 Segunda leitura e revisão humana</span><span>⚖️ Sem promessa de vitória: parecer para decidir</span></div></div>
   <div class="wrap"><div class="como">
     <div><span class="n">01</span><b>Busca sem cadastro</b><p>Filtre e veja quantas obras existem e onde. Dados do PNCP, atualizados todo dia.</p></div>
@@ -190,6 +240,7 @@ body:has(.barra.on) .lupa{bottom:92px}
         <div class="vered"><b>Vale disputar.</b> Exigências compatíveis com o seu porte; o risco está no prazo apertado de mobilização.</div>
       </div>
       <div class="rot">exemplo ilustrativo · o seu vem com os dados reais do edital</div>
+      <div style="padding:0 18px 18px;text-align:center"><a class="baixar" href="/loja/parecer-exemplo.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 19h16"/></svg><span>Baixar um parecer real completo (PDF)<small>edital já encerrado · dados da empresa cliente removidos</small></span></a></div>
     </div>
   </div></div>
   <div class="wrap"><div class="semmens">
@@ -208,6 +259,14 @@ body:has(.barra.on) .lupa{bottom:92px}
       </div>
       <div class="pas"><span>1 · compre e receba seu código</span><span>2 · mande o link para outra construtora</span><span>3 · ela compra, você sobe de pacote</span></div></div>
     <button class="b ouro" onclick="document.querySelector('.busca').scrollIntoView({behavior:'smooth',block:'center'})">Começar</button>
+  </div></div>
+  <div class="wrap"><div class="luiz">
+    <div class="ft" aria-hidden="true">LF</div>
+    <div><div class="k">Quem está por trás</div>
+      <h2>Quem já esteve <em>do lado de quem contrata.</em></h2>
+      <p><b>Luiz Fernandes</b> foi gerente na Comlurb, a companhia de limpeza urbana do Rio de Janeiro, onde acompanhou de perto licitações e obras públicas do lado do órgão. Essa visão entra na forma como a Cj Licita lê cada edital.</p>
+      <ul><li><b>Lê o edital como o órgão lê</b>Onde a habilitação costuma cair e o que a comissão olha primeiro.</li><li><b>Revisa a proposta</b>No plano Assessoria, confere planilha e documentos antes de enviar.</li><li><b>Orienta depois do contrato</b>Medição, fiscalização e aditivos, do jeito que o órgão acompanha.</li></ul>
+    </div>
   </div></div>
   <div class="wrap"><div class="faq" id="faq">
     <div class="k">Perguntas da loja</div><h2>Antes de comprar</h2>
@@ -228,7 +287,18 @@ body:has(.barra.on) .lupa{bottom:92px}
     <div class="ordem" id="ordem">Ordenar: <button data-o="prazo" class="on">prazo mais curto</button><button data-o="folga">mais tempo para preparar</button><button data-o="valor">maior valor</button><button data-o="cidade">cidade A–Z</button></div>
     <div class="resumo"><div><b id="rN">0</b><span>licitações abertas</span></div><div><b id="rV">—</b><span>somadas</span></div><div><b id="rC">0</b><span>cidades</span></div></div>
   </div>
+  <div class="cidades" id="cidades"></div>
   <div class="grade" id="grade"></div>
+  <div class="avise" id="avise">
+    <div><h3>Não achou a obra certa? A gente avisa.</h3><p>Deixe o e-mail e guardamos este filtro (<span id="avFiltro">—</span>). Quando surgir uma obra que encaixa, você recebe o aviso.</p></div>
+    <form onsubmit="avisar(event)">
+      <input type="email" id="avEmail" placeholder="Seu e-mail *" required>
+      <input type="tel" id="avZap" placeholder="WhatsApp (opcional)" inputmode="tel">
+      <button class="b ouro" id="avBt">Me avise</button>
+      <label><input type="checkbox" id="avOk" required><span>Aceito receber avisos de obras por e-mail, conforme a <a href="/privacidade/" target="_blank">política de privacidade</a>. Dá para cancelar quando quiser.</span></label>
+      <div class="msg" id="avMsg"></div>
+    </form>
+  </div>
 </div></section>
 
 <section class="tela" id="t3"><div class="wrap"><div class="dois">
@@ -268,6 +338,7 @@ body:has(.barra.on) .lupa{bottom:92px}
 </div></div></section>
 
 <footer class="rod">Cj Licita · <a href="/">site</a> · <a href="/o-que-fazemos/">o que fazemos e não fazemos</a> · <a href="/privacidade/">privacidade</a> · dados de licitações: PNCP</footer>
+<div class="barra3" id="barra3"><div><span id="b3P">Pacote 4</span><b id="b3T">—</b></div><button class="b ouro" onclick="$('fCnpj').scrollIntoView({block:'center'});$('fCnpj').focus()">Pagar</button></div>
 <div class="barra" id="barra"><div class="in"><span class="t"><b id="bN">0</b> selecionadas para receber com parecer</span><button class="b" onclick="ir(3)">Continuar</button></div></div>
 
 <button class="lupa" onclick="abrirLupa()" aria-label="Pedir uma obra que não está na busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Procura algo específico?</span></button>
@@ -290,7 +361,7 @@ function api(path,opt){var c=new AbortController();setTimeout(function(){c.abort
 function filtroQS(){var t=[].map.call(document.querySelectorAll('#tipos .on'),function(x){return x.textContent});
   return 'uf='+uf+'&vmin='+$('vmin').value+'&vmax='+$('vmax').value+'&prazo='+$('prazo').value+(t.length?'&tipos='+encodeURIComponent(t.join(',')):'')}
 function buscar(){var b=$('bBuscar');b.disabled=true;$('aoVivo').textContent='consultando o PNCP…';
-  api('/catalogo?'+filtroQS()).then(function(j){res=j;$('aoVivo').innerHTML='<b>'+j.total+'</b> abertas agora em '+uf+' · '+brl(j.soma)+' somadas';ir(2);desenhar()})
+  api('/catalogo?'+filtroQS()).then(function(j){res=j;CID=null;$('aoVivo').innerHTML='<b>'+j.total+'</b> abertas agora em '+uf+' · '+brl(j.soma)+' somadas';ir(2);desenhar()})
   .catch(function(e){console.warn(e);$('aoVivo').textContent='Não consegui consultar agora. Tente de novo em instantes.'}).finally(function(){b.disabled=false})}
 var ORD='prazo';
 function vfaixa(f){var m=String(f||'').match(/R\$ ([\d.,]+) (mi|mil)/);if(!m)return String(f).indexOf('acima')>=0?2e7:0;return parseFloat(m[1].replace(',','.'))*(m[2]==='mi'?1e6:1e3)}
@@ -298,11 +369,17 @@ function ordenar(){if(!res||!res.itens)return;var f={prazo:function(a,b){return 
   valor:function(a,b){return vfaixa(b.faixa)-vfaixa(a.faixa)},cidade:function(a,b){return String(a.municipio).localeCompare(b.municipio,'pt-BR')}}[ORD];res.itens.sort(f)}
 $('ordem').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;ORD=b.dataset.o;
   [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});desenhar()});
-function desenhar(){var g=$('grade');ordenar();
+var CID=null;
+function cidadesRank(){var m={};res.itens.forEach(function(e){m[e.municipio]=(m[e.municipio]||0)+1});
+  var l=Object.keys(m).sort(function(a,b){return m[b]-m[a]||a.localeCompare(b,'pt-BR')}).slice(0,10);
+  $('cidades').innerHTML=res.total?'<button data-c=""'+(CID?'':' class="on"')+'>Todas<b>'+res.total+'</b></button>'+l.map(function(c){return '<button data-c="'+esc(c)+'"'+(CID===c?' class="on"':'')+'>'+esc(c)+'<b>'+m[c]+'</b></button>'}).join(''):''}
+$('cidades').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;CID=b.dataset.c||null;desenhar()});
+function desenhar(){var g=$('grade');ordenar();if(CID&&!res.itens.some(function(e){return e.municipio===CID}))CID=null;cidadesRank();
+  $('avFiltro').textContent=uf+', '+$('vmin').selectedOptions[0].text+' a '+$('vmax').selectedOptions[0].text+', prazo '+$('prazo').selectedOptions[0].text.toLowerCase();
   $('resT').innerHTML=res.total?'Obras abertas em <em>'+uf+'</em>, de '+$('vmin').selectedOptions[0].text+' a '+$('vmax').selectedOptions[0].text:'Nada com esses filtros';
   $('rN').textContent=res.total;$('rV').textContent=brl(res.soma);$('rC').textContent=res.cidades;
   if(!res.total){g.innerHTML='<div class="vazio">Nenhuma licitação aberta com esses filtros. Amplie a faixa ou peça <a href="#" onclick="pacote=\'sob\';ir(3);return false">sob encomenda</a>.</div>';return}
-  g.innerHTML=res.itens.map(function(e,i){var on=sel.has(e.token);
+  g.innerHTML=res.itens.map(function(e,i){if(CID&&e.municipio!==CID)return '';var on=sel.has(e.token);
     return '<article class="ed'+(on?' sel':'')+'" data-i="'+i+'"><div class="l1"><span>'+esc(e.uf)+' · '+esc(e.municipio)+'</span><span class="nota '+(e.dias<7?'b':'a')+'">'+e.dias+' dias</span></div>'
     +'<h3>'+esc(e.tipo)+'</h3><div class="tr"><span>'+esc(e.faixa)+'</span><span class="'+(e.dias<7?'urg':'')+'">propostas em '+e.dias+' dias</span></div>'
     +'<div class="trava"><p>Órgão, objeto completo, link do edital e exigências de habilitação.</p><em>liberados no parecer</em></div>'
@@ -318,7 +395,8 @@ function pedido(){var l=[...sel.values()];
   $('listaSel').innerHTML=l.length?l.map(function(e){return '<li>'+esc(e.municipio)+' · '+esc(e.tipo)+'<span>'+esc(e.faixa)+'</span></li>'}).join(''):'<li>Nenhum edital escolhido<span>'+(pacote==='avulso'?'escolha pelo menos 1':'a gente escolhe por você')+'</span></li>';
   $('pedSub').textContent=l.length+' edita'+(l.length===1?'l':'is')+' · '+({avulso:'Avulso',p4:'Pacote 4',sob:'Sob encomenda'})[pacote];
   var t=total(),bb=bruto();$('tot').innerHTML=t?(indPct&&bb!==t?'<s>'+reais(bb)+'</s>':'')+reais(t):'em breve';$('fLivre').hidden=pacote!=='sob';
-  [].forEach.call(document.querySelectorAll('.pac'),function(x){x.classList.toggle('on',x.dataset.p===pacote)})}
+  [].forEach.call(document.querySelectorAll('.pac'),function(x){x.classList.toggle('on',x.dataset.p===pacote)});
+  $('b3P').textContent=({avulso:'Avulso',p4:'Pacote 4',sob:'Sob encomenda'})[pacote];$('b3T').textContent=t?reais(t):'—'}
 $('pacs').addEventListener('click',function(ev){var p=ev.target.closest('.pac');if(!p)return;pacote=p.dataset.p;pedido()});
 function erro(m){var e=$('erro');e.textContent=m;e.classList.toggle('on',!!m)}
 var MSG={cnpj_invalido:'Confira o CNPJ.',email_invalido:'Confira o e-mail.',escolha_editais:'No avulso, escolha pelo menos 1 edital.',editais_demais:'O Pacote 4 vai até 4 editais.',
@@ -329,7 +407,7 @@ function pagar(ev){ev.preventDefault();erro('');if(pacote==='sob'&&$('fLivre').v
   api('/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})
   .then(function(j){try{localStorage.setItem('cj_loja_pedido',j.codigo)}catch(_){}location.href=j.url})
   .catch(function(e){console.warn(e);erro(MSG[e.cod]||'Não deu certo agora. Tente de novo ou fale com a gente no WhatsApp.');b.disabled=false;b.textContent='Ir para o pagamento'})}
-function ir(n){[1,2,3].forEach(function(k){$('t'+k).classList.toggle('on',k===n)});
+function ir(n){[1,2,3].forEach(function(k){$('t'+k).classList.toggle('on',k===n)});$('barra3').classList.toggle('on',n===3);
   [].forEach.call(document.querySelectorAll('#steps li'),function(li){var s=+li.dataset.s||9;li.className=s===n?'on':s<n?'ok':''});
   if(n===2&&!res){buscar();return}if(n===3)pedido();atual();scrollTo(0,0)}
 document.querySelectorAll('#steps li[data-s]').forEach(function(li){li.onclick=function(){ir(+li.dataset.s)}});
@@ -339,6 +417,20 @@ $('tipos').addEventListener('click',function(ev){var b=ev.target.closest('button
 $('ufOutro').addEventListener('change',function(){var v=this.value;if(!v)return;this.value='';
   abrirLupa('Obras em '+v+', de '+$('vmin').selectedOptions[0].text+' a '+$('vmax').selectedOptions[0].text+': ')});
 radar();
+function fechaEmBreve(){Promise.all(['RJ','SP','MG','ES'].map(function(u){return api('/catalogo?uf='+u+'&prazo=1').then(function(j){return j.itens}).catch(function(){return[]})}))
+  .then(function(ls){var t=[].concat.apply([],ls).filter(function(e){return e.dias>=1}).sort(function(a,b){return a.dias-b.dias}).slice(0,12);if(!t.length)return;
+    var h=t.map(function(e){return '<button class="it" data-uf="'+esc(e.uf)+'"><b>'+esc(e.uf)+'</b>'+esc(e.municipio)+' · '+esc(e.tipo)+' · '+esc(e.faixa)+'<em class="'+(e.dias<=3?'u':'')+'">'+e.dias+(e.dias===1?' dia':' dias')+'</em></button>'}).join('');
+    $('fila').innerHTML=h+h;$('fecha').hidden=false})}
+$('fila').addEventListener('click',function(ev){var b=ev.target.closest('.it');if(!b)return;uf=b.dataset.uf;sel.clear();
+  [].forEach.call(document.querySelectorAll('#ufs button'),function(x){x.classList.toggle('on',x.dataset.uf===uf)});$('prazo').value='0';buscar()});
+fechaEmBreve();
+function avisar(ev){ev.preventDefault();var b=$('avBt'),m=$('avMsg');b.disabled=true;m.textContent='';
+  var t=[].map.call(document.querySelectorAll('#tipos .on'),function(x){return x.textContent});
+  api('/avise',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('avEmail').value,whatsapp:$('avZap').value,aceite:$('avOk').checked,
+    filtro:{uf:uf,vmin:+$('vmin').value,vmax:+$('vmax').value,prazo:+$('prazo').value,tipos:t},origem:'loja'})})
+  .then(function(){m.style.color='#1F7A4A';m.textContent='✓ Pronto. Quando aparecer obra com esse filtro, você recebe o aviso.';$('avEmail').value='';$('avZap').value=''})
+  .catch(function(e){m.style.color='var(--verm)';m.textContent=e.cod==='limite'?'Este e-mail já tem 5 avisos ativos.':e.cod==='email_invalido'?'Confira o e-mail.':'Não deu certo agora. Tente de novo.'})
+  .finally(function(){b.disabled=false})}
 function checaInd(){var c=$('fInd').value.toUpperCase().replace(/[^A-Z0-9]/g,''),o=$('indOk');
   if(c.length<6){indPct=0;o.textContent='';o.className='indok';if($('t3').classList.contains('on'))pedido();return}
   api('/indicacao?c='+encodeURIComponent(c)).then(function(j){indPct=j.valido?j.desconto_pct:0;
@@ -371,7 +463,8 @@ function radar(){var K='sb_publishable_eC3eg6R9GswbMee6IQpe6g_CtTvUfIq',GIRO=6;
       for(var i=0;i<q;i++){s=(s*9301+49297)%233280;var da=(s/233280-.5)*70;s=(s*9301+49297)%233280;var dr=(s/233280-.5)*22;
         var a=(p.a+da+360)%360,d=xy(a,Math.max(8,Math.min(46,p.r+dr)));pts+='<i class="pt" style="left:'+d.x+'%;top:'+d.y+'%;animation-delay:'+atraso(a)+'"></i>'}});
     $('pts').innerHTML=pts;$('ufsRd').innerHTML=ufs;
-    $('rdLeg').innerHTML='<b>'+n+'</b> obras abertas · <b>'+mi(tot)+'</b> · PNCP '+(quando?new Date(quando).toLocaleDateString('pt-BR'):'');
+    var h=quando?Math.max(0,Math.round((Date.now()-new Date(quando).getTime())/36e5)):null;
+    $('rdLeg').innerHTML='<b>'+n+'</b> obras abertas · <b>'+mi(tot)+'</b> · PNCP '+(h==null?'':h<1?'atualizado agora há pouco':'atualizado há '+h+(h===1?' hora':' horas'));
   }).catch(function(e){console.warn('radar',e);$('rdLeg').textContent='Radar de obras públicas · RJ, SP, MG e ES'})}
 $('rd').addEventListener('click',function(ev){var b=ev.target.closest('.uf');if(!b)return;uf=b.dataset.uf;sel.clear();atual();
   [].forEach.call(document.querySelectorAll('#ufs button'),function(x){x.classList.toggle('on',x.dataset.uf===uf)});
