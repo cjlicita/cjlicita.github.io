@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Aprovar entrega · Loja de Licitações · Cj Licita</title>
+<link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/loja/loja.css?v=1">
+<style>
+.ap{max-width:460px;margin:48px auto;background:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 18px 50px rgba(20,33,61,.12);text-align:center}
+.ap .k{font:700 12px "JetBrains Mono",monospace;letter-spacing:2px;color:#B7862C}
+.ap h1{font:800 26px Manrope,sans-serif;margin:8px 0 6px;color:#14213D}
+.ap p{color:#5B6478;margin:8px 0}
+.ap button{margin-top:18px;border:0;border-radius:999px;background:#14213D;color:#F4F1EA;font:800 17px Manrope,sans-serif;padding:15px 30px;cursor:pointer}
+.ap button[disabled]{opacity:.5;cursor:default}
+.ap .ok{color:#15803d;font-weight:800}.ap .no{color:#b91c1c;font-weight:800}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="mk" href="/"><img src="/logo-cj.png" alt="">Cj Licita <small>Uso interno</small></a></div></header>
+<div class="wrap"><div class="ap">
+  <div class="k">REVISÃO DA ENTREGA</div>
+  <h1 id="t">Carregando…</h1>
+  <p id="d"></p>
+  <button id="b" hidden>Aprovar e enviar ao cliente</button>
+  <p id="m"></p>
+</div></div>
+<script>
+// Página interna da Cj: só aprova pedidos que o Radar mandou para revisão. O link vem no e-mail de revisão
+// (código + assinatura); sem a assinatura certa a função recusa. Nada de dado do cliente na URL.
+(function(){
+  var API='https://kgpbbvfvwhvlzahkxmqm.supabase.co/functions/v1/loja/aprovar';
+  var q=new URLSearchParams(location.search),c=q.get('c')||'',tk=q.get('t')||'';
+  var $=function(i){return document.getElementById(i)};
+  function txt(i,v){$(i).textContent=v}
+  function mostrar(j){
+    if(j.erro==='link_invalido'){txt('t','Link inválido');txt('d','Use o botão do e-mail de revisão.');return}
+    if(j.erro==='nao_encontrado'){txt('t','Pedido não encontrado');return}
+    txt('t','Pedido '+j.codigo);
+    txt('d',(j.empresa||'')+(j.editais?' · '+j.editais+' parecer(es)':''));
+    if(j.entregue){$('m').innerHTML='<span class="ok">Já entregue ao cliente.</span>';return}
+    if(j.aprovado){$('m').innerHTML='<span class="ok">✓ Aprovado.</span> Sai na próxima rodada do Radar (12h ou 17h).';return}
+    if(!j.em_revisao){$('m').innerHTML='<span class="no">Este pedido ainda não está em revisão.</span>';return}
+    $('b').hidden=false;txt('m','Confira os PDFs do e-mail antes de aprovar.');
+  }
+  function falhou(){txt('t','Não consegui falar com a loja');txt('d','Tente de novo em instantes.')}
+  if(!c||!tk){txt('t','Link incompleto');return}
+  fetch(API+'?c='+encodeURIComponent(c)+'&t='+encodeURIComponent(tk)).then(function(r){return r.json()}).then(mostrar).catch(falhou);
+  $('b').onclick=function(){var b=this;b.disabled=true;txt('m','Aprovando…');
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:c,t:tk})})
+      .then(function(r){return r.json()}).then(function(j){b.hidden=true;mostrar(j)})
+      .catch(function(){b.disabled=false;txt('m','Falhou. Tente de novo.')})};
+})();
+</script>
+</body>
+</html>
