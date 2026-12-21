@@ -150,3 +150,23 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 .wpp b{color:var(--ouro)}
 @media (max-width:600px){.wpp{padding:0;border:0;background:none;box-shadow:none;right:14px;bottom:14px}
   .wpp span{display:none}.wpp i{width:56px;height:56px}.wpp svg{width:30px;height:30px}}
+
+/* consultor da Assessoria (21/12) */
+.cons{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:start;border:1px solid rgba(217,164,65,.4);border-radius:22px;padding:32px;
+  background:linear-gradient(135deg,rgba(217,164,65,.08),rgba(217,164,65,0) 60%)}
+.cons-f{width:200px;height:200px;border-radius:20px;display:grid;place-items:center;background:var(--g3);border:1px solid rgba(217,164,65,.35);
+  background-image:linear-gradient(rgba(217,164,65,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(217,164,65,.08) 1px,transparent 1px);background-size:20px 20px}
+.cons-f span{font:800 64px/1 Manrope,sans-serif;color:var(--ouro);letter-spacing:-2px}
+.cons-f img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+.cons-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cons-l li{border-top:2px solid var(--ouro);padding-top:12px}
+.cons-l b{display:block;font-size:15.5px}
+.cons-l span{display:block;color:var(--txt);font-size:14px;margin-top:4px}
+@media (max-width:860px){.cons{grid-template-columns:1fr;padding:22px;gap:22px}.cons-f{width:120px;height:120px}.cons-f span{font-size:40px}.cons-l{grid-template-columns:1fr}}
+.pl li.add{color:var(--ambar)}.pl li.add:before{border:0;content:"+";transform:none;top:6px;left:3px;color:var(--ambar);font-weight:800}
+.extra{margin-top:22px;border:1px dashed rgba(224,179,84,.5);border-radius:16px;padding:18px 20px;background:rgba(224,179,84,.05)}
+.extra .k{color:var(--ambar)}
+.extra h3{margin:8px 0 6px;font-size:19px}
+.extra p{margin:0;color:var(--txt);font-size:15px}
+.extra p b{color:var(--creme)}
+.extra .pq{margin-top:8px;color:var(--cinza);font-size:13.5px}
