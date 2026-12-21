@@ -36,7 +36,7 @@ TOPO = """<!doctype html>
 <meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="{titulo} · Cj Licita">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{dominio}/capa-v2.png">
+<meta property="og:image" content="{dominio}/capa-v3.png">
 <meta property="og:url" content="{dominio}{rota}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
