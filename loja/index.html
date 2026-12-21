@@ -20,6 +20,10 @@
 .form textarea{width:100%;min-height:90px;margin-bottom:10px;font:600 15px Manrope;padding:12px;border-radius:12px;border:1px solid var(--linha);background:var(--bg)}
 .b[disabled]{opacity:.55;cursor:wait}
 .rod a{color:var(--cinza)}
+.ufs{flex-wrap:wrap}.ufs button{flex:1 1 0}.ufs select.uf-outro{flex:1 1 100%}
+.ufs select.uf-outro{appearance:none;-webkit-appearance:none;border:1px dashed var(--ouro);background:#fff;color:var(--navy);border-radius:12px;padding:0 14px;min-height:38px;font:800 13px "JetBrains Mono",monospace;cursor:pointer;width:100%}
+#tipos button.lp{border-style:dashed;border-color:var(--ouro);color:var(--ouro);background:#fff;display:inline-flex;align-items:center;gap:6px}
+#tipos button.lp svg{width:14px;height:14px}
 /* indique e ganhe (21/12) */
 .indg{margin:22px auto 0;display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:22px;padding:22px 26px}
 .indg .ic{width:58px;height:58px;border-radius:16px;background:rgba(185,133,31,.12);display:grid;place-items:center;color:var(--ouro)}
@@ -139,14 +143,14 @@ body:has(.barra.on) .lupa{bottom:92px}
     </div></div>
     <div class="busca">
       <div class="campos">
-        <div class="campo"><label>Estado</label><div class="ufs" id="ufs"><button data-uf="RJ" class="on">RJ</button><button data-uf="SP">SP</button><button data-uf="MG">MG</button><button data-uf="ES">ES</button></div></div>
+        <div class="campo"><label>Estado</label><div class="ufs" id="ufs"><button data-uf="RJ" class="on">RJ</button><button data-uf="SP">SP</button><button data-uf="MG">MG</button><button data-uf="ES">ES</button><select class="uf-outro" id="ufOutro" aria-label="Outro estado"><option value="">🔍 Outro estado</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SE</option><option>TO</option></select></div></div>
         <div class="campo"><label for="vmin">Valor mínimo</label><select id="vmin"><option value="0">Qualquer</option><option value="300000">R$ 300 mil</option><option value="1000000" selected>R$ 1 milhão</option><option value="3000000">R$ 3 milhões</option><option value="5000000">R$ 5 milhões</option></select></div>
         <div class="campo"><label for="vmax">Valor máximo</label><select id="vmax"><option value="1000000">R$ 1 milhão</option><option value="3000000">R$ 3 milhões</option><option value="7000000">R$ 7 milhões</option><option value="15000000" selected>R$ 15 milhões</option><option value="10000000000000">Sem limite</option></select></div>
         <div class="campo"><label for="prazo">Prazo mínimo para preparar</label><select id="prazo"><option value="0">Qualquer</option><option value="7" selected>7 dias ou mais</option><option value="15">15 dias ou mais</option></select></div>
       </div>
       <div class="chips" id="tipos">
         <button>Pavimentação e drenagem</button><button>Edificações e reformas</button><button>Saneamento</button>
-        <button>Elétrica e iluminação</button><button>Contenção e pontes</button><button>Urbanização e lazer</button><button>Obra de engenharia</button>
+        <button>Elétrica e iluminação</button><button>Contenção e pontes</button><button>Urbanização e lazer</button><button>Obra de engenharia</button><button class="lp" type="button" id="tipoOutro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Outro tipo de obra</button>
       </div>
       <div class="acao">
         <button class="b" id="bBuscar" onclick="buscar()">Ver licitações abertas</button>
@@ -330,7 +334,10 @@ function ir(n){[1,2,3].forEach(function(k){$('t'+k).classList.toggle('on',k===n)
   if(n===2&&!res){buscar();return}if(n===3)pedido();atual();scrollTo(0,0)}
 document.querySelectorAll('#steps li[data-s]').forEach(function(li){li.onclick=function(){ir(+li.dataset.s)}});
 $('ufs').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;uf=b.dataset.uf;sel.clear();atual();[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});[].forEach.call(document.querySelectorAll('#rd .uf'),function(x){x.classList.toggle('on',x.dataset.uf===uf)})});
-$('tipos').addEventListener('click',function(ev){var b=ev.target.closest('button');if(b)b.classList.toggle('on')});
+$('tipos').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
+  if(b.id==='tipoOutro'){abrirLupa('Tipo de obra: ');return}b.classList.toggle('on')});
+$('ufOutro').addEventListener('change',function(){var v=this.value;if(!v)return;this.value='';
+  abrirLupa('Obras em '+v+', de '+$('vmin').selectedOptions[0].text+' a '+$('vmax').selectedOptions[0].text+': ')});
 radar();
 function checaInd(){var c=$('fInd').value.toUpperCase().replace(/[^A-Z0-9]/g,''),o=$('indOk');
   if(c.length<6){indPct=0;o.textContent='';o.className='indok';if($('t3').classList.contains('on'))pedido();return}
@@ -341,7 +348,7 @@ function checaInd(){var c=$('fInd').value.toUpperCase().replace(/[^A-Z0-9]/g,'')
 var indT;$('fInd').addEventListener('input',function(){clearTimeout(indT);indT=setTimeout(checaInd,500)});
 (function(){var c=new URLSearchParams(location.search).get('ind');try{c=c||localStorage.getItem('cj_loja_ind')}catch(_){}
   if(c){$('fInd').value=c.toUpperCase();checaInd()}})();
-function abrirLupa(){$('mLupa').classList.add('on');setTimeout(function(){$('lupaTxt').focus()},50)}
+function abrirLupa(ini){if(typeof ini==='string'){var t=$('lupaTxt');t.value=ini}$('mLupa').classList.add('on');setTimeout(function(){var t=$('lupaTxt');t.focus();t.setSelectionRange(t.value.length,t.value.length)},50)}
 function fecharLupa(){$('mLupa').classList.remove('on')}
 document.querySelector('#mLupa .ex').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var t=$('lupaTxt');t.value=(t.value?t.value+'; ':'')+b.textContent;t.focus()});
 function enviarLupa(){var t=$('lupaTxt').value.trim();if(t.length<8){$('lupaTxt').focus();return}
