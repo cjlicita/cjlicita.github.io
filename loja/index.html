@@ -31,6 +31,9 @@
 .form textarea{width:100%;min-height:90px;margin-bottom:10px;font:600 15px Manrope;padding:12px;border-radius:12px;border:1px solid var(--linha);background:var(--bg)}
 .b[disabled]{opacity:.55;cursor:wait}
 .rod a{color:var(--cinza)}
+.rod{line-height:1.8}
+.desist{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--verde);background:rgba(40,120,80,.07);border-radius:0 12px 12px 0;font-size:14px;line-height:1.5;color:var(--txt)}
+.desist a,.faq details p a{color:var(--navy);font-weight:700}
 /* fecha em breve, Luiz, avise, ranking, barra celular (21/12) */
 .fecha{margin:18px auto 0;display:flex;align-items:center;gap:0;background:var(--navy);border-radius:16px;overflow:hidden;color:#F4F1EA}
 .fecha .rot{flex:0 0 auto;background:#B42318;color:#fff;font:800 12px "JetBrains Mono",monospace;letter-spacing:1px;padding:14px 16px;display:flex;align-items:center;gap:8px}
@@ -286,7 +289,8 @@ body:has(.barra.on) .lupa{bottom:92px}
     <details><summary>Preciso assinar alguma coisa ou pagar mensalidade?</summary><p>Não. Você paga só pelo pedido que fizer: por edital, pacote de 4 ou busca sob encomenda. Sem contrato e sem renovação automática.</p></details>
     <details><summary>Em quanto tempo recebo o parecer?</summary><p>Em até 2 dias úteis depois do pagamento, no e-mail informado. Se a sessão da licitação for antes disso, a gente prioriza o seu pedido.</p></details>
     <details><summary>Por que não aparece o órgão nem o edital antes de comprar?</summary><p>Porque o trabalho está justamente em achar, ler e conferir. Antes da compra você vê cidade, tipo de obra, faixa de valor, prazo e quantas exigências podem eliminar; o resto chega no parecer.</p></details>
-    <details><summary>E se a licitação for suspensa ou o prazo mudar?</summary><p>A gente acompanha até a sessão e avisa você. Se o edital for revogado antes de o parecer sair, você troca por outra obra da mesma faixa.</p></details>
+    <details><summary>E se a licitação for suspensa ou o prazo mudar?</summary><p>Conferimos no PNCP duas vezes por dia, até a sessão, e avisamos no seu e-mail. Se o edital for revogado antes de o parecer sair, você escolhe: outra obra da mesma faixa ou o dinheiro de volta.</p></details>
+    <details id="desistir"><summary>E se eu desistir da compra?</summary><p>Antes de receber o parecer, devolvemos 100%. Depois de receber, você tem 7 dias corridos para desistir, sem precisar explicar, e também devolvemos 100%. Basta responder o e-mail do pedido ou chamar no WhatsApp. <a href="/condicoes/#desistencia">Ver as condições</a>.</p></details>
     <details><summary>Vocês garantem que eu vou ganhar?</summary><p>Não. Ninguém garante vitória em licitação. O parecer mostra se vale a pena disputar e o que precisa estar pronto; quem disputa é a sua empresa.</p></details>
     <details><summary>Não achei a obra que eu queria. E agora?</summary><p>Use a lupa e descreva o que procura. Na busca sob encomenda a gente caça no PNCP e em outros portais e entrega o que encontrar, com parecer.</p></details>
     <details><summary>Como funciona a indicação?</summary><p>Depois de pagar, você recebe um código. Quem comprar com ele ganha 10% na primeira compra. Você ganha 1 parecer avulso na 1ª e na 2ª indicação, um Pacote 4 na 3ª e uma busca sob encomenda na 5ª. Contam só as indicações pagas, e não vale usar o próprio código.</p></details>
@@ -343,15 +347,16 @@ body:has(.barra.on) .lupa{bottom:92px}
       <input id="fInd" aria-label="Código de indicação" placeholder="Código de indicação (opcional)" autocomplete="off" style="text-transform:uppercase">
       <div class="indok" id="indOk"></div>
       <textarea id="fLivre" aria-label="Descreva a obra que procura" placeholder="Sob encomenda: descreva a obra (tipo, região, valor, quantas você quer)" hidden></textarea>
-      <label class="ck"><input type="checkbox" id="fOk" required><span>Li e aceito a <a href="/privacidade/" target="_blank">política de privacidade</a>. Os dados servem só para entregar este pedido.</span></label>
+      <label class="ck"><input type="checkbox" id="fOk" required><span>Li e aceito as <a href="/condicoes/" target="_blank">condições da Loja</a> e a <a href="/privacidade/" target="_blank">política de privacidade</a>. Os dados servem só para entregar este pedido.</span></label>
       <div class="erro" id="erro" role="alert"></div>
       <button class="b ouro" id="bPagar" style="width:100%;justify-content:center">Ir para o pagamento</button>
     </form>
+    <p class="desist"><b>Desistiu? Devolvemos 100%.</b> Vale até 7 dias depois de receber o parecer. <a href="/condicoes/#desistencia" target="_blank">Como funciona</a></p>
     <p class="aviso">O pagamento é feito na página da InfinitePay (Pix ou cartão). Com o CNPJ, o parecer confere atestados e capital da sua empresa contra o edital.</p>
   </div>
 </div></div></section>
 
-<footer class="rod">Cj Licita · <a href="/">site</a> · <a href="/o-que-fazemos/">o que fazemos e não fazemos</a> · <a href="/privacidade/">privacidade</a> · dados de licitações: PNCP</footer>
+<footer class="rod">Cj Licita · <a href="/">site</a> · <a href="/o-que-fazemos/">o que fazemos e não fazemos</a> · <a href="/condicoes/">condições e desistência</a> · <a href="/privacidade/">privacidade</a> · dados de licitações: PNCP<br><!--vendedor--><span class="vend">Vendido por [nome completo] · [CPF ou CNPJ] · [endereço]</span><!--/vendedor--><br>cjlicitacoes@gmail.com · WhatsApp (24) 98817-6659</footer>
 <div class="barra3" id="barra3"><div><span id="b3P">Pacote 4</span><b id="b3T">—</b></div><button class="b ouro" onclick="$('fCnpj').scrollIntoView({block:'center'});$('fCnpj').focus()">Pagar</button></div>
 <div class="barra" id="barra"><div class="in"><span class="t"><b id="bN">0</b> <span id="bS">selecionadas</span><span class="xt"> para receber com parecer</span></span><button class="b" onclick="ir(3)">Continuar</button></div></div>
 

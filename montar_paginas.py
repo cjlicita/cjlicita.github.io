@@ -64,7 +64,7 @@ RODAPE = """</main>
     <div><b>O serviço</b>{abas_rod}<a href="/#f">Testar o Radar</a></div>
     <div><b>Contato</b><a href="{zap}" target="_blank" rel="noopener">WhatsApp (24) 98817-6659</a>
       <a href="mailto:cjlicitacoes@gmail.com">cjlicitacoes@gmail.com</a><a href="https://instagram.com/cjlicita" target="_blank" rel="noopener">Instagram @cjlicita</a>
-      <a href="/privacidade/">Privacidade e dados</a></div>
+      <a href="/privacidade/">Privacidade e dados</a><a href="/condicoes/">Condições da Loja</a></div>
   </div>
   <div class="fim"><span>© {ano} Cj Licita · Dados de licitação: PNCP (Portal Nacional de Contratações Públicas)</span><span>Nenhum resultado é garantido: o Radar ajuda a decidir, quem disputa é a sua empresa.</span></div>
 </footer>
@@ -104,12 +104,36 @@ def dados_faq(corpo: str) -> str:
     return f'<script type="application/ld+json">{dados.replace("</", "<\\/")}</script>\n'
 
 
+def vendedor() -> dict:
+    """Quem vende na Loja (Decreto 7.962/2013, art. 2º). Preencher vendedor.json antes de publicar."""
+    v = json.loads((RAIZ / "vendedor.json").read_text(encoding="utf-8"))
+    for k, rotulo in (("nome", "nome completo"), ("documento", "CPF ou CNPJ"), ("endereco", "endereço")):
+        if not v.get(k):
+            log.warning("vendedor.json sem %s: NÃO publicar ainda", rotulo)
+            v[k] = f"[{rotulo}]"
+    return {k: html.escape(str(x)) for k, x in v.items()}
+
+
+def trocar_bloco(texto: str, novo: str) -> str:
+    """Troca o que está entre <!--vendedor--> e <!--/vendedor-->."""
+    return re.sub(r"(<!--vendedor-->).*?(<!--/vendedor-->)", lambda m: m[1] + novo + m[2], texto, flags=re.S)
+
+
 def montar() -> int:
+    v = vendedor()
+    completo = (f'<p>{v["nome"]}, {v["documento"]}, que atende pela marca Cj Licita (CJ Soluções Administrativas).<br>{v["endereco"]}<br>'
+                'E-mail: <a href="mailto:cjlicitacoes@gmail.com">cjlicitacoes@gmail.com</a> · WhatsApp (24) 98817-6659</p>')
+    curto = f'<span class="vend">Vendido por {v["nome"]} · {v["documento"]} · {v["endereco"]}</span>'
+    for nome in ("loja/index.html", "loja/obrigado/index.html"):
+        arq = RAIZ / nome
+        t = arq.read_bytes().decode("utf-8")
+        arq.write_bytes(trocar_bloco(t, curto).encode("utf-8"))
     ano = dt.date.today().year
     rotas = ["/"]
     for arq in sorted((RAIZ / "_paginas").glob("*.html")):
         try:
             meta, corpo = ler(arq)
+            corpo = trocar_bloco(corpo, completo)
             rota = f"/{arq.stem}/"
             abas = "".join(f'<a href="{r}"{" aria-current=\"page\"" if r == rota else ""}>{t}</a>' for r, t in ABAS)
             abas_rod = "".join(f'<a href="{r}">{t}</a>' for r, t in ABAS)
