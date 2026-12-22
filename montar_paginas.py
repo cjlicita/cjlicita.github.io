@@ -106,7 +106,7 @@ def dados_faq(corpo: str) -> str:
 
 def vendedor() -> dict:
     """Quem vende na Loja (Decreto 7.962/2013, art. 2º). Preencher vendedor.json antes de publicar."""
-    v = json.loads((RAIZ / "vendedor.json").read_text(encoding="utf-8"))
+    v = json.loads((RAIZ / "vendedor.json").read_text(encoding="utf-8-sig"))
     for k, rotulo in (("nome", "nome completo"), ("documento", "CPF ou CNPJ"), ("endereco", "endereço")):
         if not v.get(k):
             log.warning("vendedor.json sem %s: NÃO publicar ainda", rotulo)
