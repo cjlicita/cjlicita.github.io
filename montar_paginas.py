@@ -157,7 +157,7 @@ def montar() -> int:
     sm += [f"  <url><loc>{DOMINIO}/loja/</loc><lastmod>{hoje}</lastmod></url>"]  # loja é página própria (não vem de _paginas)
     sm.append("</urlset>")
     (RAIZ / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
-    (RAIZ / "robots.txt").write_text(f"User-agent: *\nDisallow: /amostra/\nDisallow: /loja/obrigado/\nSitemap: {DOMINIO}/sitemap.xml\n", encoding="utf-8")
+    (RAIZ / "robots.txt").write_text(f"User-agent: *\nDisallow: /amostra/\nDisallow: /loja/obrigado/\nDisallow: /loja/cancelar/\nSitemap: {DOMINIO}/sitemap.xml\n", encoding="utf-8")
     log.info("sitemap com %d páginas", len(rotas))
     return 0
 

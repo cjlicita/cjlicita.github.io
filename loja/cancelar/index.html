@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Cancelar aviso · Loja de Licitações · Cj Licita</title>
+<link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/loja/loja.css?v=2">
+<style>
+.ap{max-width:460px;margin:48px auto;background:#fff;border-radius:22px;padding:28px 26px;box-shadow:0 18px 50px rgba(20,33,61,.12);text-align:center}
+.ap .k{font:700 12px "JetBrains Mono",monospace;letter-spacing:2px;color:#B7862C}
+.ap h1{font:800 26px Manrope,sans-serif;margin:8px 0 6px;color:#14213D}
+.ap p{color:#5B6478;margin:8px 0}
+.ap button{margin-top:18px;border:0;border-radius:999px;background:#14213D;color:#F4F1EA;font:800 17px Manrope,sans-serif;padding:15px 30px;cursor:pointer}
+.ap button[disabled]{opacity:.5;cursor:default}
+.ap .ok{color:#15803d;font-weight:800}.ap .no{color:#b91c1c;font-weight:800}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="mk" href="/"><img src="/logo-cj.png" alt="">Cj Licita <small>Loja de licitações</small></a></div></header>
+<div class="wrap"><div class="ap">
+  <div class="k">AVISOS DA LOJA</div>
+  <h1 id="t">Parar de receber este aviso?</h1>
+  <p id="d">Você deixa de receber e-mail quando aparecer obra neste filtro. Seus pedidos da Loja não mudam.</p>
+  <button id="b">Cancelar o aviso</button>
+  <p id="m" role="status"></p>
+  <p><a href="/loja/" style="color:#96690F;font-weight:700">Voltar para a Loja</a></p>
+</div></div>
+<script>
+// Cancela o "me avise". O link vem no e-mail do aviso (número + assinatura); só o clique no botão cancela.
+(function(){
+  var API='https://kgpbbvfvwhvlzahkxmqm.supabase.co/functions/v1/loja-avisos/cancelar';
+  var q=new URLSearchParams(location.search),i=q.get('i')||'',tk=q.get('t')||'';
+  var $=function(x){return document.getElementById(x)};
+  function txt(x,v){$(x).textContent=v}
+  function ruim(){$('b').hidden=true;txt('t','Link inválido');txt('d','Abra pelo link do e-mail ou escreva para cjlicitacoes@gmail.com e a gente cancela.');txt('m','')}
+  if(!i||!tk){ruim();return}
+  $('b').onclick=function(){var b=this;b.disabled=true;txt('m','Cancelando…');
+    fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({i:i,t:tk})}).then(function(r){return r.json()}).then(function(j){
+      if(j.erro==='link_invalido'){ruim();return}
+      if(!j.ok)throw new Error(j.erro);
+      b.hidden=true;txt('t','Aviso cancelado.');txt('d','Você não recebe mais e-mail deste filtro.');txt('m','')})
+      .catch(function(){b.disabled=false;txt('m','Não deu certo agora. Tente de novo.')})};
+})();
+</script>
+</body>
+</html>
