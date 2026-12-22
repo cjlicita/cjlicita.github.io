@@ -121,3 +121,15 @@ details.opc summary:before{content:"＋ ";color:var(--gold)} details.opc[open] s
  .ufs{grid-template-columns:repeat(5,minmax(0,1fr))} .cnpj{flex-wrap:wrap} .cnpj .c{max-width:none;flex-basis:100%}
  .bt{display:none} .btn.grande{width:100%;justify-content:center} .envio .btn.sec{width:100%;justify-content:center}
 }
+/* essencial primeiro (22/12) */
+details.opc+details.opc{margin-top:12px} details.opc>.sub{margin-top:0} details.opc:not([open]){padding-bottom:0}
+.salvo{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:12px 16px;margin:16px 0 0;font-size:14px}
+.salvo button{font:inherit;font-weight:800;border:0;background:none;color:#8C6314;text-decoration:underline;cursor:pointer;padding:0}
+@media (max-width:720px){
+ .passos li{padding:10px 12px} .bloco{margin-top:16px} .ramo{padding:12px} .ramo svg{width:28px;height:28px;margin-bottom:4px}
+ .ufs{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px} .uf{padding:9px 2px} .uf small{display:none} .uf b{font-size:14px}
+ .grade{grid-template-columns:1fr} #vmin,#vmax{font-size:15px} .par2{grid-template-columns:1fr 1fr}
+}
+.barra{top:58px} #f,.bloco{scroll-margin-top:110px} #f{scroll-margin-top:58px}
+.chk a{color:#8C6314;font-weight:700} .bloco h3{padding-right:52px}
+.previa{top:114px}

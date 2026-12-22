@@ -7,8 +7,10 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+import json
 import logging
 import pathlib
+import re
 import sys
 
 DOMINIO = "https://cjlicita.github.io"
@@ -41,8 +43,8 @@ TOPO = """<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=5">
-</head>
+<link rel="stylesheet" href="/site.css?v=6">
+{ld}</head>
 <body>
 <header class="top"><div class="in">
   <a class="mk" href="/"><img src="/logo-cj.png" alt="" width="38" height="38">Cj Licita</a>
@@ -70,11 +72,12 @@ RODAPE = """</main>
   <i><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2a13.2 13.2 0 0 0 6.6 1.7c7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.5 10.5 0 0 1-1.7-5.8C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></i>
   <span>Dúvidas? <b>WhatsApp</b></span>
 </a>
+<script src="/de.js?v=1"></script>
 <script>
 (function(){{
   var b=document.querySelector('.top .menu'),n=document.getElementById('abas');
   b.addEventListener('click',function(){{var a=n.classList.toggle('aberto');b.setAttribute('aria-expanded',a);}});
-  var t='Olá! Vim pelo site ({rota}) e quero saber mais sobre o Radar de Licitações.';
+  var t='Olá! Vim pelo site ({rota}'+(window.CJ_DE?', '+window.CJ_DE:'')+') e quero saber mais sobre o Radar de Licitações.';
   document.querySelectorAll('a[href^="{zap}"]').forEach(function(a){{a.href='{zap}?text='+encodeURIComponent(t);}});
 }})();
 </script>
@@ -90,6 +93,17 @@ def ler(arq: pathlib.Path) -> tuple[dict, str]:
     return {k.strip(): v.strip() for k, v in meta.items()}, corpo
 
 
+def dados_faq(corpo: str) -> str:
+    """Perguntas e respostas em formato que buscadores e assistentes de IA leem (schema.org FAQPage)."""
+    pares = re.findall(r"<details><summary>(.*?)</summary><div>(.*?)</div></details>", corpo, re.S)
+    if len(pares) < 3:
+        return ""
+    limpo = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
+    faq = [{"@type": "Question", "name": limpo(p), "acceptedAnswer": {"@type": "Answer", "text": limpo(r)}} for p, r in pares]
+    dados = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq}, ensure_ascii=False)
+    return f'<script type="application/ld+json">{dados.replace("</", "<\\/")}</script>\n'
+
+
 def montar() -> int:
     ano = dt.date.today().year
     rotas = ["/"]
@@ -100,7 +114,7 @@ def montar() -> int:
             abas = "".join(f'<a href="{r}"{" aria-current=\"page\"" if r == rota else ""}>{t}</a>' for r, t in ABAS)
             abas_rod = "".join(f'<a href="{r}">{t}</a>' for r, t in ABAS)
             esc = {k: html.escape(v, quote=True) for k, v in meta.items()}
-            pag = (TOPO.format(titulo=esc["titulo"], desc=esc["descricao"], dominio=DOMINIO, rota=rota, abas=abas)
+            pag = (TOPO.format(titulo=esc["titulo"], desc=esc["descricao"], dominio=DOMINIO, rota=rota, abas=abas, ld=dados_faq(corpo))
                    + corpo.strip() + "\n"
                    + RODAPE.format(abas_rod=abas_rod, zap=ZAP, ano=ano, rota=arq.stem))
             saida = RAIZ / arq.stem / "index.html"

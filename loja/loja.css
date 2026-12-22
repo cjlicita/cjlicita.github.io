@@ -1,4 +1,4 @@
-:root{--bg:#FAF7F0;--bg2:#F1ECE1;--card:#fff;--navy:#14213D;--navy2:#1E3B58;--ouro:#B9851F;--ouro2:#E0B354;--txt:#454B58;--cinza:#6A6F7A;
+:root{--bg:#FAF7F0;--bg2:#F1ECE1;--card:#fff;--navy:#14213D;--navy2:#1E3B58;--ouro:#96690F;--ouro2:#E0B354;--txt:#454B58;--cinza:#6A6F7A;
   --linha:rgba(20,33,61,.1);--verde:#1f7a46;--verm:#b42318;--ambar:#8C6314}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--navy);font:16px/1.5 Manrope,system-ui,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -24,9 +24,9 @@ a{color:var(--ouro)}
 
 /* 1 busca */
 .hero{padding:56px 0 30px;background:linear-gradient(rgba(185,133,31,.07) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(185,133,31,.07) 1px,transparent 1px) 0 0/44px 44px}
-.k{font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:3px;text-transform:uppercase;color:var(--ouro)}
+.k{font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:3px;text-transform:uppercase;color:var(--ambar)}
 h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;letter-spacing:-1.4px;margin:14px 0 12px;font-weight:800;max-width:880px}
-h1 em,h2 em{font-style:normal;color:var(--ouro)}
+h1 em,h2 em{font-style:normal;color:#A87614}
 .lead{font-size:18px;color:var(--txt);max-width:700px;margin:0}
 .busca{margin-top:28px;background:var(--card);border:1px solid var(--linha);border-radius:22px;padding:22px;box-shadow:0 30px 60px -40px rgba(20,33,61,.45)}
 .campos{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:14px}

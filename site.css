@@ -1,5 +1,5 @@
 /* Páginas internas do site (21/12/2026): mesma identidade da home (grafite + dourado). */
-:root{--g:#FAF7F0;--g2:#FFFFFF;--g3:#EDE7DA;--ouro:#B9851F;--ouro2:#8C6314;--creme:#14213D;--txt:#454B58;--cinza:#6A6F7A;
+:root{--g:#FAF7F0;--g2:#FFFFFF;--g3:#EDE7DA;--ouro:#96690F;--ouro2:#8C6314;--creme:#14213D;--txt:#454B58;--cinza:#6A6F7A;
   --linha:rgba(20,33,61,.1);--verde:#3fbf7f;--verm:#ef6b5b;--ambar:#E0B354}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--g)}
@@ -33,9 +33,9 @@ a{color:var(--ouro)}
 .ph{padding:64px 20px 40px;background:linear-gradient(rgba(217,164,65,.06) 1px,transparent 1px) 0 0/48px 48px,
   linear-gradient(90deg,rgba(217,164,65,.06) 1px,transparent 1px) 0 0/48px 48px,var(--g);border-bottom:1px solid var(--linha)}
 .ph .in,.sec .in{max-width:1080px;margin:0 auto}
-.k{font:700 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:3px;text-transform:uppercase;color:var(--ouro)}
+.k{font:700 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:3px;text-transform:uppercase;color:var(--ouro2)}
 .ph h1{font-size:clamp(30px,4.6vw,52px);line-height:1.05;letter-spacing:-1.4px;margin:16px 0 16px;font-weight:800;max-width:860px}
-.ph h1 em,.sec h2 em{font-style:normal;color:var(--ouro)}
+.ph h1 em,.sec h2 em{font-style:normal;color:#A87614}
 .ph .lead{font-size:clamp(16px,1.9vw,19px);color:var(--txt);max-width:720px;margin:0}
 .ph .meta{margin-top:22px;font:500 12px/1.5 "JetBrains Mono",monospace;color:var(--cinza)}
 
@@ -83,7 +83,7 @@ a{color:var(--ouro)}
 .planos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
 .pl{border:1px solid var(--linha);border-radius:20px;padding:24px 22px;background:#FFFFFF;display:flex;flex-direction:column}
 .pl.dest{border-color:rgba(217,164,65,.6);background:linear-gradient(180deg,rgba(217,164,65,.09),rgba(217,164,65,.01));position:relative}
-.pl.dest:before{content:"Mais escolhido";position:absolute;top:-12px;left:22px;background:var(--ouro);color:var(--g);font:800 11px/1 Manrope,sans-serif;padding:6px 10px;border-radius:999px}
+.pl.dest:before{content:"Indicado";position:absolute;top:-12px;left:22px;background:var(--ouro);color:var(--g);font:800 11px/1 Manrope,sans-serif;padding:6px 10px;border-radius:999px}
 .pl h3{margin:0;font-size:22px}
 .pl .p{color:var(--cinza);font-size:14px;margin:4px 0 16px}
 .pl ul{list-style:none;margin:0 0 20px;padding:0;flex:1}
@@ -95,6 +95,7 @@ a{color:var(--ouro)}
 /* tabela de comparação */
 .tabw{overflow-x:auto;border:1px solid var(--linha);border-radius:16px}
 table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+@media (max-width:640px){table.curta{min-width:0;font-size:13.5px}table.curta th,table.curta td{padding:11px 10px}table.curta thead th{letter-spacing:0;text-align:center}}
 th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--linha);vertical-align:top}
 thead th{font:700 12px/1.2 "JetBrains Mono",monospace;letter-spacing:1px;text-transform:uppercase;color:var(--cinza);background:var(--g3)}
 tbody th{font-weight:700;color:var(--creme);width:34%}
@@ -110,7 +111,7 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 .faq details[open] summary:after{transform:rotate(45deg)}
 .faq details>div{padding:0 18px 18px;color:var(--txt)}
 .faq details>div p{margin:0 0 10px}
-.faq h3{margin:34px 0 12px;font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:2.5px;text-transform:uppercase;color:var(--ouro)}
+.faq h3{margin:34px 0 12px;font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:2.5px;text-transform:uppercase;color:var(--ouro2)}
 .faq h3:first-child{margin-top:0}
 
 /* texto corrido (privacidade) */
@@ -180,3 +181,5 @@ tr:last-child th,tr:last-child td{border-bottom:0}
 .breve b{display:block;font-size:17px;margin:12px 0 6px}
 .breve p{margin:0;color:var(--txt);font-size:14.5px}
 @media (max-width:900px){.breve{grid-template-columns:1fr}}
+
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}

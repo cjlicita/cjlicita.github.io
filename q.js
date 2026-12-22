@@ -18,7 +18,7 @@
   var AJUDAS = [['hab','Documentos e habilitação'],['jur','Apoio jurídico (impugnação, recurso)'],['lan','Disputa de lances por profissional'],['exi','Participação no êxito']];
   var LIMITE = {essencial: 3, profissional: 6, assessoria: 10};
   var tags = {faz: [], nao_faz: [], cidades: [], atestados_tipos: []};
-  var cnpjInfo = {};
+  var cnpjInfo = {}, redesenha = {};
 
   function el(i) { return document.getElementById(i); }
   function qa(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
@@ -96,6 +96,7 @@
       inp.value.split(/[,;]/).forEach(function (p) { p = p.trim().slice(0, 60); if (p && tags[chave].indexOf(p) < 0 && tags[chave].length < 15) tags[chave].push(p); });
       inp.value = ''; desenha(); calc();
     }
+    redesenha[chave] = desenha;
     box.addEventListener('click', function () { inp.focus(); });
     inp.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add(); }
@@ -106,31 +107,35 @@
 
   // ---- CNPJ: dados públicos da Receita ----
   function fmtCnae(c) { c = String(c).padStart(7, '0'); return c.slice(0, 4) + '-' + c.slice(4, 5) + '/' + c.slice(5); }
+  function aplica(d, j) {
+    var f = el('ficha'); f.hidden = false; f.className = 'ficha';
+    cnpjInfo = {cnpj: d, razao: j.razao_social || '', municipio: (j.municipio || '') + (j.uf ? '/' + j.uf : ''), situacao: j.descricao_situacao_cadastral || ''};
+    if (!el('empresa').value) el('empresa').value = j.nome_fantasia || j.razao_social || '';
+    if (j.capital_social) el('capital').value = brl(j.capital_social);
+    var porte = String(j.porte || j.descricao_porte || '').toUpperCase();
+    if (j.opcao_pelo_mei) el('porte').value = 'MEI';
+    else if (/MICRO/.test(porte)) el('porte').value = 'ME';
+    else if (/PEQUENO/.test(porte)) el('porte').value = 'EPP';
+    else if (porte) el('porte').value = 'Médio ou grande';
+    var cn = [];
+    if (j.cnae_fiscal) cn.push(fmtCnae(j.cnae_fiscal) + ' ' + (j.cnae_fiscal_descricao || ''));
+    (j.cnaes_secundarios || []).forEach(function (c) { if (c.codigo) cn.push(fmtCnae(c.codigo) + ' ' + (c.descricao || '')); });
+    if (cn.length) el('cnaes').value = cn.slice(0, 15).join('; ');
+    var div = String(j.cnae_fiscal || '').padStart(7, '0').slice(0, 2), cl = String(j.cnae_fiscal || '').padStart(7, '0').slice(0, 4);
+    var sug = cl === '4321' || cl === '4329' ? 'Instalações elétricas e iluminação pública' : ['41', '42', '43', '71'].indexOf(div) >= 0 ? 'Obras e engenharia' : ['81', '80'].indexOf(div) >= 0 ? 'Limpeza e conservação' : null;
+    if (sug) { qa('input[name=ramo]').forEach(function (i) { i.checked = i.value === sug; }); montaEsp(); }
+    if (j.uf && !vals('#ufs input:checked').length) qa('#ufs input').forEach(function (b) { if (b.value === j.uf) b.checked = true; });
+    f.innerHTML = '<div class="fk">Receita Federal · ' + esc(cnpjInfo.situacao || 'consultado') + '</div><b>' + esc(j.razao_social || '') + '</b>'
+      + '<div class="fl"><div><small>Sede</small>' + esc(cnpjInfo.municipio || '-') + '</div><div><small>Capital social</small>' + (j.capital_social ? esc(brl(j.capital_social)) : '-') + '</div>'
+      + '<div><small>Atividade principal</small>' + esc(j.cnae_fiscal_descricao || '-') + '</div><div><small>Atividades</small>' + cn.length + ' CNAEs</div></div>';
+    calc();
+  }
   function buscaCnpj() {
     var d = el('cnpj').value.replace(/\D/g, ''), f = el('ficha');
     if (d.length !== 14) { f.hidden = false; f.className = 'ficha erro'; f.textContent = 'O CNPJ tem 14 números.'; return; }
     f.hidden = false; f.className = 'ficha'; f.innerHTML = '<div class="fk">Receita Federal</div>Buscando os dados do CNPJ...';
     fetch('https://brasilapi.com.br/api/cnpj/v1/' + d).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) {
-      cnpjInfo = {cnpj: d, razao: j.razao_social || '', municipio: (j.municipio || '') + (j.uf ? '/' + j.uf : ''), situacao: j.descricao_situacao_cadastral || ''};
-      if (!el('empresa').value) el('empresa').value = j.nome_fantasia || j.razao_social || '';
-      if (j.capital_social) el('capital').value = brl(j.capital_social);
-      var porte = String(j.porte || j.descricao_porte || '').toUpperCase();
-      if (j.opcao_pelo_mei) el('porte').value = 'MEI';
-      else if (/MICRO/.test(porte)) el('porte').value = 'ME';
-      else if (/PEQUENO/.test(porte)) el('porte').value = 'EPP';
-      else if (porte) el('porte').value = 'Médio ou grande';
-      var cn = [];
-      if (j.cnae_fiscal) cn.push(fmtCnae(j.cnae_fiscal) + ' ' + (j.cnae_fiscal_descricao || ''));
-      (j.cnaes_secundarios || []).forEach(function (c) { if (c.codigo) cn.push(fmtCnae(c.codigo) + ' ' + (c.descricao || '')); });
-      if (cn.length) el('cnaes').value = cn.slice(0, 15).join('; ');
-      var div = String(j.cnae_fiscal || '').padStart(7, '0').slice(0, 2), cl = String(j.cnae_fiscal || '').padStart(7, '0').slice(0, 4);
-      var sug = cl === '4321' || cl === '4329' ? 'Instalações elétricas e iluminação pública' : ['41', '42', '43', '71'].indexOf(div) >= 0 ? 'Obras e engenharia' : ['81', '80'].indexOf(div) >= 0 ? 'Limpeza e conservação' : null;
-      if (sug) { qa('input[name=ramo]').forEach(function (i) { i.checked = i.value === sug; }); montaEsp(); }
-      if (j.uf && !vals('#ufs input:checked').length) qa('#ufs input').forEach(function (b) { if (b.value === j.uf) b.checked = true; });
-      f.innerHTML = '<div class="fk">Receita Federal · ' + esc(cnpjInfo.situacao || 'consultado') + '</div><b>' + esc(j.razao_social || '') + '</b>'
-        + '<div class="fl"><div><small>Sede</small>' + esc(cnpjInfo.municipio || '-') + '</div><div><small>Capital social</small>' + (j.capital_social ? esc(brl(j.capital_social)) : '-') + '</div>'
-        + '<div><small>Atividade principal</small>' + esc(j.cnae_fiscal_descricao || '-') + '</div><div><small>Atividades</small>' + cn.length + ' CNAEs</div></div>';
-      calc();
+      aplica(d, j);
     }).catch(function () {
       f.className = 'ficha erro'; f.textContent = 'Não achamos esse CNPJ agora. Sem problema: preencha os campos abaixo.';
     });
@@ -160,8 +165,8 @@
     var g = '', n = Math.min(ufs.length, 10);
     for (var i = 0; i < n; i++) { var a = (i * 137.5) * Math.PI / 180, rr = 14 + (i * 37 % 38); g += '<circle class="bp" cx="' + (60 + rr * Math.cos(a)).toFixed(1) + '" cy="' + (60 + rr * Math.sin(a)).toFixed(1) + '" r="3.2" style="animation-delay:' + (i * .25) + 's"/>'; }
     el('pvBlips').innerHTML = g;
-    var req = [!!el('empresa').value.trim(), !!el('responsavel').value.trim(), !!(el('whatsapp').value.trim() || el('email').value.trim()), !!el('email').value.trim(),
-      ufs.length > 0, !!(vmin || vmax), !!base, esp.length > 0 || tags.faz.length > 0 || r === 'outro', el('lgpd').checked];
+    var req = [!!el('empresa').value.trim(), !!el('responsavel').value.trim(), !!el('email').value.trim(), ufs.length > 0,
+      esp.length > 0 || tags.faz.length > 0 || r === 'outro', el('lgpd').checked];  // só o essencial conta
     var p = Math.round(100 * req.filter(Boolean).length / req.length);
     el('prog').style.width = p + '%'; el('pct').textContent = p + '%';
     el('zap').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent('Olá! Quero montar o meu Radar de Licitações.' + (el('empresa').value ? '\nEmpresa: ' + el('empresa').value : '') + (ufs.length ? '\nEstados: ' + ufs.join(', ') : ''));
@@ -169,9 +174,40 @@
   document.addEventListener('input', calc); document.addEventListener('change', calc); calc();
 
   // ---- de onde veio (?de=instagram no link da bio) ----
-  var DE = (new URLSearchParams(location.search).get('de') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
-  var DE_CONHECEU = {instagram: 'Instagram', insta: 'Instagram', linkedin: 'LinkedIn'};
+  var DE = window.CJ_DE || '';
+  var DE_CONHECEU = {instagram: 'Instagram', insta: 'Instagram', reel: 'Instagram', story: 'Instagram', linkedin: 'LinkedIn'};
   if (DE_CONHECEU[DE] && !el('conheceu').value) el('conheceu').value = DE_CONHECEU[DE];
+
+  // ---- respostas salvas só neste aparelho (7 dias); some quando envia ou quando a pessoa pede ----
+  var CHAVE = 'cj_quest', ABERTOS = '#form input:not([type=checkbox]):not([type=radio]):not(#hp), #form select, #form textarea', sujo = false, tSalva;
+  function salva() {
+    if (!sujo) return;
+    var c = {}; qa(ABERTOS).forEach(function (i) { if (i.id && i.value) c[i.id] = i.value; });
+    try { localStorage.setItem(CHAVE, JSON.stringify({t: Date.now(), c: c, tags: tags, info: cnpjInfo, ramo: ramoEscolhido(), plano: plano(), ufs: vals('#ufs input:checked'),
+      esp: vals('#esp input:checked'), portal: vals('input[name=portal]:checked'), modal: vals('input[name=modal]:checked'), ajudas: AJUDAS.map(function (a) { return a[0]; }).filter(function (a) { return el(a).checked; })})); } catch (_) {}
+  }
+  function apaga() { clearTimeout(tSalva); sujo = false; try { localStorage.removeItem(CHAVE); } catch (_) {} }
+  function marca(sel, lista) { qa(sel).forEach(function (i) { i.checked = (lista || []).indexOf(i.value) >= 0; }); }
+  function recupera() {
+    var g; try { g = JSON.parse(localStorage.getItem(CHAVE) || 'null'); } catch (_) {}
+    if (!g) return;
+    if (!g.t || Date.now() - g.t > 7 * 864e5) return apaga();
+    try {
+      marca('input[name=ramo]', [g.ramo]); montaEsp(); marca('input[name=plano]', [g.plano]);
+      Object.keys(g.c || {}).forEach(function (k) { if (el(k)) el(k).value = g.c[k]; });
+      Object.keys(tags).forEach(function (k) { tags[k] = (g.tags || {})[k] || []; if (redesenha[k]) redesenha[k](); });
+      marca('#ufs input', g.ufs); marca('#esp input', g.esp); marca('input[name=portal]', g.portal); marca('input[name=modal]', g.modal);
+      (g.ajudas || []).forEach(function (a) { if (el(a)) el(a).checked = true; });
+      cnpjInfo = g.info || {}; el('salvo').hidden = false; sujo = true; calc();
+    } catch (e) { console.warn('respostas salvas', e); apaga(); }
+  }
+  ['input', 'change'].forEach(function (ev) { el('form').addEventListener(ev, function () { sujo = true; clearTimeout(tSalva); tSalva = setTimeout(salva, 400); }); });
+  el('form').addEventListener('click', function (ev) { if (ev.target.closest('.rg,.tg')) { sujo = true; clearTimeout(tSalva); tSalva = setTimeout(salva, 400); } });
+  addEventListener('pagehide', salva);
+  el('limpar').addEventListener('click', function () { apaga(); el('form').reset(); location.reload(); });
+  recupera();
+  // a consulta por CNPJ do topo entrega os dados já buscados
+  window.CJ_PREENCHE = function (d, j) { el('cnpj').value = el('cqCnpj') ? el('cqCnpj').value : d; aplica(d, j); sujo = true; salva(); };
 
   // ---- envio ----
   function dados(proto) {
@@ -208,6 +244,7 @@
     var b = el('enviar'); b.disabled = true; b.textContent = 'Enviando...';
     var corpo = JSON.stringify(d);
     function pronto() {
+      apaga();
       el('okNome').textContent = d.responsavel.split(' ')[0]; el('okMail').textContent = d.email; el('proto').textContent = d.protocolo;
       document.querySelector('.qin').hidden = true; el('okbox').hidden = false; el('prog').style.width = '100%'; el('pct').textContent = '100%';
       el('f').scrollIntoView({behavior: 'smooth'});

@@ -1,11 +1,11 @@
 /* Seção "Por dentro": demonstração do Radar com dados reais do PNCP (ponte Supabase), sem cadastro */
-.pd{--navy:#FAF7F0;--navy2:#F1ECE1;--gold:#B9851F;--creme:#14213D;--cinza:#6A6F7A;--linha:rgba(20,33,61,.1);
+.pd{--navy:#FAF7F0;--navy2:#F1ECE1;--gold:#96690F;--creme:#14213D;--cinza:#6A6F7A;--linha:rgba(20,33,61,.1);
   --verde:#3fbf7f;--verm:#ef6b5b;color:var(--creme);font-family:Manrope,system-ui,"Segoe UI",Arial,sans-serif;
   background:linear-gradient(180deg,#FAF7F0 0%,#F1ECE1 100%);padding:64px 20px 72px;border-top:1px solid var(--linha)}
 .pd .in{max-width:1080px;margin:0 auto}
-.pd .k{font:700 12px/1 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+.pd .k{font:700 12px/1 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:3px;text-transform:uppercase;color:#8C6314}
 .pd h2{font-size:clamp(26px,4vw,42px);line-height:1.08;letter-spacing:-1px;margin:14px 0 10px;font-weight:800;max-width:760px}
-.pd h2 em{font-style:normal;color:var(--gold)}
+.pd h2 em{font-style:normal;color:#A87614}
 .pd .lead{color:#454B58;font-size:clamp(15px,1.8vw,18px);line-height:1.5;max-width:680px;margin:0 0 34px}
 .pd .fonte{font:500 12px/1.4 "JetBrains Mono",monospace;color:var(--cinza);margin-top:14px}
 .pd .fonte b{color:var(--creme);font-weight:700}
@@ -120,3 +120,5 @@
   background:#14213D;color:#F4F1EA;box-shadow:0 30px 70px -30px rgba(20,33,61,.6)}
 .pd .tela p,.pd .tela .rot{color:#C9D1DC}
 .pd .pdpi.on,.pd .pdpi[aria-selected="true"]{background:#fff}
+
+.pd .comp .obs{margin:-4px 0 14px;color:#6A6F7A;font-size:14px}

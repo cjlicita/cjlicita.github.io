@@ -21,7 +21,7 @@
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/loja/loja.css?v=1">
+<link rel="stylesheet" href="/loja/loja.css?v=2">
 <style>
 .ed .pe .pr{font-size:13px}
 .erro{background:rgba(180,35,24,.08);border:1px solid rgba(180,35,24,.25);color:var(--verm);border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0;display:none}
@@ -166,14 +166,27 @@ body:has(.barra.on) .lupa{bottom:92px}
 .rd-leg{max-width:440px;margin:10px 0 0 auto;font:600 12px "JetBrains Mono",monospace;color:var(--cinza);text-align:center}
 .rd-leg b{color:var(--navy)}
 @media (max-width:900px){.topo{grid-template-columns:1fr}.rd{max-width:340px;margin:6px auto 0}.rd-leg{margin:10px auto 0}}
-@media (prefers-reduced-motion:reduce){.rd .giro,.rd .pt,.rd .uf .alvo{animation:none}}
+@media (prefers-reduced-motion:reduce){.rd .giro,.rd .pt,.rd .uf .alvo,.fecha .fila,.fecha .rot i{animation:none}.fecha .trilho{overflow-x:auto}}
+/* ajustes de 22/12: celular, lista em partes, foco visível */
+.mais{display:flex;flex-direction:column;align-items:center;gap:8px;margin:18px 0 30px}.mais[hidden]{display:none}.mais span{font:600 12.5px "JetBrains Mono",monospace;color:var(--cinza)}
+#grade{padding-bottom:14px}#avise{margin-bottom:120px}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+@media (max-width:600px){
+  .mk{white-space:nowrap}.mk small,.cart span{display:none}.cart{margin-left:auto}.cart:before{content:"Pedido"}
+  .hero{padding-top:34px}.rd{max-width:330px}
+  .rd .uf .et{padding:4px 7px}.rd .uf small{display:none}.rd .uf b{font-size:12px}.rd .uf .v{font-size:13px}
+  .res-top{padding-top:22px}.resumo{margin-left:0}
+  .ordem,.cidades{flex-wrap:nowrap;overflow-x:auto;margin-right:-20px;padding-right:20px;padding-bottom:4px;scrollbar-width:none}.ordem button,.cidades button{flex:none;white-space:nowrap}
+  .res-top>*{min-width:0;max-width:100%}.resumo{width:100%;justify-content:space-between;gap:12px}.resumo div b{font-size:20px;white-space:nowrap}
+  .barra .in{flex-wrap:nowrap;padding:10px 16px}.barra .xt{display:none}.barra .b{padding:12px 22px}body:has(.barra.on) .lupa{bottom:80px}body:has(.barra3.on) .lupa{display:none}
+}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
   <a class="mk" href="/"><img src="/logo-cj.png" alt="">Cj Licita <small>Loja de licitações</small></a>
   <ol class="steps" id="steps"><li data-s="1">1 Buscar</li><li data-s="2">2 Escolher</li><li data-s="3">3 Pedido</li><li>4 Pagar</li><li>5 Receber</li></ol>
-  <button class="cart" onclick="if(sel.size)ir(3)">Selecionados <i id="nCart">0</i></button>
+  <button class="cart" aria-label="Ver os editais selecionados" onclick="if(sel.size)ir(3)"><span>Selecionados</span> <i id="nCart">0</i></button>
 </div></header>
 
 <section class="tela on" id="t1">
@@ -193,7 +206,7 @@ body:has(.barra.on) .lupa{bottom:92px}
     <div class="busca">
       <div class="campos">
         <div class="campo"><label>Estado</label><div class="ufs" id="ufs"><button data-uf="RJ" class="on">RJ</button><button data-uf="SP">SP</button><button data-uf="MG">MG</button><button data-uf="ES">ES</button><select class="uf-outro" id="ufOutro" aria-label="Outro estado"><option value="">🔍 Outro estado</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SE</option><option>TO</option></select></div></div>
-        <div class="campo"><label for="vmin">Valor mínimo</label><select id="vmin"><option value="0">Qualquer</option><option value="300000">R$ 300 mil</option><option value="1000000" selected>R$ 1 milhão</option><option value="3000000">R$ 3 milhões</option><option value="5000000">R$ 5 milhões</option></select></div>
+        <div class="campo"><label for="vmin">Valor mínimo</label><select id="vmin"><option value="0" selected>Qualquer</option><option value="300000">R$ 300 mil</option><option value="1000000">R$ 1 milhão</option><option value="3000000">R$ 3 milhões</option><option value="5000000">R$ 5 milhões</option></select></div>
         <div class="campo"><label for="vmax">Valor máximo</label><select id="vmax"><option value="1000000">R$ 1 milhão</option><option value="3000000">R$ 3 milhões</option><option value="7000000">R$ 7 milhões</option><option value="15000000" selected>R$ 15 milhões</option><option value="10000000000000">Sem limite</option></select></div>
         <div class="campo"><label for="prazo">Prazo mínimo para preparar</label><select id="prazo"><option value="0">Qualquer</option><option value="7" selected>7 dias ou mais</option><option value="15">15 dias ou mais</option></select></div>
       </div>
@@ -289,11 +302,12 @@ body:has(.barra.on) .lupa{bottom:92px}
   </div>
   <div class="cidades" id="cidades"></div>
   <div class="grade" id="grade"></div>
+  <div class="mais" id="mais" hidden><button class="b2" type="button">Ver mais obras</button><span></span></div>
   <div class="avise" id="avise">
     <div><h3>Não achou a obra certa? A gente avisa.</h3><p>Deixe o e-mail e guardamos este filtro (<span id="avFiltro">—</span>). Quando surgir uma obra que encaixa, você recebe o aviso.</p></div>
     <form onsubmit="avisar(event)">
-      <input type="email" id="avEmail" placeholder="Seu e-mail *" required>
-      <input type="tel" id="avZap" placeholder="WhatsApp (opcional)" inputmode="tel">
+      <input type="email" id="avEmail" aria-label="Seu e-mail" autocomplete="email" placeholder="Seu e-mail *" required>
+      <input type="tel" id="avZap" aria-label="WhatsApp (opcional)" autocomplete="tel" placeholder="WhatsApp (opcional)" inputmode="tel">
       <button class="b ouro" id="avBt">Me avise</button>
       <label><input type="checkbox" id="avOk" required><span>Aceito receber avisos de obras por e-mail, conforme a <a href="/privacidade/" target="_blank">política de privacidade</a>. Dá para cancelar quando quiser.</span></label>
       <div class="msg" id="avMsg"></div>
@@ -306,7 +320,7 @@ body:has(.barra.on) .lupa{bottom:92px}
     <h3>Como você quer receber</h3><p class="sub">O valor final vem do formato, não do tamanho da obra.</p>
     <div class="pacs" id="pacs">
       <div class="pac" data-p="avulso"><b>Avulso</b><div class="q" id="pz-avulso">—</div><p>por edital. Bom para testar com 1 ou 2.</p></div>
-      <div class="pac on" data-p="p4"><span class="tag">Mais pedido</span><b>Pacote 4</b><div class="q" id="pz-p4">—</div><p>até 4 editais com parecer. Escolheu menos? A gente completa com o que encaixa no seu perfil.</p></div>
+      <div class="pac on" data-p="p4"><span class="tag">Menor preço por edital</span><b>Pacote 4</b><div class="q" id="pz-p4">—</div><p>até 4 editais com parecer. Escolheu menos? A gente completa com o que encaixa no seu perfil.</p></div>
       <div class="pac" data-p="sob"><b>Sob encomenda</b><div class="q" id="pz-sob">—</div><p>Descreva a obra que procura. A gente caça e entrega o que encontrar.</p></div>
     </div>
     <ul class="inclui">
@@ -321,16 +335,16 @@ body:has(.barra.on) .lupa{bottom:92px}
     <ul class="lista-sel" id="listaSel"></ul>
     <div class="tot"><span>Total</span><b id="tot">—</b></div>
     <form class="form" id="form" onsubmit="pagar(event)">
-      <input id="fCnpj" placeholder="CNPJ da empresa *" inputmode="numeric" required>
-      <input id="fEmp" placeholder="Nome da empresa">
-      <input id="fNome" placeholder="Seu nome">
-      <input id="fEmail" type="email" placeholder="E-mail para receber os pareceres *" required>
-      <input id="fZap" placeholder="WhatsApp com DDD" inputmode="tel">
-      <input id="fInd" placeholder="Código de indicação (opcional)" autocomplete="off" style="text-transform:uppercase">
+      <input id="fCnpj" aria-label="CNPJ da empresa" autocomplete="off" maxlength="18" placeholder="CNPJ da empresa *" inputmode="numeric" required>
+      <input id="fEmp" aria-label="Nome da empresa" autocomplete="organization" placeholder="Nome da empresa">
+      <input id="fNome" aria-label="Seu nome" autocomplete="name" placeholder="Seu nome">
+      <input id="fEmail" aria-label="E-mail para receber os pareceres" autocomplete="email" type="email" placeholder="E-mail para receber os pareceres *" required>
+      <input id="fZap" aria-label="WhatsApp com DDD" autocomplete="tel" type="tel" placeholder="WhatsApp com DDD" inputmode="tel">
+      <input id="fInd" aria-label="Código de indicação" placeholder="Código de indicação (opcional)" autocomplete="off" style="text-transform:uppercase">
       <div class="indok" id="indOk"></div>
-      <textarea id="fLivre" placeholder="Sob encomenda: descreva a obra (tipo, região, valor, quantas você quer)" hidden></textarea>
+      <textarea id="fLivre" aria-label="Descreva a obra que procura" placeholder="Sob encomenda: descreva a obra (tipo, região, valor, quantas você quer)" hidden></textarea>
       <label class="ck"><input type="checkbox" id="fOk" required><span>Li e aceito a <a href="/privacidade/" target="_blank">política de privacidade</a>. Os dados servem só para entregar este pedido.</span></label>
-      <div class="erro" id="erro"></div>
+      <div class="erro" id="erro" role="alert"></div>
       <button class="b ouro" id="bPagar" style="width:100%;justify-content:center">Ir para o pagamento</button>
     </form>
     <p class="aviso">O pagamento é feito na página da InfinitePay (Pix ou cartão). Com o CNPJ, o parecer confere atestados e capital da sua empresa contra o edital.</p>
@@ -339,17 +353,19 @@ body:has(.barra.on) .lupa{bottom:92px}
 
 <footer class="rod">Cj Licita · <a href="/">site</a> · <a href="/o-que-fazemos/">o que fazemos e não fazemos</a> · <a href="/privacidade/">privacidade</a> · dados de licitações: PNCP</footer>
 <div class="barra3" id="barra3"><div><span id="b3P">Pacote 4</span><b id="b3T">—</b></div><button class="b ouro" onclick="$('fCnpj').scrollIntoView({block:'center'});$('fCnpj').focus()">Pagar</button></div>
-<div class="barra" id="barra"><div class="in"><span class="t"><b id="bN">0</b> selecionadas para receber com parecer</span><button class="b" onclick="ir(3)">Continuar</button></div></div>
+<div class="barra" id="barra"><div class="in"><span class="t"><b id="bN">0</b> <span id="bS">selecionadas</span><span class="xt"> para receber com parecer</span></span><button class="b" onclick="ir(3)">Continuar</button></div></div>
 
 <button class="lupa" onclick="abrirLupa()" aria-label="Pedir uma obra que não está na busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Procura algo específico?</span></button>
-<div class="modal" id="mLupa" onclick="if(event.target===this)fecharLupa()"><div class="cx" role="dialog" aria-labelledby="lupaT">
+<div class="modal" id="mLupa" onclick="if(event.target===this)fecharLupa()"><div class="cx" role="dialog" aria-modal="true" aria-labelledby="lupaT">
   <h3 id="lupaT">Procura algo que não está na busca?</h3>
   <p>Descreva a obra. A gente caça no PNCP e em outros portais e entrega o que encontrar, com parecer. É o formato <b>Sob encomenda</b>.</p>
-  <textarea id="lupaTxt" placeholder="Ex.: 4 obras de pavimentação de até R$ 5 milhões no RJ, com prazo de pelo menos 15 dias"></textarea>
+  <textarea id="lupaTxt" aria-label="Descreva a obra que procura" placeholder="Ex.: 4 obras de pavimentação de até R$ 5 milhões no RJ, com prazo de pelo menos 15 dias"></textarea>
   <div class="ex"><button>4 obras de R$ 5 mi no RJ</button><button>Contenção de encosta em SP</button><button>Reforma de escola em MG</button><button>Obras de estatal ou concessionária</button></div>
   <div class="acs"><button class="fechar" onclick="fecharLupa()">Fechar</button><button class="b ouro" onclick="enviarLupa()">Continuar com o pedido</button></div>
 </div></div>
+<script src="/de.js?v=1"></script>
 <script>
+var DE=window.CJ_DE||'';
 var API='https://kgpbbvfvwhvlzahkxmqm.supabase.co/functions/v1/loja';
 var uf='RJ', res=null, sel=new Map(), pacote='p4', precos={};
 function $(i){return document.getElementById(i)}
@@ -361,33 +377,45 @@ function api(path,opt){var c=new AbortController();setTimeout(function(){c.abort
 function filtroQS(){var t=[].map.call(document.querySelectorAll('#tipos .on'),function(x){return x.textContent});
   return 'uf='+uf+'&vmin='+$('vmin').value+'&vmax='+$('vmax').value+'&prazo='+$('prazo').value+(t.length?'&tipos='+encodeURIComponent(t.join(',')):'')}
 function buscar(){var b=$('bBuscar');b.disabled=true;$('aoVivo').textContent='consultando o PNCP…';
-  api('/catalogo?'+filtroQS()).then(function(j){res=j;CID=null;$('aoVivo').innerHTML='<b>'+j.total+'</b> abertas agora em '+uf+' · '+brl(j.soma)+' somadas';ir(2);desenhar()})
+  api('/catalogo?'+filtroQS()).then(function(j){res=j;CID=null;NV=PASSO;j.itens.forEach(ajFaixa);$('aoVivo').innerHTML='<b>'+j.total+'</b> abertas agora em '+uf+' · '+brl(j.soma)+' somadas';ir(2);desenhar()})
   .catch(function(e){console.warn(e);$('aoVivo').textContent='Não consegui consultar agora. Tente de novo em instantes.'}).finally(function(){b.disabled=false})}
+// mostra em partes: MG passa de 180 obras abertas e a lista inteira pesa no celular
+var PASSO=24,NV=PASSO;
+function ajFaixa(e){e.faixa=String(e.faixa||'').replace(/^R\$ 0 mil a /,'até ');return e}
+function txtFaixa(){var a=+$('vmin').value,b=+$('vmax').value,ta=$('vmin').selectedOptions[0].text,tb=$('vmax').selectedOptions[0].text;
+  return b>=1e13?(a?'acima de '+ta:'de qualquer valor'):(a?'de '+ta+' a '+tb:'de até '+tb)}
+function acertaFaixa(quem){var a=$('vmin'),b=$('vmax');if(+a.value<+b.value)return;  // mínimo maior que o máximo não acha nada: abre a outra ponta
+  if(quem==='vmin')b.value=[].map.call(b.options,function(o){return o.value}).filter(function(v){return +v>+a.value})[0];else a.value='0'}
+['vmin','vmax'].forEach(function(i){$(i).addEventListener('change',function(){acertaFaixa(i)})});
 var ORD='prazo';
-function vfaixa(f){var m=String(f||'').match(/R\$ ([\d.,]+) (mi|mil)/);if(!m)return String(f).indexOf('acima')>=0?2e7:0;return parseFloat(m[1].replace(',','.'))*(m[2]==='mi'?1e6:1e3)}
+function vfaixa(f){if(/^até /.test(f))return 1;var m=String(f||'').match(/R\$ ([\d.,]+) (mi|mil)/);if(!m)return String(f).indexOf('acima')>=0?2e7:0;return parseFloat(m[1].replace(',','.'))*(m[2]==='mi'?1e6:1e3)}
 function ordenar(){if(!res||!res.itens)return;var f={prazo:function(a,b){return a.dias-b.dias},folga:function(a,b){return b.dias-a.dias},
   valor:function(a,b){return vfaixa(b.faixa)-vfaixa(a.faixa)},cidade:function(a,b){return String(a.municipio).localeCompare(b.municipio,'pt-BR')}}[ORD];res.itens.sort(f)}
-$('ordem').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;ORD=b.dataset.o;
+$('ordem').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;ORD=b.dataset.o;NV=PASSO;
   [].forEach.call(this.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});desenhar()});
 var CID=null;
 function cidadesRank(){var m={};res.itens.forEach(function(e){m[e.municipio]=(m[e.municipio]||0)+1});
   var l=Object.keys(m).sort(function(a,b){return m[b]-m[a]||a.localeCompare(b,'pt-BR')}).slice(0,10);
   $('cidades').innerHTML=res.total?'<button data-c=""'+(CID?'':' class="on"')+'>Todas<b>'+res.total+'</b></button>'+l.map(function(c){return '<button data-c="'+esc(c)+'"'+(CID===c?' class="on"':'')+'>'+esc(c)+'<b>'+m[c]+'</b></button>'}).join(''):''}
-$('cidades').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;CID=b.dataset.c||null;desenhar()});
+$('cidades').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;CID=b.dataset.c||null;NV=PASSO;desenhar()});
 function desenhar(){var g=$('grade');ordenar();if(CID&&!res.itens.some(function(e){return e.municipio===CID}))CID=null;cidadesRank();
-  $('avFiltro').textContent=uf+', '+$('vmin').selectedOptions[0].text+' a '+$('vmax').selectedOptions[0].text+', prazo '+$('prazo').selectedOptions[0].text.toLowerCase();
-  $('resT').innerHTML=res.total?'Obras abertas em <em>'+uf+'</em>, de '+$('vmin').selectedOptions[0].text+' a '+$('vmax').selectedOptions[0].text:'Nada com esses filtros';
+  $('avFiltro').textContent=uf+', '+txtFaixa()+', prazo '+$('prazo').selectedOptions[0].text.toLowerCase();
+  $('resT').innerHTML=res.total?'Obras abertas em <em>'+uf+'</em>, '+txtFaixa():'Nada com esses filtros';
   $('rN').textContent=res.total;$('rV').textContent=brl(res.soma);$('rC').textContent=res.cidades;
+  $('mais').hidden=true;
   if(!res.total){g.innerHTML='<div class="vazio">Nenhuma licitação aberta com esses filtros. Amplie a faixa ou peça <a href="#" onclick="pacote=\'sob\';ir(3);return false">sob encomenda</a>.</div>';return}
-  g.innerHTML=res.itens.map(function(e,i){if(CID&&e.municipio!==CID)return '';var on=sel.has(e.token);
+  var vis=0,ha=CID?res.itens.filter(function(e){return e.municipio===CID}).length:res.itens.length;
+  $('mais').hidden=ha<=NV;$('mais').lastChild.textContent='mostrando '+Math.min(NV,ha)+' de '+ha;
+  g.innerHTML=res.itens.map(function(e,i){if(CID&&e.municipio!==CID)return '';if(++vis>NV)return '';var on=sel.has(e.token);
     return '<article class="ed'+(on?' sel':'')+'" data-i="'+i+'"><div class="l1"><span>'+esc(e.uf)+' · '+esc(e.municipio)+'</span><span class="nota '+(e.dias<7?'b':'a')+'">'+e.dias+' dias</span></div>'
     +'<h3>'+esc(e.tipo)+'</h3><div class="tr"><span>'+esc(e.faixa)+'</span><span class="'+(e.dias<7?'urg':'')+'">propostas em '+e.dias+' dias</span></div>'
     +'<div class="trava"><p>Órgão, objeto completo, link do edital e exigências de habilitação.</p><em>liberados no parecer</em></div>'
     +(e.exigencias?'<div class="alerta">⚠ '+e.exigencias+' exigência'+(e.exigencias>1?'s':'')+' que pode'+(e.exigencias>1?'m':'')+' eliminar, explicada'+(e.exigencias>1?'s':'')+' no parecer</div>':'')
     +'<div class="pe"><span class="pr">'+(precos.avulso?reais(precos.avulso.valor_centavos):'')+'<small>com parecer</small></span><button class="add">'+(on?'✓ Selecionada':'Quero esta')+'</button></div></article>'}).join('')}
+$('mais').firstChild.addEventListener('click',function(){NV+=PASSO;desenhar()});
 $('grade').addEventListener('click',function(ev){var c=ev.target.closest('.ed');if(!c||!ev.target.closest('.add'))return;var e=res.itens[+c.dataset.i];
   if(sel.has(e.token))sel.delete(e.token);else{if(sel.size>=10)return;sel.set(e.token,e)}desenhar();atual()});
-function atual(){$('nCart').textContent=sel.size;$('bN').textContent=sel.size;$('barra').classList.toggle('on',sel.size>0&&$('t2').classList.contains('on'))}
+function atual(){$('nCart').textContent=sel.size;$('bN').textContent=sel.size;$('bS').textContent=sel.size===1?'selecionada':'selecionadas';$('barra').classList.toggle('on',sel.size>0&&$('t2').classList.contains('on'))}
 function bruto(){var p=precos[pacote];if(!p||!p.valor_centavos)return null;return pacote==='avulso'?p.valor_centavos*sel.size:p.valor_centavos}
 var indPct=0;
 function total(){var b=bruto();if(b==null)return null;return indPct?Math.max(100,b-Math.round(b*indPct/100)):b}
@@ -397,29 +425,39 @@ function pedido(){var l=[...sel.values()];
   var t=total(),bb=bruto();$('tot').innerHTML=t?(indPct&&bb!==t?'<s>'+reais(bb)+'</s>':'')+reais(t):'em breve';$('fLivre').hidden=pacote!=='sob';
   [].forEach.call(document.querySelectorAll('.pac'),function(x){x.classList.toggle('on',x.dataset.p===pacote)});
   $('b3P').textContent=({avulso:'Avulso',p4:'Pacote 4',sob:'Sob encomenda'})[pacote];$('b3T').textContent=t?reais(t):'—'}
-$('pacs').addEventListener('click',function(ev){var p=ev.target.closest('.pac');if(!p)return;pacote=p.dataset.p;pedido()});
+var ESCOLHEU=false;
+// sem escolha da pessoa, abre no formato mais barato para a quantidade marcada (o cartão da obra mostra o preço avulso)
+function maisBarato(){if(ESCOLHEU||!sel.size||pacote==='sob')return;var a=precos.avulso,p=precos.p4;if(!a||!p||!a.valor_centavos||!p.valor_centavos)return;
+  pacote=a.valor_centavos*sel.size<=p.valor_centavos||sel.size>(p.max_editais||4)?'avulso':'p4'}
+$('pacs').addEventListener('click',function(ev){var p=ev.target.closest('.pac');if(!p)return;pacote=p.dataset.p;ESCOLHEU=true;pedido()});
 function erro(m){var e=$('erro');e.textContent=m;e.classList.toggle('on',!!m)}
 var MSG={cnpj_invalido:'Confira o CNPJ.',email_invalido:'Confira o e-mail.',escolha_editais:'No avulso, escolha pelo menos 1 edital.',editais_demais:'O Pacote 4 vai até 4 editais.',
   precos_nao_definidos:'A loja ainda não está vendendo. Fale com a gente no WhatsApp.',edital_fechou:'Algum edital escolhido fechou. Refaça a busca.',pagamento_nao_configurado:'Pagamento em configuração. Fale com a gente no WhatsApp.',indicacao_invalida:'Código de indicação não encontrado.',indicacao_propria:'Não dá para usar o próprio código de indicação.',indicacao_so_primeira:'O desconto de indicação vale só na primeira compra do CNPJ.'};
 function pagar(ev){ev.preventDefault();erro('');if(pacote==='sob'&&$('fLivre').value.trim().length<8){erro('Descreva a obra que você procura.');$('fLivre').focus();return}var b=$('bPagar');b.disabled=true;b.textContent='Gerando o pagamento…';
   var corpo={pacote:pacote,uf:uf,tokens:[...sel.keys()],cnpj:$('fCnpj').value,empresa:$('fEmp').value,nome:$('fNome').value,email:$('fEmail').value,whatsapp:$('fZap').value,indicacao:indPct?$('fInd').value:null,
-    pedido_livre:pacote==='sob'?$('fLivre').value:null,filtro:{uf:uf,vmin:+$('vmin').value,vmax:+$('vmax').value,prazo:+$('prazo').value}};
+    pedido_livre:pacote==='sob'?$('fLivre').value:null,filtro:{uf:uf,vmin:+$('vmin').value,vmax:+$('vmax').value,prazo:+$('prazo').value,de:DE||undefined}};
   api('/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)})
   .then(function(j){try{localStorage.setItem('cj_loja_pedido',j.codigo)}catch(_){}location.href=j.url})
   .catch(function(e){console.warn(e);erro(MSG[e.cod]||'Não deu certo agora. Tente de novo ou fale com a gente no WhatsApp.');b.disabled=false;b.textContent='Ir para o pagamento'})}
-function ir(n){[1,2,3].forEach(function(k){$('t'+k).classList.toggle('on',k===n)});$('barra3').classList.toggle('on',n===3);
+// o botão voltar do celular volta uma etapa da Loja, em vez de sair do site
+var ETAPA=1;
+addEventListener('popstate',function(e){if(location.hash&&!e.state)return;ir((e.state&&e.state.t)||1,true)});
+function ir(n,volta){if(n===2&&!res){buscar();return}
+  if(!volta&&n!==ETAPA)history.pushState({t:n},'',location.pathname+location.search);ETAPA=n;[1,2,3].forEach(function(k){$('t'+k).classList.toggle('on',k===n)});$('barra3').classList.toggle('on',n===3);
   [].forEach.call(document.querySelectorAll('#steps li'),function(li){var s=+li.dataset.s||9;li.className=s===n?'on':s<n?'ok':''});
-  if(n===2&&!res){buscar();return}if(n===3)pedido();atual();scrollTo(0,0)}
+  if(n===3){maisBarato();pedido()}atual();scrollTo(0,0)}
 document.querySelectorAll('#steps li[data-s]').forEach(function(li){li.onclick=function(){ir(+li.dataset.s)}});
 $('ufs').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;uf=b.dataset.uf;sel.clear();atual();[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});[].forEach.call(document.querySelectorAll('#rd .uf'),function(x){x.classList.toggle('on',x.dataset.uf===uf)})});
 $('tipos').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
   if(b.id==='tipoOutro'){abrirLupa('Tipo de obra: ');return}b.classList.toggle('on')});
 $('ufOutro').addEventListener('change',function(){var v=this.value;if(!v)return;this.value='';
-  abrirLupa('Obras em '+v+', de '+$('vmin').selectedOptions[0].text+' a '+$('vmax').selectedOptions[0].text+': ')});
+  abrirLupa('Obras em '+v+', '+txtFaixa()+': ')});
+(function(){var u=(new URLSearchParams(location.search).get('uf')||'').toUpperCase();if(['RJ','SP','MG','ES'].indexOf(u)<0)return;uf=u;
+  [].forEach.call(document.querySelectorAll('#ufs button'),function(x){x.classList.toggle('on',x.dataset.uf===uf)})})();
 radar();
 function fechaEmBreve(){Promise.all(['RJ','SP','MG','ES'].map(function(u){return api('/catalogo?uf='+u+'&prazo=1').then(function(j){return j.itens}).catch(function(){return[]})}))
   .then(function(ls){var t=[].concat.apply([],ls).filter(function(e){return e.dias>=1}).sort(function(a,b){return a.dias-b.dias}).slice(0,12);if(!t.length)return;
-    var h=t.map(function(e){return '<button class="it" data-uf="'+esc(e.uf)+'"><b>'+esc(e.uf)+'</b>'+esc(e.municipio)+' · '+esc(e.tipo)+' · '+esc(e.faixa)+'<em class="'+(e.dias<=3?'u':'')+'">'+e.dias+(e.dias===1?' dia':' dias')+'</em></button>'}).join('');
+    var h=t.map(function(e){ajFaixa(e);return '<button class="it" data-uf="'+esc(e.uf)+'"><b>'+esc(e.uf)+'</b>'+esc(e.municipio)+' · '+esc(e.tipo)+' · '+esc(e.faixa)+'<em class="'+(e.dias<=3?'u':'')+'">'+e.dias+(e.dias===1?' dia':' dias')+'</em></button>'}).join('');
     $('fila').innerHTML=h+h;$('fecha').hidden=false})}
 $('fila').addEventListener('click',function(ev){var b=ev.target.closest('.it');if(!b)return;uf=b.dataset.uf;sel.clear();
   [].forEach.call(document.querySelectorAll('#ufs button'),function(x){x.classList.toggle('on',x.dataset.uf===uf)});$('prazo').value='0';buscar()});
@@ -427,7 +465,7 @@ fechaEmBreve();
 function avisar(ev){ev.preventDefault();var b=$('avBt'),m=$('avMsg');b.disabled=true;m.textContent='';
   var t=[].map.call(document.querySelectorAll('#tipos .on'),function(x){return x.textContent});
   api('/avise',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('avEmail').value,whatsapp:$('avZap').value,aceite:$('avOk').checked,
-    filtro:{uf:uf,vmin:+$('vmin').value,vmax:+$('vmax').value,prazo:+$('prazo').value,tipos:t},origem:'loja'})})
+    filtro:{uf:uf,vmin:+$('vmin').value,vmax:+$('vmax').value,prazo:+$('prazo').value,tipos:t},origem:'loja'+(DE?'/'+DE:'')})})
   .then(function(){m.style.color='#1F7A4A';m.textContent='✓ Pronto. Quando aparecer obra com esse filtro, você recebe o aviso.';$('avEmail').value='';$('avZap').value=''})
   .catch(function(e){m.style.color='var(--verm)';m.textContent=e.cod==='limite'?'Este e-mail já tem 5 avisos ativos.':e.cod==='email_invalido'?'Confira o e-mail.':'Não deu certo agora. Tente de novo.'})
   .finally(function(){b.disabled=false})}
@@ -437,6 +475,9 @@ function checaInd(){var c=$('fInd').value.toUpperCase().replace(/[^A-Z0-9]/g,'')
     o.textContent=j.valido?'✓ Indicação aceita: '+j.desconto_pct+'% de desconto na primeira compra.':'Código não encontrado.';o.className='indok '+(j.valido?'s':'n');
     try{if(j.valido)localStorage.setItem('cj_loja_ind',c)}catch(_){}
     if($('t3').classList.contains('on'))pedido()}).catch(function(e){console.warn('indicacao',e)})}
+$('fCnpj').addEventListener('input',function(){var d=this.value.replace(/\D/g,'').slice(0,14),m=d.match(/^(\d{0,2})(\d{0,3})(\d{0,3})(\d{0,4})(\d{0,2})$/);
+  this.value=m[1]+(m[2]?'.'+m[2]:'')+(m[3]?'.'+m[3]:'')+(m[4]?'/'+m[4]:'')+(m[5]?'-'+m[5]:'');
+  if(d.length===14&&!$('fEmp').value)fetch('https://brasilapi.com.br/api/cnpj/v1/'+d).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&!$('fEmp').value)$('fEmp').value=j.nome_fantasia||j.razao_social||''}).catch(function(e){console.warn('cnpj',e)})});
 var indT;$('fInd').addEventListener('input',function(){clearTimeout(indT);indT=setTimeout(checaInd,500)});
 (function(){var c=new URLSearchParams(location.search).get('ind');try{c=c||localStorage.getItem('cj_loja_ind')}catch(_){}
   if(c){$('fInd').value=c.toUpperCase();checaInd()}})();

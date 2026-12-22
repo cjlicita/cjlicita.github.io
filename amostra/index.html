@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Amostra do Radar · Cj Licita</title>
+<title>Teste do Radar · Cj Licita</title>
 <style>
   body{margin:0;background:#14213D;color:#F7F5EF;font:16px/1.5 system-ui,"Segoe UI",Arial,sans-serif;
        min-height:100vh;display:grid;place-items:center;text-align:center}
@@ -19,7 +19,7 @@
 <div id="st">
   <div class="radar"></div>
   <div class="k">Cj Licita · Radar de Licitações</div>
-  <h1>Abrindo a sua amostra…</h1>
+  <h1>Abrindo o teste do seu Radar…</h1>
   <p>Leva alguns segundos.</p>
 </div>
 <script>
@@ -35,7 +35,7 @@ if (!/^[A-Za-z0-9_-]{20,64}$/.test(cod)) falha("Este link não está completo.")
 else fetch(PONTE + "?a=" + encodeURIComponent(cod))
   .then(function (r) { return r.json(); })
   .then(function (j) {
-    if (!j.ok || !j.html) return falha(j.erro === "amostra não encontrada" ? "Não achamos esta amostra." : "Este link não está completo.");
+    if (!j.ok || !j.html) return falha(j.erro === "amostra não encontrada" ? "Não achamos este teste." : "Este link não está completo.");
     document.open(); document.write(j.html); document.close();
   })
   .catch(function () { falha("Não conseguimos abrir agora. Tente de novo em instantes."); });
