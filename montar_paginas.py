@@ -109,9 +109,8 @@ def vendedor() -> dict:
     v = json.loads((RAIZ / "vendedor.json").read_text(encoding="utf-8-sig"))
     for k, rotulo in (("nome", "nome completo"), ("documento", "CPF ou CNPJ"), ("endereco", "endereço")):
         if not v.get(k):
-            log.warning("vendedor.json sem %s: NÃO publicar ainda", rotulo)
-            v[k] = f"[{rotulo}]"
-    return {k: html.escape(str(x)) for k, x in v.items()}
+            log.warning("vendedor.json sem %s: a Loja sai sem esse dado", rotulo)
+    return {k: html.escape(str(x).strip()) for k, x in v.items()}
 
 
 def trocar_bloco(texto: str, novo: str) -> str:
@@ -121,9 +120,12 @@ def trocar_bloco(texto: str, novo: str) -> str:
 
 def montar() -> int:
     v = vendedor()
-    completo = (f'<p>{v["nome"]}, {v["documento"]}, que atende pela marca Cj Licita (CJ Soluções Administrativas).<br>{v["endereco"]}<br>'
-                'E-mail: <a href="mailto:cjlicitacoes@gmail.com">cjlicitacoes@gmail.com</a> · WhatsApp (24) 98817-6659</p>')
-    curto = f'<span class="vend">Vendido por {v["nome"]} · {v["documento"]} · {v["endereco"]}</span>'
+    marca = "Cj Licita (CJ Soluções Administrativas)"
+    dados = [x for x in (v["nome"], v["documento"]) if x]
+    quem = f'{", ".join(dados)}, que atende pela marca {marca}.' if dados else f"{marca}."
+    completo = (f"<p>{quem}<br>" + (f'{v["endereco"]}<br>' if v["endereco"] else "")
+                + 'E-mail: <a href="mailto:cjlicitacoes@gmail.com">cjlicitacoes@gmail.com</a> · WhatsApp (24) 98817-6659</p>')
+    curto = '<span class="vend">Vendido por ' + " · ".join([x for x in (*dados, v["endereco"]) if x] or [marca]) + "</span>"
     for nome in ("loja/index.html", "loja/obrigado/index.html"):
         arq = RAIZ / nome
         t = arq.read_bytes().decode("utf-8")
