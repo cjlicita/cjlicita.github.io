@@ -1,5 +1,5 @@
 /* Consulta do topo: CNPJ -> quantas obras abertas agora cabem na empresa.
-   Empresa: BrasilAPI (dados públicos da Receita). Obras: catálogo público da Loja (PNCP). Nada é gravado aqui. */
+   Empresa: receita.js (dados públicos da Receita, com fonte reserva). Obras: catálogo público da Loja (PNCP). Nada é gravado aqui. */
 (function () {
   'use strict';
   var API = 'https://kgpbbvfvwhvlzahkxmqm.supabase.co/functions/v1/loja/catalogo', COBRE = { RJ: 'no Rio de Janeiro', SP: 'em São Paulo', MG: 'em Minas Gerais', ES: 'no Espírito Santo' };
@@ -31,7 +31,7 @@
     var d = inp.value.replace(/\D/g, '');
     if (!valido(d)) { mostra('Confira o CNPJ: são 14 números.', true); inp.focus(); return; }
     bt.disabled = true; bt.textContent = 'Buscando…';
-    pega('https://brasilapi.com.br/api/cnpj/v1/' + d).then(function (j) {
+    window.CJ_RECEITA(d).then(function (j) {
       var uf = j.uf, cap = +j.capital_social || 0, teto = cap * 10;
       var cn = [j.cnae_fiscal].concat((j.cnaes_secundarios || []).map(function (c) { return c.codigo; })).filter(Boolean).map(function (c) { return String(c).padStart(7, '0').slice(0, 2); });
       var obra = cn.some(function (c) { return ['41', '42', '43', '71'].indexOf(c) >= 0; }), ativa = /ATIVA/i.test(j.descricao_situacao_cadastral || 'ATIVA') && !/INATIVA/i.test(j.descricao_situacao_cadastral || '');

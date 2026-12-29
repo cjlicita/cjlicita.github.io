@@ -183,7 +183,7 @@ noscript .alt{display:block}
         <a class="b2" id="heroZap" href="https://wa.me/5524988176659" target="_blank" rel="noopener">Falar no WhatsApp</a>
       </div>
       <div class="nums">
-        <div><b id="heroTot">—</b><span>obras com proposta aberta agora<br>no PNCP (RJ, SP, MG e ES)</span></div>
+        <div><b id="heroTot">—</b><span id="heroTotL">obras com proposta aberta agora<br>no PNCP (RJ, SP, MG e ES)</span></div>
         <div><b>2x/dia</b><span>vigia de prazo, suspensão<br>e revogação</span></div>
         <div><b>0</b><span>cadastro e senha<br>para testar</span></div>
       </div>
@@ -524,14 +524,12 @@ noscript .alt{display:block}
 })();
 </script>
 <script>(function(){var b=document.querySelector('.top .menu'),n=document.getElementById('abas');if(!b||!n)return;b.addEventListener('click',function(){var a=n.classList.toggle('aberto');b.setAttribute('aria-expanded',a);});n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('aberto');b.setAttribute('aria-expanded','false');}});})();</script>
-<script src="q.js?v=5"></script>
-<script src="consulta.js?v=1"></script>
-<script src="pd.js?v=1"></script>
+<script src="receita.js?v=1"></script>
+<script src="q.js?v=6"></script>
+<script src="consulta.js?v=2"></script>
+<script src="pd.js?v=2"></script>
 <script>
-(function(){var a=document.getElementById('pdTot'),b=document.getElementById('heroTot');if(!a||!b)return;
- function cp(){var n=(a.firstChild&&a.firstChild.nodeType===3)?a.firstChild.nodeValue.trim():'';if(/^\d+$/.test(n))b.textContent=n;}
- new MutationObserver(cp).observe(a,{childList:true,subtree:true,characterData:true});
- var z=document.getElementById('wpp');if(z)document.getElementById('heroZap').href=z.href;})();
+(function(){var z=document.getElementById('wpp');if(z)document.getElementById('heroZap').href=z.href;})();
 </script>
 </body>
 </html>

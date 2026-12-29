@@ -43,7 +43,7 @@
   function dias(iso) { return Math.max(0, Math.ceil((new Date(iso) - Date.now()) / 864e5)); }
 
   function get(path) {
-    var c = new AbortController(); var t = setTimeout(function () { c.abort(); }, 6000);
+    var c = new AbortController(); var t = setTimeout(function () { c.abort(); }, 12000);
     return fetch(URL_P + path, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY }, signal: c.signal })
       .then(function (r) { clearTimeout(t); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
   }
@@ -100,6 +100,13 @@
     $('#pdFonte').innerHTML = (aoVivo ? 'Dados <b>reais</b>, ao vivo' : 'Dados <b>reais</b>') + ' do PNCP · levantamento do Radar em <b>' + dia(em) + '</b> · valores estimados pelos órgãos';
   }
 
+  // número do topo do site: só o de agora; se a consulta falhar, o da foto com a data dela
+  function topo(uf, data) {
+    var n = $('#heroTot'), t = $('#heroTotL'); if (!n) return;
+    n.textContent = uf.reduce(function (a, u) { return a + u.licitacoes; }, 0);
+    if (t && data) t.innerHTML = 'obras com proposta aberta em ' + data + '<br>no PNCP (RJ, SP, MG e ES)';
+  }
+
   function iniciarPalco(raiz) {
     var passos = [].slice.call(raiz.querySelectorAll('.pdpi')), cenas = [].slice.call(raiz.querySelectorAll('.cena'));
     var i = 0, tm = null, auto = true, visivel = false;
@@ -139,9 +146,9 @@
     ]).then(function (r) {
       var uf = r[0], ed = r[1];
       if (!uf.length || !ed.length) throw new Error('sem dados');
-      montar(uf, ed, ed[0].levantado_em || uf[0].levantado_em, true);
+      montar(uf, ed, ed[0].levantado_em || uf[0].levantado_em, true); topo(uf, '');
       if (raiz.querySelector('.cena.on') === raiz.querySelector('.cena')) [].forEach.call(raiz.querySelectorAll('.pdu .t i'), function (x) { x.style.width = x.getAttribute('data-w') + '%'; });
-    }).catch(function (e) { if (window.console) console.warn('por dentro: usando a foto de 10/12 (' + e.message + ')'); });
+    }).catch(function (e) { topo(SNAP.uf, dia(SNAP.em)); if (window.console) console.warn('por dentro: usando a foto de 10/12 (' + e.message + ')'); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

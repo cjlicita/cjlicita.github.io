@@ -134,7 +134,7 @@
     var d = el('cnpj').value.replace(/\D/g, ''), f = el('ficha');
     if (d.length !== 14) { f.hidden = false; f.className = 'ficha erro'; f.textContent = 'O CNPJ tem 14 números.'; return; }
     f.hidden = false; f.className = 'ficha'; f.innerHTML = '<div class="fk">Receita Federal</div>Buscando os dados do CNPJ...';
-    fetch('https://brasilapi.com.br/api/cnpj/v1/' + d).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) {
+    window.CJ_RECEITA(d).then(function (j) {
       aplica(d, j);
     }).catch(function () {
       f.className = 'ficha erro'; f.textContent = 'Não achamos esse CNPJ agora. Sem problema: preencha os campos abaixo.';

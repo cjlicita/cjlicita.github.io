@@ -370,6 +370,7 @@ body:has(.barra.on) .lupa{bottom:92px}
   <div class="acs"><button class="fechar" onclick="fecharLupa()">Fechar</button><button class="b ouro" onclick="enviarLupa()">Continuar com o pedido</button></div>
 </div></div>
 <script src="/de.js?v=1"></script>
+<script src="/receita.js?v=1"></script>
 <script>
 var DE=window.CJ_DE||'';
 var API='https://kgpbbvfvwhvlzahkxmqm.supabase.co/functions/v1/loja';
@@ -483,7 +484,7 @@ function checaInd(){var c=$('fInd').value.toUpperCase().replace(/[^A-Z0-9]/g,'')
     if($('t3').classList.contains('on'))pedido()}).catch(function(e){console.warn('indicacao',e)})}
 $('fCnpj').addEventListener('input',function(){var d=this.value.replace(/\D/g,'').slice(0,14),m=d.match(/^(\d{0,2})(\d{0,3})(\d{0,3})(\d{0,4})(\d{0,2})$/);
   this.value=m[1]+(m[2]?'.'+m[2]:'')+(m[3]?'.'+m[3]:'')+(m[4]?'/'+m[4]:'')+(m[5]?'-'+m[5]:'');
-  if(d.length===14&&!$('fEmp').value)fetch('https://brasilapi.com.br/api/cnpj/v1/'+d).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&!$('fEmp').value)$('fEmp').value=j.nome_fantasia||j.razao_social||''}).catch(function(e){console.warn('cnpj',e)})});
+  if(d.length===14&&!$('fEmp').value)window.CJ_RECEITA(d).then(function(j){if(j&&!$('fEmp').value)$('fEmp').value=j.nome_fantasia||j.razao_social||''}).catch(function(e){console.warn('cnpj',e)})});
 var indT;$('fInd').addEventListener('input',function(){clearTimeout(indT);indT=setTimeout(checaInd,500)});
 (function(){var c=new URLSearchParams(location.search).get('ind');try{c=c||localStorage.getItem('cj_loja_ind')}catch(_){}
   if(c){$('fInd').value=c.toUpperCase();checaInd()}})();
