@@ -4,66 +4,76 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Pedido recebido · Loja de Licitações · Cj Licita</title>
-<link rel="icon" href="/favicon.png">
+<title>Seu pedido · Loja de Licitações · Cj Licita</title>
+<meta name="theme-color" content="#FAF7F0">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/loja/loja.css?v=2">
+<link rel="stylesheet" href="/site.css?v=8">
 <style>
-.indica{display:none;margin-top:20px;background:var(--navy);color:#F4F1EA;border-radius:18px;padding:20px 22px}
-.indica.on{display:block}
-.indica .k{color:#E0B354}
-.indica h4{margin:6px 0 8px;font:800 20px Manrope,sans-serif;color:#fff}
-.indica p{margin:0 0 12px;color:#C9D2DD;font-size:15px}
-.indica .cod{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.indica .cod b{font:800 22px "JetBrains Mono",monospace;letter-spacing:2px;color:#E0B354;background:rgba(224,179,84,.12);border:1px dashed #E0B354;border-radius:12px;padding:8px 14px}
-.indica button,.indica a.zap{border:0;border-radius:999px;padding:10px 16px;font:800 14px Manrope,sans-serif;cursor:pointer;text-decoration:none}
-.indica button{background:#E0B354;color:#14213D}.indica a.zap{background:#25D366;color:#fff}
+.pg{padding:40px 20px 56px;background:var(--malha),var(--g)}
+.pg .in{max-width:var(--larg);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 348px;gap:28px 64px;align-items:start}
+.pg h1{font-size:clamp(30px,4vw,46px);line-height:1.06;letter-spacing:-1.3px;margin:12px 0 10px;font-weight:800}
+.pg .lead{font-size:18px;color:var(--txt);margin:0;max-width:640px}
+.et{list-style:none;margin:34px 0 0;padding:0}
+.et li{position:relative;padding:0 0 26px 46px}
+.et li:before{content:"";position:absolute;left:13px;top:30px;bottom:2px;border-left:2px solid var(--fio)}.et li:last-child{padding-bottom:0}.et li:last-child:before{display:none}
+.et li:after{content:"";position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;border:2px solid var(--fio);background:var(--papel);display:grid;place-items:center;font:800 14px/1 Manrope,sans-serif}
+.et li.ok:after{content:"✓";background:var(--vd);border-color:var(--vd);color:#fff}.et li.ok:before{border-color:var(--vd)}
+.et li.ag:after{border-color:var(--ouro);background:var(--ouro);box-shadow:0 0 0 5px rgba(150,105,15,.2);animation:ag 1.8s ease-in-out infinite}@keyframes ag{50%{box-shadow:0 0 0 9px rgba(150,105,15,.08)}}
+.et b{display:block;font-size:18px;line-height:1.5}.et span{display:block;color:var(--txt);font-size:15.5px}.et time{font:700 14px var(--mono);color:var(--ouro);margin-left:8px;white-space:nowrap}
+.et li:not(.ok):not(.ag) b{color:var(--cinza)}
+.cb{border:1.5px solid var(--navy);border-radius:3px;background:var(--papel);box-shadow:4px 4px 0 rgba(20,33,61,.07)}
+.cb p{display:flex;justify-content:space-between;margin:0;padding:10px 16px;background:var(--navy);color:#fff;font:700 13px var(--mono)}.cb p b{color:var(--o2);font-size:15px}
+.cb dl{margin:0;padding:4px 16px 8px}.cb dl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px dashed var(--fio)}.cb dl div:first-child{border-top:0}
+.cb dt{color:var(--cinza)}.cb dd{margin:0;font-weight:700;text-align:right}.cb .v{color:var(--vd)}.cb .a{color:var(--am)}
+.cb .rod{padding:12px 16px 14px;border-top:1px solid var(--navy);font-size:14px;color:var(--txt)}.cb .vend{display:block;margin-top:6px;color:var(--cinza)}
+.in2{padding:44px 20px;background:linear-gradient(rgba(224,179,84,.06) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(224,179,84,.06) 1px,transparent 1px) 0 0/28px 28px,var(--navy);color:#fff}
+.in2 .in{max-width:var(--larg);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 56px;align-items:center}
+.in2 .k{color:var(--o2)}.in2 h2{font-size:clamp(23px,2.7vw,32px);line-height:1.14;letter-spacing:-.8px;margin:8px 0 8px}.in2 p{margin:0;color:#D5DBE4}
+.cp{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.cp strong{flex:1 1 100%;font:800 26px var(--mono);letter-spacing:2px;color:var(--o2);border:1.5px dashed var(--o2);border-radius:4px;padding:12px 16px;text-align:center}
+.cp .b{background:var(--o2);color:var(--navy)}.cp .b2{background:none;color:#fff;border-color:rgba(224,179,84,.6)}
+@media (max-width:900px){.pg{padding:26px 16px 40px}.pg .in,.in2 .in{grid-template-columns:minmax(0,1fr)}.et time{display:block;margin:0}.in2{padding:36px 16px}}
+@media (prefers-reduced-motion:reduce){.et li.ag:after{animation:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><a class="mk" href="/"><img src="/logo-cj.png" alt="">Cj Licita <small>Loja de licitações</small></a></div></header>
-<div class="wrap"><div class="painel">
-  <aside class="lado"><div class="k">Pedido</div><h3 style="margin:10px 0 0;font-size:22px" id="cod">—</h3>
-    <dl><dt>Situação</dt><dd id="st">conferindo…</dd><dt>Formato</dt><dd id="pc">—</dd><dt>Editais</dt><dd id="ne">—</dd><dt>Valor</dt><dd id="vl">—</dd><dt>Entrega</dt><dd>até 2 dias úteis</dd></dl>
-  </aside>
+<header class="top"><div class="in">
+  <a class="mk" href="/"><img src="/logo-cj.png" alt="" width="38" height="38">Cj Licita</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="abas">Menu</button>
+  <nav id="abas"><a href="/loja/">Loja</a><a href="/como-funciona/">Como funciona</a><a href="/planos/">Planos</a><a href="/iniciantes/">Para iniciantes</a><a href="/o-que-fazemos/">Fazemos e não fazemos</a><a href="/perguntas/">Perguntas</a></nav>
+</div></header>
+<main>
+<section class="pg"><div class="in">
   <div>
-    <div class="k">Obrigado</div>
-    <h2 style="margin:8px 0 12px;font-size:30px" id="tit">Conferindo o pagamento…</h2>
-    <p style="color:var(--txt);font-size:17px" id="txt">Isso leva poucos segundos.</p>
-    <div class="ent" style="margin-top:18px"><div><h4>O que acontece agora</h4><div class="o">1) A gente lê cada edital inteiro e confere com uma segunda leitura. 2) O parecer chega no e-mail informado, com órgão, objeto, link do edital e o veredito. 3) Se o prazo mudar ou o edital for suspenso, você é avisado.</div></div></div>
-    <p style="margin:14px 0 0;color:var(--txt);font-size:15px">Mudou de ideia? Você pode desistir até 7 dias depois de receber o parecer e devolvemos 100%. <a href="/condicoes/#desistencia">Ver as condições</a>.</p>
-    <p style="margin:6px 0 0;color:var(--cinza);font-size:13px"><!--vendedor--><span class="vend">Vendido por Cj Licita (CJ Soluções Administrativas)</span><!--/vendedor--></p>
-    <div class="indica" id="indica"><div class="k">Indique e ganhe</div>
-      <h4>Conhece outra construtora que disputa obra pública?</h4>
-      <p id="indTxt">—</p>
-      <div class="cod"><b id="indCod">—</b><button onclick="copiar()" id="bCop">Copiar link</button><a class="zap" id="indZap" target="_blank" rel="noopener">Mandar no WhatsApp</a></div>
-    </div>
-    <p style="margin-top:18px"><a class="b2" href="https://wa.me/5524988176659?text=Oi%2C%20fiz%20um%20pedido%20na%20Loja%20de%20Licita%C3%A7%C3%B5es" target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+    <div class="k">Seu pedido na Loja</div>
+    <div aria-live="polite"><h1 id="tit">Conferindo o pagamento…</h1>
+    <p class="lead" id="txt">Isso leva poucos segundos.</p></div>
+    <button class="b2" type="button" id="denovo" style="margin-top:16px" hidden>Conferir de novo</button>
+    <ol class="et" id="tl">
+      <li><b>Pedido feito</b><span>As obras escolhidas e o CNPJ da empresa estão guardados.</span></li>
+      <li><b>Pagamento</b><span>Confirmado pela InfinitePay. A confirmação também vai para o seu e-mail.</span></li>
+      <li><b>Leitura do edital</b><span>Lemos o edital inteiro, e uma pessoa confere o parecer antes de enviar.</span></li>
+      <li><b>Parecer no seu e-mail<time id="tData"></time></b><span>Órgão, objeto, link do edital, exigências comparadas com a sua empresa e o veredito.</span></li>
+      <li><b>Vigia até a sessão</b><span>Se o prazo mudar ou o edital for suspenso, você é avisado.</span></li>
+    </ol>
   </div>
-</div></div>
-<script>
-var API='https://kgpbbvfvwhvlzahkxmqm.supabase.co/functions/v1/loja', q=new URLSearchParams(location.search);
-var cod=q.get('order_nsu')||q.get('codigo')||(function(){try{return localStorage.getItem('cj_loja_pedido')}catch(_){return null}})();
-function $(i){return document.getElementById(i)}
-var NOME={avulso:'Avulso',p4:'Pacote 4',sob:'Sob encomenda'}, tent=0;
-function ver(){if(!cod){$('tit').textContent='Não achei o número do pedido';$('txt').textContent='Fale com a gente no WhatsApp com o comprovante.';return}
-  var p='codigo='+encodeURIComponent(cod)+(q.get('transaction_nsu')?'&transaction_nsu='+encodeURIComponent(q.get('transaction_nsu'))+'&slug='+encodeURIComponent(q.get('slug')||''):'');
-  fetch(API+'/status?'+p).then(function(r){return r.json()}).then(function(j){
-    if(j.erro){throw new Error(j.erro)}
-    $('cod').textContent=j.codigo;$('pc').textContent=NOME[j.pacote]||j.pacote;$('ne').textContent=j.editais||'a escolher';
-    $('vl').textContent='R$ '+(j.valor_centavos/100).toLocaleString('pt-BR',{minimumFractionDigits:2});
-    var pago=['pago','em_leitura','entregue'].indexOf(j.status)>=0;$('st').textContent=pago?'pago':j.status;
-    if(pago){$('tit').textContent='Pagamento confirmado.';$('txt').textContent='Seu pedido '+j.codigo+' entrou na fila de leitura. O parecer chega no seu e-mail.';
-      if(j.cod_indicacao){LINK='https://cjlicita.github.io/loja/?ind='+j.cod_indicacao;$('indCod').textContent=j.cod_indicacao;
-        $('indTxt').textContent='Mande seu código. Ela ganha '+j.indicacao_desconto_pct+'% de desconto na primeira compra. Você ganha 1 parecer avulso na 1ª e na 2ª indicação que comprar, um Pacote 4 na 3ª e uma busca sob encomenda na 5ª.';
-        $('indZap').href='https://wa.me/?text='+encodeURIComponent('Uso a Cj Licita para achar obra pública com o edital já lido e o parecer. Com meu código '+j.cod_indicacao+' você ganha '+j.indicacao_desconto_pct+'% na primeira compra: '+LINK);
-        $('indica').classList.add('on')}}
-    else if(++tent<6){setTimeout(ver,5000)}
-    else{$('tit').textContent='Ainda não vimos o pagamento';$('txt').textContent='Se você pagou com Pix, pode levar alguns minutos. Guarde o comprovante; se não chegar e-mail em 1 hora, fale com a gente.'}
-  }).catch(function(e){console.warn(e);$('tit').textContent='Não consegui conferir agora';$('txt').textContent='Seu pagamento não se perde. Fale com a gente no WhatsApp informando o pedido.'})}
-var LINK='';
-function copiar(){var b=$('bCop');(navigator.clipboard?navigator.clipboard.writeText(LINK):Promise.reject()).then(function(){b.textContent='Link copiado'},function(){prompt('Copie o link:',LINK)})}
-ver();
-</script>
+  <aside class="cb" aria-label="Dados do pedido">
+    <p><span>Pedido</span><b id="cod">—</b></p>
+    <dl><div><dt>Situação</dt><dd id="st">conferindo…</dd></div><div><dt>Formato</dt><dd id="pc">—</dd></div><div><dt>Obras</dt><dd id="ne">—</dd></div><div><dt>Valor</dt><dd id="vl">—</dd></div><div><dt>Parecer até</dt><dd id="cData">2 dias úteis</dd></div></dl>
+    <div class="rod">Mudou de ideia? Você pode desistir até 7 dias depois de receber o parecer e devolvemos 100%. <a href="/condicoes/#desistencia">Ver as condições</a>.
+      <!--vendedor--><span class="vend">Vendido por Cj Licita (CJ Soluções Administrativas)</span><!--/vendedor--></div>
+    <div class="rod bts"><a class="b" id="zap" href="https://wa.me/5524988176659" target="_blank" rel="noopener">Falar no WhatsApp</a><a class="b2" href="/loja/">Voltar à Loja</a></div>
+  </aside>
+</div></section>
+<section class="in2" id="indica" hidden><div class="in">
+  <div><div class="k">Indique e ganhe</div><h2>Conhece outra construtora que disputa obra pública?</h2>
+    <p>Ela ganha <b id="indPct">10%</b> de desconto na primeira compra. Você ganha 1 parecer avulso na 1ª e na 2ª indicação que comprar, um Pacote 4 na 3ª e uma busca sob encomenda na 5ª.</p></div>
+  <div class="cp"><strong id="indCod">—</strong><button class="b" type="button" id="bCop">Copiar o link</button><a class="b2" id="indZap" target="_blank" rel="noopener">Mandar no WhatsApp</a></div>
+</div></section>
+</main>
+<script>(function(){var b=document.querySelector('.top .menu'),n=document.getElementById('abas');b.addEventListener('click',function(){var a=n.classList.toggle('aberto');b.setAttribute('aria-expanded',a);});})();</script>
+<script src="/obras.js?v=1"></script>
+<script src="/loja/pedido.js?v=1"></script>
 </body>
 </html>

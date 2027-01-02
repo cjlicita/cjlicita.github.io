@@ -6,8 +6,8 @@
 <title>Cj Licita · Obras públicas com parecer: vale ou não disputar</title>
 <meta name="description" content="Licitações de obra perto de você, com o edital conferido e parecer de quem é da área: vale ou não disputar. No seu e-mail. Teste o Radar.">
 <meta name="theme-color" content="#FAF7F0">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cj Licita">
 <meta property="og:locale" content="pt_BR">
@@ -22,307 +22,197 @@
 <meta name="twitter:title" content="Cj Licita · Obras públicas com parecer: vale ou não disputar">
 <meta name="twitter:description" content="Licitações de obra com parecer: vale ou não disputar. Teste o Radar.">
 <meta name="twitter:image" content="https://cjlicita.github.io/capa-v3.png">
-<style>
-html,body{margin:0;background:#FAF7F0}
-html{scroll-behavior:smooth}
-/* apresentação em vídeo antes do questionário */
-.intro{color:#14213D;font-family:system-ui,"Segoe UI",Arial,sans-serif;padding:44px 20px 52px;
-  background:radial-gradient(ellipse at 50% 0%,#EDE7DA 0%,#FAF7F0 60%)}
-.intro .in{max-width:1040px;margin:0 auto}
-.intro .k{font:600 12px/1 ui-monospace,Consolas,monospace;letter-spacing:3px;text-transform:uppercase;color:#8C6314}
-.intro h1,.intro .h1{font-family:Manrope,system-ui,sans-serif;font-size:clamp(26px,4.2vw,44px);line-height:1.08;letter-spacing:-1px;margin:14px 0 10px;font-weight:800}
-.intro p{margin:0 0 26px;color:#454B58;font-size:clamp(15px,1.8vw,18px);max-width:640px;line-height:1.45}
-.intro .v{position:relative;border-radius:18px;overflow:hidden;background:#000;
-  box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 1px rgba(20,33,61,.08)}
-.intro video{display:block;width:100%;aspect-ratio:16/9;background:#000}
-.intro .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
-.intro .b{display:inline-flex;align-items:center;gap:10px;background:#96690F;color:#14213D;text-decoration:none;
-  font-weight:800;font-size:17px;padding:15px 26px;border-radius:999px;transition:transform .15s}
-.intro .b:hover{transform:translateY(-2px)}
-.intro .s{color:#6A6F7A;font-size:14px}
-.alt{position:fixed;left:0;right:0;bottom:0;text-align:center;padding:10px;background:#FAF7F0;color:#14213D;font:14px/1.4 system-ui,Arial,sans-serif;display:none}
-.alt a{color:#8C6314}
-noscript .alt{display:block}
-.rod{background:#FAF7F0;color:#6A6F7A;font:13px/1.5 system-ui,Arial,sans-serif;text-align:center;padding:22px}
-.rod a{color:#8C6314}
-/* botão flutuante do WhatsApp */
-.wpp{position:fixed;right:20px;bottom:20px;z-index:50;display:flex;align-items:center;gap:10px;text-decoration:none;
-  background:#FAF7F0;color:#14213D;font:700 15px/1 system-ui,"Segoe UI",Arial,sans-serif;padding:8px 18px 8px 8px;
-  border-radius:999px;border:1px solid rgba(217,164,65,.55);box-shadow:0 12px 32px rgba(0,0,0,.45);transition:transform .15s}
-.wpp:hover{transform:translateY(-2px)}
-.wpp i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#25D366;flex:none}
-.wpp svg{width:26px;height:26px;fill:#fff}
-.wpp b{font-weight:800;color:#8C6314}
-@media (max-width:600px){.wpp{padding:0;border:0;background:none;box-shadow:none;right:14px;bottom:14px}
-  .wpp span{display:none}.wpp i{width:56px;height:56px;box-shadow:0 10px 26px rgba(0,0,0,.45)}.wpp svg{width:30px;height:30px}}
-
-/* topo novo (16/12): marca + posicionamento */
-.top{position:sticky;top:0;z-index:40;background:rgba(250,247,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(217,164,65,.18)}
-.top .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 20px;font-family:Manrope,system-ui,sans-serif}
-.top .mk{display:flex;align-items:center;gap:10px;color:#14213D;text-decoration:none;font-weight:800;font-size:18px;letter-spacing:-.2px}
-.top .mk img{width:38px;height:38px;border-radius:10px}
-.top nav{margin-left:auto;display:flex;align-items:center;gap:22px}
-.top nav a{color:#454B58;text-decoration:none;font-size:14px;font-weight:600}
-.top nav a:hover{color:#8C6314}
-.top nav .nb{background:#96690F;color:#14213D;padding:9px 16px;border-radius:999px;font-weight:800}
-.top .menu{display:none;margin-left:auto;background:none;border:1px solid rgba(20,33,61,.18);color:#14213D;border-radius:10px;padding:8px 12px;font:700 14px Manrope,system-ui,sans-serif;cursor:pointer}
-@media (max-width:960px){.top .in{position:relative}.top .menu{display:block}
-  .top nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:2px;background:#FAF7F0;border-bottom:1px solid rgba(217,164,65,.18);padding:10px 16px 16px}
-  .top nav.aberto{display:flex}.top nav a{padding:12px 14px;font-size:16px}.top nav .nb{text-align:center;margin-top:8px}}
-.top nav{gap:18px}
-/* transparência na home (21/12) */
-.tr{background:#F1ECE1;color:#14213D;font-family:Manrope,system-ui,sans-serif;padding:60px 20px;border-top:1px solid rgba(20,33,61,.09)}
-.tr .in{max-width:1080px;margin:0 auto}
-.tr .k{font:700 12px/1 "JetBrains Mono",monospace;letter-spacing:3px;text-transform:uppercase;color:#8C6314}
-.tr h2{font-size:clamp(26px,4vw,40px);line-height:1.08;letter-spacing:-1px;margin:14px 0 10px;font-weight:800;max-width:760px}
-.tr h2 em{font-style:normal;color:#A87614}
-.tr .lead{color:#454B58;font-size:17px;max-width:660px;margin:0 0 28px;line-height:1.5}
-.tr .g{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.tr .c{border:1px solid rgba(20,33,61,.1);border-radius:18px;padding:22px}
-.tr .c.s{border-color:rgba(63,191,127,.35)}.tr .c.n{border-color:rgba(239,107,91,.35)}
-.tr h3{margin:0 0 10px;font-size:18px;display:flex;gap:10px;align-items:center;color:#14213D;font-weight:800}
-.tr h3 i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;font-size:15px}
-.tr .s h3 i{background:rgba(63,191,127,.16);color:#3fbf7f}.tr .n h3 i{background:rgba(239,107,91,.14);color:#ef6b5b}
-.tr ul{margin:0;padding:0;list-style:none}.tr li{padding:9px 0;border-top:1px dashed rgba(20,33,61,.12);color:#454B58;font-size:15px;line-height:1.4}
-.tr li b{color:#14213D}
-.tr .mais{display:inline-block;margin-top:22px;color:#8C6314;font-weight:800;text-decoration:none;border-bottom:1px solid rgba(217,164,65,.5)}
-@media (max-width:760px){.tr .g{grid-template-columns:1fr}}
-.rod2{background:#F1ECE1;color:#6A6F7A;font:14px/1.6 Manrope,system-ui,sans-serif;padding:40px 20px 24px;border-top:1px solid rgba(217,164,65,.18)}
-.rod2 .in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
-.rod2 b{color:#14213D;display:block;margin-bottom:8px}.rod2 a{color:#454B58;text-decoration:none;display:block;padding:3px 0}.rod2 a:hover{color:#8C6314}
-.rod2 .fim{max-width:1080px;margin:26px auto 0;padding-top:14px;border-top:1px solid rgba(20,33,61,.1);font-size:12.5px}
-@media (max-width:760px){.rod2 .in{grid-template-columns:1fr}}
-.hero{color:#14213D;font-family:Manrope,system-ui,sans-serif;padding:64px 20px 56px;position:relative;overflow:hidden;
-  background:linear-gradient(rgba(217,164,65,.06) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(217,164,65,.06) 1px,transparent 1px) 0 0/48px 48px,#FAF7F0}
-.hero .in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.hero .k{font:700 12px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:3px;text-transform:uppercase;color:#8C6314}
-.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.04;letter-spacing:-1.5px;margin:16px 0 18px;font-weight:800}
-.hero h1 em{font-style:normal;color:#A87614}
-.hero .lead{font-size:clamp(16px,1.9vw,19px);line-height:1.5;color:#454B58;max-width:560px;margin:0 0 28px}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
-.hero .b{background:#96690F;color:#14213D;text-decoration:none;font-weight:800;font-size:17px;padding:15px 26px;border-radius:999px;transition:transform .15s}
-.hero .b:hover{transform:translateY(-2px)}
-.hero .b2{color:#14213D;text-decoration:none;font-weight:700;font-size:16px;padding:14px 22px;border-radius:999px;border:1px solid rgba(20,33,61,.25)}
-.hero .b2:hover{border-color:#96690F;color:#8C6314}
-.hero .nums{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px;padding-top:24px;border-top:1px solid rgba(20,33,61,.1)}
-.hero .nums div{min-width:120px}
-.hero .nums b{display:block;font:800 28px/1 'JetBrains Mono',monospace;color:#14213D}
-.hero .nums span{font-size:13px;color:#6A6F7A}
-.par{background:#14213D;color:#14213D;border-radius:18px;padding:22px 22px 18px;box-shadow:0 30px 80px rgba(0,0,0,.5);transform:rotate(1.2deg);position:relative}
-.par .t{font:700 11px/1 'JetBrains Mono',monospace;letter-spacing:2px;text-transform:uppercase;color:#8C6314;display:flex;justify-content:space-between}
-.par h3{font-size:19px;line-height:1.25;margin:12px 0 4px}
-.par .o{font-size:13px;color:#62615D;margin-bottom:14px}
-.par ul{list-style:none;margin:0 0 16px;padding:0;font-size:14px}
-.par li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #D8D3C6}
-.par li b{font-weight:800}
-.par li .ok{color:#1f7a46}.par li .at{color:#B8862E}
-.par .v{display:flex;align-items:center;gap:12px;background:#FAF7F0;color:#14213D;border-radius:12px;padding:12px 14px}
-.par .v i{font-style:normal;font:800 13px/1 'JetBrains Mono',monospace;background:#96690F;color:#14213D;padding:7px 10px;border-radius:8px;white-space:nowrap}
-.par .v span{font-size:13px;line-height:1.35;color:#454B58}
-.par .ex{position:absolute;top:-12px;right:18px;background:#96690F;color:#14213D;font:800 11px/1 Manrope,sans-serif;padding:6px 10px;border-radius:999px}
-@media (max-width:880px){.hero .in{grid-template-columns:1fr;gap:40px}.par{transform:none}.hero{padding-top:40px}}
-
-/* tema claro (21/12): parecer em cartão azul e botões com texto branco */
-.hero .b,.intro .b,.top nav .nb,.par .ex,.par .v i{color:#fff}.par{background:#14213D;color:#F4F1EA}.par .o{color:#C9D1DC}.par li{border-color:rgba(255,255,255,.15)}.par .v{background:#0B1A2A}.par .v span{color:#E6E9EF}.par li .ok{color:#5FD08F}.par li .at{color:#E0B354}.par .t{color:#E0B354}
-
-/* consulta por CNPJ + Loja na home (22/12) */
-:focus-visible{outline:3px solid #96690F;outline-offset:2px}
-.cq{background:#fff;border:1px solid rgba(20,33,61,.12);border-radius:20px;padding:18px 18px 14px;margin:0 0 18px;max-width:560px;box-shadow:0 24px 50px -36px rgba(20,33,61,.5)}
-.cq label{display:block;font-weight:800;font-size:17px;margin-bottom:10px}
-.cq .ln{display:flex;gap:10px}
-.cq input{flex:1;min-width:0;font:700 17px "JetBrains Mono",ui-monospace,monospace;color:#14213D;background:#FAF7F0;border:1.5px solid rgba(20,33,61,.18);border-radius:14px;padding:13px 14px}
-.cq button.b{border:0;cursor:pointer;font-family:inherit;font-size:16px;padding:13px 22px;white-space:nowrap}.cq button[disabled]{opacity:.6;cursor:wait}
-.cq small{display:block;color:#6A6F7A;font-size:12.5px;margin-top:10px}
-.cq .res{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(20,33,61,.18)}
-.cq .res .e{font-size:14px;color:#454B58}.cq .res .e b{color:#14213D}
-.cq .res .n{display:flex;align-items:center;gap:14px;margin:10px 0}.cq .res .n b{font:800 46px/1 "JetBrains Mono",monospace;color:#8C6314}.cq .res .n span{font-size:15px;line-height:1.35;color:#14213D;font-weight:600}
-.cq .res p{margin:0 0 12px;font-size:13.5px;line-height:1.45;color:#454B58}
-.cq .res .ac{display:flex;flex-wrap:wrap;gap:8px}.cq .res .ac a{font-size:14.5px;padding:11px 16px}
-.cq .res.er{color:#b42318;font-weight:700;font-size:14.5px}
-.lj{background:#14213D;color:#F4F1EA;font-family:Manrope,system-ui,sans-serif;padding:58px 20px}
-.lj .in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
-.lj .k{font:700 12px/1.4 "JetBrains Mono",monospace;letter-spacing:3px;text-transform:uppercase;color:#E0B354}
-.lj h2{font-size:clamp(26px,4vw,40px);line-height:1.08;letter-spacing:-1px;margin:14px 0 12px;font-weight:800}.lj h2 em{font-style:normal;color:#E0B354}
-.lj p{color:#C9D2DD;font-size:17px;line-height:1.5;margin:0 0 24px;max-width:600px}
-.lj .bts{display:flex;flex-wrap:wrap;gap:12px}.lj .bts a{text-decoration:none;font-weight:800;font-size:16px;padding:14px 22px;border-radius:999px}
-.lj .b{background:#E0B354;color:#14213D}.lj .b2{border:1px solid rgba(224,179,84,.6);color:#E0B354}
-.lj ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.lj li a{display:block;border:1px solid rgba(224,179,84,.28);border-radius:16px;padding:14px 16px;text-decoration:none;color:#F4F1EA;background:rgba(255,255,255,.03)}.lj li a:hover{border-color:#E0B354}
-.lj li b{display:block;font:800 22px "JetBrains Mono",monospace;color:#E0B354}.lj li span{font-size:13px;color:#C9D2DD}
-.lj :focus-visible{outline-color:#E0B354}
-@media (max-width:760px){.lj .in{grid-template-columns:1fr;gap:26px}.lj{padding:44px 20px}}
-@media (max-width:420px){.cq .ln{flex-direction:column}.hero .cta{gap:10px;flex-wrap:nowrap}.hero .cta .b2{padding:13px 14px;font-size:15px;white-space:nowrap}}
-</style>
 <link rel="canonical" href="https://cjlicita.github.io/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Cj Licita","description":"Radar de licitações de obra e engenharia, com o edital lido e parecer: vale ou não disputar.","url":"https://cjlicita.github.io/","logo":"https://cjlicita.github.io/logo-cj.png","image":"https://cjlicita.github.io/capa-v3.png","telephone":"+55 24 98817-6659","email":"cjlicitacoes@gmail.com","areaServed":["Rio de Janeiro","São Paulo","Minas Gerais","Espírito Santo"],"sameAs":["https://instagram.com/cjlicita"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="q.css?v=5">
-<link rel="stylesheet" href="pd.css?v=5">
+<link rel="stylesheet" href="/site.css?v=8">
+<link rel="stylesheet" href="/home.css?v=1">
+<link rel="stylesheet" href="/pd.css?v=6">
+<link rel="stylesheet" href="/q.css?v=6">
 </head>
 <body>
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
 <header class="top"><div class="in">
-  <a class="mk" href="/"><img src="logo-cj.png" alt="" width="38" height="38">Cj Licita</a>
+  <a class="mk" href="/"><img src="/logo-cj.png" alt="" width="38" height="38">Cj Licita</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="abas">Menu</button>
-  <nav id="abas"><a href="/como-funciona/">Como funciona</a><a href="/o-que-fazemos/">Fazemos e não fazemos</a><a href="/planos/">Planos</a><a href="/perguntas/">Perguntas</a><a href="/loja/">Loja</a><a class="nb" href="#f">Testar o Radar</a></nav>
+  <nav id="abas"><a href="/loja/">Loja</a><a href="/como-funciona/">Como funciona</a><a href="/planos/">Planos</a><a href="/iniciantes/">Para iniciantes</a><a href="/o-que-fazemos/">Fazemos e não fazemos</a><a href="/perguntas/">Perguntas</a><a class="nb" href="#f">Testar o Radar</a></nav>
 </div></header>
-<section class="hero">
-  <div class="in">
+<main id="conteudo">
+
+<section class="hero"><div class="in">
+  <div class="hg">
     <div>
       <div class="k">Licitações de obra e engenharia</div>
       <h1>Obras públicas perto de você, com parecer de <em>quem é da área.</em></h1>
       <p class="lead">Chegam no seu e-mail as licitações de obra que cabem na sua empresa, com o edital conferido e a resposta que importa: vale ou não disputar.</p>
       <form class="cq" id="cq" novalidate>
         <label for="cqCnpj">Quantas obras abertas cabem na sua empresa hoje?</label>
-        <div class="ln"><input type="text" id="cqCnpj" inputmode="numeric" maxlength="18" placeholder="CNPJ da empresa" autocomplete="off"><button class="b" id="cqBt">Ver agora</button></div>
+        <div class="ln"><input type="text" id="cqCnpj" inputmode="numeric" maxlength="18" placeholder="CNPJ da empresa" autocomplete="off" aria-describedby="cqNota"><button class="b" id="cqBt">Ver agora</button></div>
         <div class="res" id="cqRes" aria-live="polite" hidden></div>
         <small id="cqNota">Dados públicos da Receita e do PNCP. Sem cadastro e sem guardar o CNPJ.</small>
       </form>
-      <div class="cta">
-        <a class="b2" href="#f">Testar o Radar</a>
-        <a class="b2" id="heroZap" href="https://wa.me/5524988176659" target="_blank" rel="noopener">Falar no WhatsApp</a>
-      </div>
-      <div class="nums">
-        <div><b id="heroTot">—</b><span id="heroTotL">obras com proposta aberta agora<br>no PNCP (RJ, SP, MG e ES)</span></div>
-        <div><b>2x/dia</b><span>vigia de prazo, suspensão<br>e revogação</span></div>
-        <div><b>0</b><span>cadastro e senha<br>para testar</span></div>
-      </div>
+      <div class="cta"><a class="b2" href="#abertas">Ver obras abertas</a><a class="b2" href="#f">Testar o Radar</a><a class="b2" id="heroZap" href="https://wa.me/5524988176659" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
     </div>
-    <div class="par" aria-label="Exemplo de parecer">
-      <span class="ex">exemplo ilustrativo</span>
-      <div class="t"><span>Parecer Cj Licita</span><span>Concorrência · obra</span></div>
-      <h3>Pavimentação e drenagem de vias urbanas</h3>
-      <div class="o">Prefeitura · proposta até a data do edital</div>
+    <figure class="pr" aria-label="Exemplo ilustrativo de parecer"><div class="q0">
+      <div class="d0"><span class="ex">exemplo ilustrativo</span><span class="es">seção da via</span><div id="prD"></div></div>
+      <h2>Pavimentação e drenagem de vias urbanas</h2>
       <ul>
         <li><span>Atestado de pavimentação exigido</span><b class="ok">Você tem</b></li>
         <li><span>Capital ou patrimônio mínimo</span><b class="ok">Cumpre</b></li>
         <li><span>Visita técnica obrigatória</span><b class="at">Agendar</b></li>
         <li><span>Distância da sua sede</span><b class="ok">Viável</b></li>
       </ul>
-      <div class="v"><i>VALE DISPUTAR</i><span>Agende a visita técnica com antecedência; o resto da habilitação você já cumpre.</span></div>
-    </div>
+      <div class="v0"><p>Agende a visita técnica com antecedência; o resto da habilitação você já cumpre.</p><span class="car"><small>parecer</small>Vale disputar</span></div>
+      <dl class="t0"><div><dt>Órgão</dt><dd>Prefeitura</dd></div><div><dt>Conferido por</dt><dd>2 leituras + 1 pessoa</dd></div><div><dt>Folha</dt><dd>1 de 3</dd></div></dl>
+    </div></figure>
   </div>
-</section>
-<section class="intro" id="como">
-  <div class="in">
-    <div class="k">Conheça a gente · 38 segundos</div>
-    <h2 class="h1">Quem lê o edital por você.</h2>
-    <p>Como o Radar lê os editais, filtra o que é do seu ramo e chega na sua caixa de e-mail.</p>
-    <div class="v">
-      <video controls playsinline preload="metadata" poster="sobre-nos-v2.jpg">
-        <source src="sobre-nos-v2.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="cta">
-      <a class="b" href="#f">Responder o questionário&nbsp;↓</a>
-      <span class="s">Leva 2 minutos. O teste do Radar chega no seu e-mail.</span>
-    </div>
+  <div class="fa">
+    <div><b id="heroTot">—</b><span id="heroTotL">obras abertas agora no PNCP, com 7 dias ou mais de prazo (RJ, SP, MG e ES)</span></div>
+    <div><b>2x por dia</b><span>vigia de prazo, suspensão e revogação</span></div>
+    <div><b>2 leituras</b><span>em cada edital; se discordam, uma pessoa revisa</span></div>
+    <div><b>Sem senha</b><span>e sem cadastro, para testar</span></div>
   </div>
-</section>
-<section class="pd" id="por-dentro" aria-label="O Radar por dentro">
-  <div class="in">
-    <div class="k">Por dentro · sem cadastro, sem senha</div>
-    <h2>Achar licitação é fácil. Difícil é saber <em>qual obra vale a sua proposta.</em></h2>
-    <p class="lead">Plataforma de busca entrega milhares de resultados para você filtrar. O Radar faz o contrário: lê, separa só obra e engenharia, confere as exigências e manda pronto. Veja com dados de verdade, de hoje.</p>
-    <div class="palco">
-      <ol class="pdp" role="tablist">
-        <li class="pdpi" role="tab" tabindex="0"><span class="n">1</span><h3>O Radar lê tudo, todo dia</h3><p>Toda madrugada ele lê o portal nacional (PNCP) e joga fora compra de material, merenda, limpeza, locação. Sobra só obra.</p><span class="bar"></span></li>
-        <li class="pdpi" role="tab" tabindex="0"><span class="n">2</span><h3>Só o que cabe na sua empresa</h3><p>Pelo seu ramo, sua região e o tamanho das obras que você já fez, sai uma lista curta. Não 1.284 resultados.</p><span class="bar"></span></li>
-        <li class="pdpi" role="tab" tabindex="0"><span class="n">3</span><h3>O edital já chega lido</h3><p>Visita técnica, patrimônio líquido, atestado, prazo: o que pode te eliminar aparece antes de você gastar com orçamento.</p><span class="bar"></span></li>
-        <li class="pdpi" role="tab" tabindex="0"><span class="n">4</span><h3>Depois, a gente vigia</h3><p>Duas vezes por dia o Radar confere no PNCP cada edital que te mandou. Prazo mudou ou suspendeu: você sabe no mesmo dia.</p><span class="bar"></span></li>
-      </ol>
-      <div class="tela" aria-live="polite">
-        <div class="topo"><i></i><i></i><i></i><span>Radar de Licitações · Cj Licita</span></div>
-        <div class="cena">
-          <p class="rot">Obras com proposta aberta agora</p>
-          <div class="grande" id="pdTot">92<small>obras abertas</small></div>
-          <p style="color:#454B58;margin:8px 0 14px" id="pdTotV"></p>
-          <div id="pdUf"></div>
-          <div class="descarte">Fica de fora: <s>aquisição de material de escritório</s> · <s>merenda escolar</s> · <s>locação de veículos</s> · <s>serviço de limpeza</s> · <s>medicamentos</s>…</div>
-        </div>
-        <div class="cena">
-          <p class="rot">Sua lista da semana <span class="exemplo">exemplo · 4 estados</span></p>
-          <div id="pdLista"></div>
-        </div>
-        <div class="cena pdf">
-          <p class="rot">Edital lido pelo Radar</p>
-          <h4 id="pdTit"></h4>
-          <div class="org" id="pdOrg"></div>
-          <div class="campos" id="pdCampos"></div>
-          <div id="pdAl"></div>
-          <div class="parecer" id="pdPar"></div>
-        </div>
-        <div class="cena">
-          <p class="rot">Vigia do edital <span class="exemplo">exemplo</span></p>
-          <div class="linha-t">
-            <div class="ev ok"><time id="pdV1"></time><p>Edital enviado na sua lista de segunda. Entra na vigia.</p></div>
-            <div class="ev at"><time>12h10 e 17h10, todo dia</time><p id="pdV2"></p></div>
-            <div class="ev ru"><time>se acontecer</time><p>Suspenso, revogado ou anulado: e-mail no mesmo dia, antes de você perder tempo com a proposta.</p></div>
-            <div class="ev ok"><time>depois da disputa</time><p>Quem ganhou e por quanto: vira histórico de concorrentes para a próxima.</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p class="fonte" id="pdFonte">Dados reais do PNCP · levantamento do Radar</p>
+</div></section>
 
-    <div class="comp">
-      <h3>A diferença, lado a lado</h3>
-      <p class="obs">O que é comum no mercado hoje. Cada ferramenta tem as suas particularidades.</p>
-      <div class="tabw"><table>
-        <thead><tr><th></th><th>Sozinho</th><th>Plataforma de busca</th><th class="cj">Cj Licita</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Encontrar</th><td>Abrir portal por portal, todo dia.</td><td>Muitas fontes num lugar só; você monta os filtros.</td><td class="cj">O Radar lê o PNCP toda madrugada e já separa só obra e engenharia.</td></tr>
-          <tr><th scope="row">Escolher</th><td>Ler edital por edital.</td><td>Centenas de resultados para você mesmo triar.</td><td class="cj">Lista curta pelo seu ramo, região e porte, com o motivo de cada uma.</td></tr>
-          <tr><th scope="row">Avaliar</th><td>Descobrir a exigência que elimina na hora da habilitação.</td><td>Em geral, a IA resume o edital e a decisão fica com você.</td><td class="cj">Visita, patrimônio, atestados e prazo conferidos, e o parecer de quem é da área: vale ou não disputar.</td></tr>
-          <tr><th scope="row">Depois</th><td>Torcer para ver a mudança de prazo.</td><td>Alertas que você configura.</td><td class="cj">Vigia 2x por dia no PNCP e histórico de quem ganhou.</td></tr>
-          <tr><th scope="row">Para começar</th><td>-</td><td>Em geral, cadastro e senha; em várias, plano mensal ou contrato de meses.</td><td class="cj">Uma mensagem no WhatsApp e o teste com editais do seu estado já chega.</td></tr>
-        </tbody>
-      </table></div>
-      <div class="cta">
-        <a class="b" id="pdZap" href="https://wa.me/5524988176659" target="_blank" rel="noopener">Ver as obras do meu estado no WhatsApp</a>
-        <a class="b2" href="#f">ou responda o questionário ↓</a>
-        <span class="s">Teste sem cadastro e sem senha.</span>
-      </div>
-    </div>
+<section class="sec alt" id="abertas"><div class="in">
+  <div class="abh">
+    <div><div class="k">Abertas agora</div><h2>Obras com prazo para <em>você disputar.</em></h2><p class="sub">Escolha uma e receba o edital lido com o parecer. <span id="abF"></span></p></div>
+    <div class="abt" id="abT" role="group" aria-label="Escolha o estado" hidden></div>
   </div>
-</section>
-<section class="tr" id="transparencia" aria-label="O que fazemos e não fazemos">
-  <div class="in">
-    <div class="k">Transparência · sem letra miúda</div>
-    <h2>O que a gente faz e <em>o que não faz.</em></h2>
-    <p class="lead">Licitação é dinheiro e prazo da sua empresa. Preferimos dizer o limite do serviço antes.</p>
-    <div class="g">
-      <div class="c s"><h3><i>✓</i>Fazemos</h3><ul>
-        <li><b>Lemos o PNCP toda madrugada</b> e separamos só obra e engenharia.</li>
-        <li><b>Lemos o edital inteiro</b> e conferimos com uma segunda leitura; se discordam, uma pessoa revisa.</li>
-        <li><b>Damos o parecer</b>: vale ou não disputar, com o porquê.</li>
-        <li><b>Vigiamos 2x por dia</b> prazo, suspensão e revogação.</li>
-      </ul></div>
-      <div class="c n"><h3><i>✕</i>Não fazemos</h3><ul>
-        <li><b>Robô de lances.</b> Quem disputa é a sua empresa.</li>
-        <li><b>Promessa de vitória.</b> Ajudamos a escolher onde vale gastar.</li>
-        <li><b>Pedido de senha</b> de portal, banco ou certificado. Nunca.</li>
-        <li><b>Venda ou repasse</b> dos seus dados.</li>
-      </ul></div>
-    </div>
-    <a class="mais" href="/o-que-fazemos/">Ver a lista completa, os limites e o que é sob consulta →</a>
-    <p style="margin:14px 0 0;color:#6A6F7A;font-size:14.5px"><b style="color:#14213D">Em breve:</b> concorrências privadas e de estatais. <a href="/o-que-fazemos/#em-breve" style="color:#8C6314">Ver o que estamos preparando</a>.</p>
-  </div>
-</section>
-<section class="lj" aria-label="Loja de Licitações">
-  <div class="in">
+  <ul class="gra" id="abL" aria-label="Obras abertas" hidden></ul>
+  <ul class="abu" id="abU">
+    <li><a href="/loja/?uf=RJ"><b>RJ</b>Rio de Janeiro</a></li><li><a href="/loja/?uf=SP"><b>SP</b>São Paulo</a></li>
+    <li><a href="/loja/?uf=MG"><b>MG</b>Minas Gerais</a></li><li><a href="/loja/?uf=ES"><b>ES</b>Espírito Santo</a></li>
+  </ul>
+  <div class="abp"><a class="b" id="abV" href="/loja/">Ver todas na Loja</a><p>Na Loja dá para filtrar por valor, tipo de obra, prazo e cidade.</p></div>
+</div></section>
+
+<section class="sec" id="jeitos"><div class="in">
+  <div class="k">Dois jeitos de usar</div>
+  <h2>Uma obra só, ou <em>o Radar toda semana.</em></h2>
+  <p class="sub">O que muda é quem procura as obras.</p>
+  <div class="dj">
     <div>
-      <div class="k">Loja de licitações · sem mensalidade</div>
-      <h2>Só quer uma obra? <em>Peça só essa.</em></h2>
-      <p>Filtre por estado, valor e tipo de obra, veja o que está aberto agora e receba o edital lido com o parecer: vale ou não disputar. Sem assinatura e sem contrato.</p>
+      <div class="dst" id="djD" aria-hidden="true"></div>
+      <div class="k">Loja · sem mensalidade</div>
+      <h3>Você escolhe a obra</h3>
+      <p>Para testar com uma licitação de verdade ou disputar poucas por ano.</p>
+      <ol><li><b>Filtre e marque</b><span>por estado, valor, tipo de obra e prazo</span></li><li><b>Pague só pelo que marcou</b><span>sem assinatura e sem contrato</span></li><li><b>Receba o parecer no e-mail</b><span>em até 2 dias úteis, feito para o seu CNPJ</span></li></ol>
       <div class="bts"><a class="b" href="/loja/">Ver as obras na Loja</a><a class="b2" href="/loja/parecer-exemplo.pdf" target="_blank" rel="noopener">Ver um parecer de exemplo</a></div>
     </div>
-    <ul id="ljUf">
-      <li><a href="/loja/?uf=RJ"><b>RJ</b><span>Rio de Janeiro</span></a></li><li><a href="/loja/?uf=SP"><b>SP</b><span>São Paulo</span></a></li>
-      <li><a href="/loja/?uf=MG"><b>MG</b><span>Minas Gerais</span></a></li><li><a href="/loja/?uf=ES"><b>ES</b><span>Espírito Santo</span></a></li>
-    </ul>
+    <div class="n2">
+      <div class="rdm" aria-hidden="true"></div>
+      <div class="k">Radar · plano mensal</div>
+      <h3>A gente procura por você</h3>
+      <p>Para quem disputa o ano inteiro e não quer abrir portal todo dia.</p>
+      <ol><li><b>Conte o que a empresa faz</b><span>ramo, estados e tamanho das obras, em 2 minutos</span></li><li><b>O Radar lê o PNCP toda madrugada</b><span>e separa só obra que cabe no seu perfil</span></li><li><b>A lista chega nos dias que você escolher</b><span>com nota, motivo e o edital já lido</span></li></ol>
+      <div class="bts"><a class="b" href="#f">Testar o Radar</a><a class="b2" href="/planos/">Ver os planos</a></div>
+    </div>
   </div>
-</section>
+  <div class="base">
+    <div><div class="k">Para iniciantes</div><h3>Nunca disputou uma obra pública?</h3><p>Veja em que andar a sua empresa está, o que a obra pequena, média e grande pede e o que a lei facilita para quem está começando.</p></div>
+    <div class="bts"><a class="b2" href="/iniciantes/">Ver em que andar estou</a></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="por-dentro" aria-label="O Radar por dentro"><div class="in">
+  <div class="k">Por dentro do Radar</div>
+  <h2>Achar licitação é fácil. Difícil é saber <em>qual obra vale a sua proposta.</em></h2>
+  <p class="sub">Plataforma de busca entrega milhares de resultados para você filtrar. O Radar faz o contrário: lê, separa só obra e engenharia, confere as exigências e manda pronto.</p>
+  <div class="palco">
+    <div>
+      <div class="pdp" role="tablist" aria-label="Etapas do Radar">
+        <button type="button" class="pdpi" role="tab" id="pdt1" aria-controls="pdc1"><i>1</i><b>Lê tudo, todo dia</b><span>Toda madrugada ele lê o portal nacional (PNCP) e deixa de fora compra de material, merenda, limpeza e locação. Sobra só obra.</span><u></u></button>
+        <button type="button" class="pdpi" role="tab" id="pdt2" aria-controls="pdc2"><i>2</i><b>Separa o que cabe</b><span>Pelo seu ramo, sua região e o tamanho das obras que você já fez, sai uma lista curta.</span><u></u></button>
+        <button type="button" class="pdpi" role="tab" id="pdt3" aria-controls="pdc3"><i>3</i><b>Entrega o edital lido</b><span>Visita técnica, patrimônio, atestado e prazo: o que pode eliminar a empresa aparece antes de gastar com orçamento.</span><u></u></button>
+        <button type="button" class="pdpi" role="tab" id="pdt4" aria-controls="pdc4"><i>4</i><b>Vigia até a disputa</b><span>Duas vezes por dia ele confere no PNCP cada edital enviado. Prazo mudou ou suspendeu: você sabe no mesmo dia.</span><u></u></button>
+      </div>
+      <div class="pdz"><span id="pdDiz" class="so2"></span><button type="button" class="lk" id="pdPausa">Pausar</button></div>
+    </div>
+    <div class="tela">
+      <div class="tt"><b>Radar de Licitações</b><span>Cj Licita</span></div>
+      <div class="cena" role="tabpanel" id="pdc1" aria-labelledby="pdt1">
+        <p class="rot">Com proposta aberta agora</p>
+        <div class="grande" id="pdTot">—</div>
+        <p class="soma" id="pdTotV"></p>
+        <div id="pdUf"></div>
+        <p class="descarte">Fica de fora: <s>material de escritório</s>, <s>merenda escolar</s>, <s>locação de veículos</s>, <s>serviço de limpeza</s>, <s>medicamentos</s>…</p>
+      </div>
+      <div class="cena" role="tabpanel" id="pdc2" aria-labelledby="pdt2">
+        <p class="rot">Sua lista<em>exemplo com 4 estados</em></p>
+        <div id="pdLista"></div>
+      </div>
+      <div class="cena" role="tabpanel" id="pdc3" aria-labelledby="pdt3">
+        <p class="rot">Edital lido pelo Radar</p>
+        <h3 id="pdTit"></h3>
+        <div class="org" id="pdOrg"></div>
+        <div class="campos" id="pdCampos"></div>
+        <div id="pdAl"></div>
+        <div class="leitura" id="pdPar"></div>
+      </div>
+      <div class="cena" role="tabpanel" id="pdc4" aria-labelledby="pdt4">
+        <p class="rot">Vigia do edital<em>exemplo</em></p>
+        <div class="lt">
+          <div class="ev"><time id="pdV1"></time><p>Edital enviado na sua lista. Situação no PNCP: aberto. Entra na vigia.</p></div>
+          <div class="ev at"><time>12h10 e 17h10, todo dia</time><p id="pdV2"></p></div>
+          <div class="ev ru"><time>se acontecer</time><p>Suspenso, revogado ou anulado: e-mail no mesmo dia, antes de você perder tempo com a proposta.</p></div>
+          <div class="ev"><time>depois da disputa</time><p>Quem ganhou e por quanto: vira histórico de concorrentes para a próxima.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="fonte" id="pdFonte">Obras e valores reais do PNCP.</p>
+
+  <div class="comp">
+    <h3>A diferença, lado a lado</h3>
+    <p class="obs">O que é comum no mercado hoje. Cada ferramenta tem as suas particularidades.</p>
+    <div class="tabw"><table role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader"></th><th role="columnheader">Sozinho</th><th role="columnheader">Plataforma de busca</th><th role="columnheader" class="cj">Cj Licita</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th scope="row" role="rowheader">Encontrar</th><td role="cell" data-l="Sozinho">Abrir portal por portal, todo dia.</td><td role="cell" data-l="Plataforma de busca">Muitas fontes num lugar só; você monta os filtros.</td><td role="cell" data-l="Cj Licita" class="cj">O Radar lê o PNCP toda madrugada e já separa só obra e engenharia.</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Escolher</th><td role="cell" data-l="Sozinho">Ler edital por edital.</td><td role="cell" data-l="Plataforma de busca">Centenas de resultados para você mesmo triar.</td><td role="cell" data-l="Cj Licita" class="cj">Lista curta pelo seu ramo, região e porte, com o motivo de cada uma.</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Avaliar</th><td role="cell" data-l="Sozinho">Descobrir a exigência que elimina na hora da habilitação.</td><td role="cell" data-l="Plataforma de busca">Em geral, a IA resume o edital e a decisão fica com você.</td><td role="cell" data-l="Cj Licita" class="cj">Visita, patrimônio, atestados e prazo conferidos, e o parecer de quem é da área: vale ou não disputar.</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Depois</th><td role="cell" data-l="Sozinho">Torcer para ver a mudança de prazo.</td><td role="cell" data-l="Plataforma de busca">Alertas que você configura.</td><td role="cell" data-l="Cj Licita" class="cj">Vigia 2x por dia no PNCP e histórico de quem ganhou.</td></tr>
+        <tr role="row"><th scope="row" role="rowheader">Para começar</th><td role="cell" data-l="Sozinho">Saber em qual portal cada cidade publica.</td><td role="cell" data-l="Plataforma de busca">Em geral, cadastro e senha; em várias, plano mensal ou contrato de meses.</td><td role="cell" data-l="Cj Licita" class="cj">Uma mensagem no WhatsApp e o teste com editais do seu estado já chega.</td></tr>
+      </tbody>
+      </table></div>
+    <button type="button" class="lk so3" id="cmpT" aria-expanded="false">Ver a comparação inteira</button>
+    <div class="bts"><a class="b bz" id="pdZap" href="https://wa.me/5524988176659" target="_blank" rel="noopener">Ver as obras do meu estado no WhatsApp</a><a class="b2" href="#f">Responder o questionário</a></div>
+  </div>
+</div></section>
+
+<section class="sec" id="como"><div class="in vd">
+  <div>
+    <div class="k">Conheça a gente · 38 segundos</div>
+    <h2>Quem lê o edital <em>por você.</em></h2>
+    <p>Como o Radar lê os editais, filtra o que é do seu ramo e chega na sua caixa de e-mail.</p>
+    <div class="bts"><a class="b2" href="/como-funciona/">Ver passo a passo</a></div>
+  </div>
+  <video controls playsinline preload="none" poster="/sobre-nos-v2.jpg" aria-label="Vídeo de apresentação da Cj Licita, 38 segundos"><source src="/sobre-nos-v2.mp4" type="video/mp4"></video>
+</div></section>
+
+<section class="sec alt" id="transparencia" aria-label="O que fazemos e não fazemos"><div class="in">
+  <div class="k">Sem letra miúda</div>
+  <h2>O que a gente faz e <em>o que não faz.</em></h2>
+  <p class="sub">Licitação é dinheiro e prazo da sua empresa. Preferimos dizer o limite do serviço antes.</p>
+  <div class="dois">
+    <div class="col sim"><h3><i>✓</i>Fazemos</h3><ul>
+      <li><b>Lemos o PNCP toda madrugada</b><span>e separamos só obra e engenharia</span></li>
+      <li><b>Lemos o edital inteiro</b><span>com uma segunda leitura; se discordam, uma pessoa revisa</span></li>
+      <li><b>Damos o parecer</b><span>vale ou não disputar, com o porquê</span></li>
+      <li><b>Vigiamos 2x por dia</b><span>prazo, suspensão e revogação</span></li>
+    </ul></div>
+    <div class="col nao"><h3><i>✕</i>Não fazemos</h3><ul>
+      <li><b>Robô de lances</b><span>quem disputa é a sua empresa</span></li>
+      <li><b>Promessa de vitória</b><span>ajudamos a escolher onde vale gastar</span></li>
+      <li><b>Pedido de senha</b><span>de portal, banco ou certificado, nunca</span></li>
+      <li><b>Venda ou repasse</b><span>dos seus dados</span></li>
+    </ul></div>
+  </div>
+  <a class="mais" href="/o-que-fazemos/">Ver a lista completa, os limites e o que é sob consulta</a>
+  <p class="obs"><b>Em breve:</b> concorrências privadas e de estatais. <a href="/o-que-fazemos/#em-breve">Ver o que estamos preparando</a>.</p>
+</div></section>
 <section class="q" id="f" aria-label="Questionário do Radar de Licitações">
 <div class="barra" id="barra"><div class="in"><span class="bt">Monte o seu Radar</span>
   <div class="trilho"><i id="prog"></i></div><span class="pc mono" id="pct">0%</span></div></div>
@@ -505,31 +395,40 @@ noscript .alt{display:block}
   </div>
 </div>
 </section>
-
-<footer class="rod2"><div class="in">
-  <div><b>Cj Licita</b>Radar de licitações de obra e engenharia, com o edital lido e parecer de quem é da área. CJ Soluções Administrativas.</div>
-  <div><b>O serviço</b><a href="/como-funciona/">Como funciona</a><a href="/o-que-fazemos/">Fazemos e não fazemos</a><a href="/planos/">Planos</a><a href="/perguntas/">Perguntas</a><a href="/loja/">Loja de licitações</a></div>
-  <div><b>Contato</b><a href="https://wa.me/5524988176659">WhatsApp (24) 98817-6659</a><a href="mailto:cjlicitacoes@gmail.com">cjlicitacoes@gmail.com</a><a href="https://instagram.com/cjlicita" target="_blank" rel="noopener">Instagram @cjlicita</a><a href="/privacidade/">Privacidade e dados</a></div>
-</div><div class="fim">Dados de licitação: PNCP · Nenhum resultado é garantido: o Radar ajuda a decidir, quem disputa é a sua empresa.</div></footer>
+</main>
+<footer class="rodape">
+  <div class="in">
+    <div>
+      <div class="mk"><img src="/logo-cj.png" alt="" width="34" height="34">Cj Licita</div>
+      <p>Radar de licitações de obra e engenharia, com o edital lido e parecer de quem é da área. CJ Soluções Administrativas.</p>
+    </div>
+    <div><b>O serviço</b><a href="/loja/">Loja</a><a href="/como-funciona/">Como funciona</a><a href="/planos/">Planos</a><a href="/iniciantes/">Para iniciantes</a><a href="/o-que-fazemos/">Fazemos e não fazemos</a><a href="/perguntas/">Perguntas</a><a href="#f">Testar o Radar</a></div>
+    <div><b>Contato</b><a href="https://wa.me/5524988176659" target="_blank" rel="noopener">WhatsApp (24) 98817-6659</a>
+      <a href="mailto:cjlicitacoes@gmail.com">cjlicitacoes@gmail.com</a><a href="https://instagram.com/cjlicita" target="_blank" rel="noopener">Instagram @cjlicita</a>
+      <a href="/privacidade/">Privacidade e dados</a><a href="/condicoes/">Condições da Loja</a></div>
+  </div>
+  <div class="fim"><span>© 2027 Cj Licita · Dados de licitação: PNCP (Portal Nacional de Contratações Públicas)</span><span>Nenhum resultado é garantido: o Radar ajuda a decidir, quem disputa é a sua empresa.</span></div>
+</footer>
 <a class="wpp" id="wpp" href="https://wa.me/5524988176659" target="_blank" rel="noopener" aria-label="Falar com a Cj Licita no WhatsApp">
   <i><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2a13.2 13.2 0 0 0 6.6 1.7c7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.5 10.5 0 0 1-1.7-5.8C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></i>
-  <span>Dúvidas? <b>WhatsApp</b></span>
+  <span>Falar no WhatsApp</span>
 </a>
 <script src="/de.js?v=1"></script>
 <script>
-(function () {
-  var de = window.CJ_DE || '';
-  var txt = 'Olá! Vim pelo site' + (de ? ' (' + de + ')' : '') + ' e quero saber mais sobre o Radar de Licitações.';
-  document.getElementById('wpp').href = 'https://wa.me/5524988176659?text=' + encodeURIComponent(txt);
+(function(){
+  var b=document.querySelector('.top .menu'),n=document.getElementById('abas');
+  b.addEventListener('click',function(){var a=n.classList.toggle('aberto');b.setAttribute('aria-expanded',a);});
+  n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('aberto');b.setAttribute('aria-expanded','false');}});
+  var u='https://wa.me/5524988176659?text='+encodeURIComponent('Olá! Vim pelo site'+(window.CJ_DE?' ('+window.CJ_DE+')':'')+' e quero saber mais sobre o Radar de Licitações.');
+  document.getElementById('wpp').href=u;document.getElementById('heroZap').href=u;
 })();
 </script>
-<script>(function(){var b=document.querySelector('.top .menu'),n=document.getElementById('abas');if(!b||!n)return;b.addEventListener('click',function(){var a=n.classList.toggle('aberto');b.setAttribute('aria-expanded',a);});n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('aberto');b.setAttribute('aria-expanded','false');}});})();</script>
-<script src="receita.js?v=1"></script>
-<script src="q.js?v=6"></script>
-<script src="consulta.js?v=2"></script>
-<script src="pd.js?v=2"></script>
-<script>
-(function(){var z=document.getElementById('wpp');if(z)document.getElementById('heroZap').href=z.href;})();
-</script>
+<script src="/tracos.js?v=1"></script>
+<script src="/obras.js?v=1"></script>
+<script src="/home.js?v=1"></script>
+<script src="/receita.js?v=1"></script>
+<script src="/q.js?v=7"></script>
+<script src="/consulta.js?v=3"></script>
+<script src="/pd.js?v=3"></script>
 </body>
 </html>

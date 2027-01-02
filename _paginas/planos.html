@@ -1,15 +1,42 @@
 titulo: Planos
-descricao: Três planos do Radar de Licitações da Cj Licita: Essencial, Profissional e Assessoria. O valor vem na proposta, depois de uma conversa sobre a sua empresa.
+descricao: Três planos do Radar de Licitações da Cj Licita (Essencial, Profissional e Assessoria) e o Estrutura, para quem nunca disputou obra pública. O valor vem na proposta, depois de uma conversa.
+nesta: #ajuda=Qual serve para mim? | #planos=Os três planos | #estrutura=Para quem está começando | #lado-a-lado=Lado a lado | #avulso=Sem mensalidade | #consultor=Quem orienta
 ---
 <section class="ph"><div class="in">
   <div class="k">Planos</div>
   <h1>Três jeitos de usar o Radar. <em>Você escolhe o quanto quer delegar.</em></h1>
   <p class="lead">O valor vem na proposta, depois de uma conversa curta: depende de quantos estados, quantos pareceres e quanto apoio a sua empresa precisa. Antes de qualquer coisa, você recebe o teste do Radar com obras do seu perfil.</p>
+  <!--folha-->
 </div></section>
 
-<section class="sec"><div class="in">
+<section class="sec" id="ajuda"><div class="in">
+  <div class="aj" id="aj">
+    <div class="ajp">
+      <div class="k">Quatro perguntas</div>
+      <h2>Qual serve <em>para mim?</em></h2>
+      <fieldset data-q="ja"><legend>A empresa já disputou uma obra pública?</legend>
+        <div class="ops"><button type="button" data-v="1">Já disputou</button><button type="button" data-v="0">Ainda não</button></div></fieldset>
+      <fieldset data-q="freq"><legend>Quantas obras públicas a empresa quer disputar por ano?</legend>
+        <div class="ops"><button type="button" data-v="0">1 a 3</button><button type="button" data-v="1">4 a 12</button><button type="button" data-v="2">Mais de 12</button></div></fieldset>
+      <fieldset data-q="le"><legend>Quem lê o edital hoje?</legend>
+        <div class="ops"><button type="button" data-v="0">Tenho quem leia</button><button type="button" data-v="1">Ninguém tem tempo</button></div></fieldset>
+      <fieldset data-q="prop"><legend>Quer ajuda para montar a proposta?</legend>
+        <div class="ops"><button type="button" data-v="0">Não, eu monto</button><button type="button" data-v="1">Quero apoio</button></div></fieldset>
+    </div>
+    <div class="ajr" id="ajr" aria-live="polite">
+      <div class="k">Nossa sugestão</div>
+      <h3 id="ajT">Sua resposta sai aqui</h3>
+      <p id="ajP">São até quatro cliques. A sugestão aparece aqui e o plano indicado fica marcado logo abaixo.</p>
+      <div class="bts" id="ajB"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="planos"><div class="in">
+  <div class="k">Os três planos</div>
+  <h2>Quanto você quer <em>delegar?</em></h2>
   <div class="planos">
-    <div class="pl">
+    <div class="pl" id="essencial">
       <h3>Essencial</h3><p class="p">Para quem já tem quem leia edital e quer parar de garimpar.</p>
       <ul>
         <li>Lista de obras nos dias que você escolher</li>
@@ -20,9 +47,9 @@ descricao: Três planos do Radar de Licitações da Cj Licita: Essencial, Profis
         <li class="x">Leitura completa do edital</li>
         <li class="x">Propostas feitas por nós</li>
       </ul>
-      <a class="b2" href="/#f" style="text-align:center">Quero o Essencial</a>
+      <a class="b2" href="/#f">Quero o Essencial</a>
     </div>
-    <div class="pl dest">
+    <div class="pl dest" id="profissional">
       <h3>Profissional</h3><p class="p">Para decidir rápido onde vale gastar com orçamento.</p>
       <ul>
         <li>Tudo do Essencial</li>
@@ -32,67 +59,33 @@ descricao: Três planos do Radar de Licitações da Cj Licita: Essencial, Profis
         <li>Até 6 estados</li>
         <li class="x">Propostas feitas por nós</li>
       </ul>
-      <a class="b" href="/#f" style="text-align:center">Quero o Profissional</a>
+      <a class="b" href="/#f">Quero o Profissional</a>
     </div>
-    <div class="pl">
-      <h3>Assessoria</h3><p class="p">Para quem quer a gente junto até a proposta, com quem já esteve do outro lado do balcão.</p>
+    <div class="pl" id="assessoria">
+      <h3>Assessoria</h3><p class="p">Para quem quer a gente junto até a proposta, com a orientação de um empresário do ramo.</p>
       <ul>
         <li>Tudo do Profissional</li>
-        <li><b>Consultoria com Luiz Fernandes</b>, ex-gerente da Comlurb</li>
+        <li><b>Consultoria com Luiz Fernandes</b>, empresário e sócio-fundador do Grupo LF</li>
         <li>2 propostas por mês montadas com você</li>
         <li>Apoio com documentos e habilitação</li>
         <li>Até 10 estados</li>
         <li>Conversa direta no WhatsApp</li>
         <li class="add">Adicional: especialista em logística, da disputa à implantação</li>
       </ul>
-      <a class="b2" href="/#f" style="text-align:center">Quero a Assessoria</a>
+      <a class="b2" href="/#f">Quero a Assessoria</a>
     </div>
+  </div>
+  <div class="base tres" id="estrutura">
+    <div><div class="k">Antes dos três · para iniciantes</div><h3>Estrutura</h3><p>Para quem sabe fazer obra e nunca disputou uma licitação: a base que os outros planos pedem, montada com você.</p></div>
+    <ol><li><b>Mês 1</b>Diagnóstico, certidões e roteiro para o contador e o engenheiro</li><li><b>Mês 2</b>Portais, obras que já cabem e pasta de habilitação</li><li><b>Mês 3</b>Primeira disputa, com 1 edital lido e parecer</li></ol>
+    <div class="bts"><a class="b2" href="/iniciantes/#plano">Ver o plano Estrutura</a></div>
   </div>
 </div></section>
 
-<section class="sec alt" id="avulso"><div class="in">
-  <div class="k">Não quer plano agora?</div>
-  <h2>Peça por edital, <em>sem mensalidade.</em></h2>
-  <p class="sub">Na Loja você escolhe a obra e recebe o edital lido com o parecer. Serve para testar o nosso trabalho com uma licitação de verdade ou para quem disputa poucas por ano.</p>
-  <div class="tabw"><table class="curta">
-    <thead><tr><th></th><th>Loja</th><th>Planos do Radar</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Como paga</th><td>Por edital, pacote ou busca sob encomenda</td><td>Mensal, conforme a proposta</td></tr>
-      <tr><th scope="row">Quem procura as obras</th><td>Você filtra e escolhe</td><td>O Radar, toda madrugada, pelo seu perfil</td></tr>
-      <tr><th scope="row">Edital lido com parecer</th><td class="s">✓</td><td>a partir do Profissional</td></tr>
-      <tr><th scope="row">Aviso de mudança ou suspensão</th><td>até a sessão do edital pedido</td><td>2x por dia, em tudo que foi enviado</td></tr>
-    </tbody>
-  </table></div>
-  <div class="bts" style="justify-content:flex-start;margin-top:22px"><a class="b" href="/loja/">Ver as obras na Loja</a><a class="b2" href="/loja/parecer-exemplo.pdf" target="_blank" rel="noopener">Ver um parecer de exemplo</a></div>
-</div></section>
-
-<section class="sec" id="consultor"><div class="in">
-  <div class="consultor">
-    <div class="consultor-f" aria-hidden="true"><span>LF</span></div>
-    <div>
-      <div class="k">Plano Assessoria · consultor</div>
-      <h2>Quem já esteve <em>do lado de quem contrata.</em></h2>
-      <p class="sub" style="margin-bottom:16px"><b style="color:var(--creme)">Luiz Fernandes</b> foi gerente na Comlurb, a companhia de limpeza urbana do Rio de Janeiro, onde acompanhou de perto licitações e obras públicas do lado do órgão. Hoje ele traz essa experiência para as empresas da Assessoria.</p>
-      <ul class="consultor-l">
-        <li><b>Lê o edital como o órgão lê</b><span>O que a comissão costuma olhar primeiro, onde a habilitação costuma cair e o que pesa no julgamento.</span></li>
-        <li><b>Revisa a proposta antes de enviar</b><span>Planilha, composição e documentos, conferidos por quem já recebeu e analisou propostas.</span></li>
-        <li><b>Orienta depois do contrato</b><span>Medição, fiscalização e aditivos: como a obra é acompanhada do lado público.</span></li>
-      </ul>
-      <div class="extra">
-        <div class="k">Adicional da Assessoria · custo à parte</div>
-        <h3>Especialista em logística, da disputa à implantação</h3>
-        <p>Quando a obra ou o serviço exige operação montada (equipe, equipamentos, frota, suprimentos), um profissional <b>mestre em logística</b> entra com a sua empresa: ajuda a dimensionar a operação para a proposta, acompanha a disputa e, se você ganhar, apoia a implantação até o contrato rodar.</p>
-        <p class="pq">Contratado só quando faz sentido para o edital, com escopo, prazo e valor combinados por escrito antes.</p>
-      </div>
-      <p style="color:var(--cinza);font-size:13.5px;margin:14px 0 0">A consultoria orienta; a decisão, o preço e a assinatura continuam com a sua empresa. Ninguém garante resultado em licitação.</p>
-    </div>
-  </div>
-</div></section>
-
-<section class="sec alt"><div class="in">
+<section class="sec" id="lado-a-lado"><div class="in">
   <div class="k">Lado a lado</div>
   <h2>O que entra em <em>cada plano.</em></h2>
-  <div class="tabw"><table>
+  <div class="tabw c3"><table>
     <thead><tr><th></th><th>Essencial</th><th>Profissional</th><th>Assessoria</th></tr></thead>
     <tbody>
       <tr><th scope="row">Lista nos dias que você escolher</th><td class="s">✓</td><td class="s">✓</td><td class="s">✓</td></tr>
@@ -109,12 +102,73 @@ descricao: Três planos do Radar de Licitações da Cj Licita: Essencial, Profis
       <tr><th scope="row">Robô de lances</th><td class="n">nunca</td><td class="n">nunca</td><td class="n">nunca</td></tr>
     </tbody>
   </table></div>
-  <p style="color:var(--cinza);font-size:14px;margin-top:14px">Impugnação, recurso e acompanhamento de lances são sob consulta, com profissional habilitado. Veja <a href="/o-que-fazemos/">o que fazemos e não fazemos</a>.</p>
+  <p class="obs">Impugnação, recurso e acompanhamento de lances são sob consulta, com profissional habilitado. Veja <a href="/o-que-fazemos/">o que fazemos e não fazemos</a>.</p>
 </div></section>
 
-<section class="cta-f">
+<section class="sec alt" id="avulso"><div class="in">
+  <div class="k">Não quer plano agora?</div>
+  <h2>Peça por edital, <em>sem mensalidade.</em></h2>
+  <p class="sub">Na Loja você escolhe a obra e recebe o edital lido com o parecer. Serve para testar o nosso trabalho com uma licitação de verdade ou para quem disputa poucas por ano.</p>
+  <div class="tabw"><table>
+    <thead><tr><th></th><th>Loja</th><th>Planos do Radar</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Como paga</th><td>Por edital, pacote ou busca sob encomenda</td><td>Mensal, conforme a proposta</td></tr>
+      <tr><th scope="row">Quem procura as obras</th><td>Você filtra e escolhe</td><td>O Radar, toda madrugada, pelo seu perfil</td></tr>
+      <tr><th scope="row">Edital lido com parecer</th><td class="s">✓</td><td>a partir do Profissional</td></tr>
+      <tr><th scope="row">Aviso de mudança ou suspensão</th><td>até a sessão do edital pedido</td><td>2x por dia, em tudo que foi enviado</td></tr>
+    </tbody>
+  </table></div>
+  <div class="bts"><a class="b" href="/loja/">Ver as obras na Loja</a><a class="b2" href="/loja/parecer-exemplo.pdf" target="_blank" rel="noopener">Ver um parecer de exemplo</a></div>
+</div></section>
+
+<section class="sec" id="consultor"><div class="in">
+  <div class="consultor">
+    <div class="consultor-f" aria-hidden="true"><span>LF</span></div>
+    <div>
+      <div class="k">Plano Assessoria · consultor</div>
+      <h2>Um empresário da construção, <em>do seu lado da mesa.</em></h2>
+      <p class="sub"><b>Luiz Fernandes</b> é empresário e sócio-fundador do Grupo LF. Conhece a licitação pelo lado de quem entra nela: juntar documento, fechar preço, cumprir prazo e tocar a obra. É essa experiência que ele traz para as empresas da Assessoria.</p>
+      <ul class="consultor-l">
+        <li><b>Lê o edital como dono de construtora</b><span>O que pode eliminar na habilitação, o que pesa no preço e se a obra cabe no caixa e na equipe da empresa.</span></li>
+        <li><b>Revisa a proposta antes de enviar</b><span>Planilha, composição e documentos, conferidos por quem toca empresa do ramo.</span></li>
+        <li><b>Orienta depois do contrato</b><span>Medição, fiscalização e aditivos: o que registrar para a obra andar e o pagamento sair.</span></li>
+      </ul>
+      <div class="extra">
+        <div class="k">Adicional da Assessoria · custo à parte</div>
+        <h3>Especialista em logística, da disputa à implantação</h3>
+        <p>Quando a obra ou o serviço exige operação montada (equipe, equipamentos, frota, suprimentos), um profissional <b>mestre em logística</b> entra com a sua empresa: ajuda a dimensionar a operação para a proposta, acompanha a disputa e, se você ganhar, apoia a implantação até o contrato rodar.</p>
+        <p class="pq">Contratado só quando faz sentido para o edital, com escopo, prazo e valor combinados por escrito antes.</p>
+      </div>
+      <p class="obs">A consultoria orienta; a decisão, o preço e a assinatura continuam com a sua empresa. Ninguém garante resultado em licitação.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="cta-f"><div class="in">
   <div class="k">Primeiro o teste</div>
   <h2>Veja as obras do seu perfil antes de escolher.</h2>
   <p>Sem cadastro, sem senha e sem ligação de vendedor.</p>
   <div class="bts"><a class="b" href="/#f">Testar o Radar</a><a class="b2" href="https://wa.me/5524988176659" target="_blank" rel="noopener">Conversar no WhatsApp</a></div>
-</section>
+</div></section>
+<script>
+(function(){ // sugestão de plano: até quatro respostas, sem enviar nada
+  var aj=document.getElementById('aj'),r={},T={
+    estrutura:['Estrutura','Antes do Radar vem a base: em três meses, documentos, cadastros e a primeira habilitação montados com você.','<a class="b" href="/iniciantes/#andar">Fazer o teste de 1 minuto</a><a class="b2" href="#estrutura">Ver o plano</a>'],
+    loja:['Loja, por obra','Para poucas disputas por ano compensa pedir só a obra que interessa: sem mensalidade, com o edital lido e o parecer.','<a class="b" href="/loja/">Ver as obras na Loja</a><a class="b2" href="#avulso">Comparar com os planos</a>'],
+    essencial:['Essencial','Você já tem quem leia: o Radar tira a procura da frente, com lista, nota, planilha e vigia.','<a class="b" href="/#f">Testar o Radar</a><a class="b2" href="#essencial">Ver o Essencial</a>'],
+    profissional:['Profissional','O edital chega lido, com segunda leitura, revisão humana e o parecer: vale ou não disputar.','<a class="b" href="/#f">Testar o Radar</a><a class="b2" href="#profissional">Ver o Profissional</a>'],
+    assessoria:['Assessoria','Além do parecer, montamos duas propostas por mês com você, com apoio na habilitação.','<a class="b" href="/#f">Testar o Radar</a><a class="b2" href="#assessoria">Ver a Assessoria</a>']};
+  aj.addEventListener('click',function(e){
+    var b=e.target.closest('.ops button'); if(!b)return; var f=b.closest('fieldset');
+    [].forEach.call(f.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b);}); r[f.dataset.q]=+b.dataset.v;
+    var novo=r.ja===0,falta=4-Object.keys(r).length,p=document.getElementById('ajP'); // quem nunca disputou não precisa das outras três
+    [].forEach.call(aj.querySelectorAll('fieldset:not([data-q=ja])'),function(x){x.disabled=novo;});
+    [].forEach.call(document.querySelectorAll('.serve'),function(x){x.classList.remove('serve');});
+    if(falta&&!novo){document.getElementById('ajT').textContent='Sua resposta sai aqui';document.getElementById('ajB').innerHTML='';p.textContent=falta===1?'Falta uma resposta.':'Faltam '+(falta===2?'duas':'três')+' respostas.';return;}
+    var k=novo?'estrutura':r.prop?'assessoria':r.freq===0?'loja':r.le?'profissional':'essencial',t=T[k];
+    document.getElementById('ajT').textContent=t[0];p.textContent=t[1];document.getElementById('ajB').innerHTML=t[2];
+    var c=document.getElementById(k);if(c)c.classList.add('serve');
+  });
+  [].forEach.call(aj.querySelectorAll('.ops button'),function(b){b.setAttribute('aria-pressed','false');});
+})();
+</script>

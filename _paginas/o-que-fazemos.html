@@ -1,16 +1,19 @@
 titulo: Fazemos e não fazemos
 descricao: Transparência da Cj Licita: o que o Radar de Licitações faz, o que não faz e o que só fazemos sob consulta. Sem letra miúda.
+nesta: #lista=Faz, não faz e sob consulta | #limites=Pontos cegos | #fontes=De onde vem cada dado | #em-breve=Em breve
 ---
 <section class="ph"><div class="in">
   <div class="k">Transparência · sem letra miúda</div>
   <h1>O que a gente faz, o que <em>não faz</em> e o que só faz sob consulta.</h1>
   <p class="lead">Licitação é dinheiro e prazo da sua empresa. Por isso preferimos dizer antes o limite do serviço do que descobrir junto com você na hora da sessão.</p>
-  <p class="meta">Atualizado em 22/12/2026 · se algo mudar, esta página muda primeiro</p>
+  <p class="meta">Atualizado em 02/01/2027 · se algo mudar, esta página muda primeiro</p>
+  <!--folha-->
 </div></section>
 
-<section class="sec"><div class="in">
+<section class="sec" id="lista"><div class="in">
+  <div class="troca" role="group" aria-label="Escolha a lista"><button type="button" aria-pressed="true">Fazemos <b></b></button><button type="button" aria-pressed="false">Não fazemos <b></b></button><button type="button" aria-pressed="false">Sob consulta <b></b></button></div>
   <div class="tri">
-    <div class="col sim">
+    <div class="col sim vis">
       <h3><i>✓</i>Fazemos</h3>
       <p>Faz parte do serviço, todo dia.</p>
       <ul>
@@ -44,9 +47,9 @@ descricao: Transparência da Cj Licita: o que o Radar de Licitações faz, o que
       <p>Fazemos caso a caso, combinado antes, com escopo e prazo por escrito.</p>
       <ul>
         <li><b>Montar a proposta com você</b><span>Planilha, documentos e conferência final. Incluído no plano Assessoria; nos outros, sob consulta.</span></li>
-        <li><b>Consultoria com Luiz Fernandes</b><span>Ex-gerente da Comlurb, revisa proposta e orienta habilitação e contrato. Incluída no plano Assessoria.</span></li>
+        <li><b>Consultoria com Luiz Fernandes</b><span>Empresário e sócio-fundador do Grupo LF, revisa proposta e orienta habilitação e contrato. Incluída no plano Assessoria.</span></li>
         <li><b>Especialista em logística, da disputa à implantação</b><span>Mestre em logística para dimensionar a operação, acompanhar a disputa e implantar o contrato. Adicional da Assessoria, com custo à parte combinado antes.</span></li>
-        <li><b>Documentos e habilitação</b><span>Organizar certidões, atestados e cadastros para a empresa chegar pronta.</span></li>
+        <li><b>Documentos e habilitação</b><span>Organizar certidões, atestados e cadastros para a empresa chegar pronta. Faz parte do plano <a href="/iniciantes/#plano">Estrutura</a>, para quem está começando, e da Assessoria; nos outros, sob consulta.</span></li>
         <li><b>Impugnação e recurso</b><span>Com profissional habilitado. A gente organiza os fatos do edital; quem assina é ele.</span></li>
         <li><b>Acompanhar a disputa de lances</b><span>Feita por uma pessoa da sua confiança ou indicada por nós, nunca por robô.</span></li>
         <li><b>Outros estados e outros ramos</b><span>O Brasil inteiro publica no PNCP. Abrir um estado novo para você é configuração, não promessa: confirmamos antes.</span></li>
@@ -55,7 +58,7 @@ descricao: Transparência da Cj Licita: o que o Radar de Licitações faz, o que
   </div>
 </div></section>
 
-<section class="sec alt"><div class="in">
+<section class="sec alt" id="limites"><div class="in">
   <div class="k">Limites que você precisa saber</div>
   <h2>Onde o Radar <em>pode não enxergar.</em></h2>
   <p class="sub">Nenhuma ferramenta lê tudo. Estes são os pontos cegos de hoje, e o que fazemos para reduzir cada um.</p>
@@ -67,7 +70,7 @@ descricao: Transparência da Cj Licita: o que o Radar de Licitações faz, o que
   </div>
 </div></section>
 
-<section class="sec"><div class="in">
+<section class="sec" id="fontes"><div class="in">
   <div class="k">De onde vem cada informação</div>
   <h2>Fonte e data em <em>tudo.</em></h2>
   <div class="tabw"><table>
@@ -91,12 +94,19 @@ descricao: Transparência da Cj Licita: o que o Radar de Licitações faz, o que
     <div><span class="st">Em estudo</span><b>Outros portais públicos</b><p>Portais de pregão e diários oficiais onde alguns órgãos ainda publicam sem passar pelo PNCP, para reduzir o ponto cego de hoje.</p></div>
     <div><span class="st">Em estudo</span><b>Caixa até a 1ª medição no parecer</b><p>Quanto a obra exige de caixa antes do primeiro pagamento: garantia, prazo de medição e retenções, lidos do edital. Estimativa, não análise de crédito.</p></div>
   </div>
-  <p style="color:var(--cinza);font-size:14px;margin-top:16px">Quer ser avisado quando entrar? Fale no <a href="https://wa.me/5524988176659" target="_blank" rel="noopener">WhatsApp</a>.</p>
+  <p class="obs">Quer ser avisado quando entrar? Fale no <a href="https://wa.me/5524988176659" target="_blank" rel="noopener">WhatsApp</a>.</p>
 </div></section>
 
-<section class="cta-f">
+<section class="cta-f"><div class="in">
   <div class="k">Ficou alguma dúvida?</div>
   <h2>Pergunte antes. A gente responde por escrito.</h2>
   <p>Se o que você precisa não está aqui, mande no WhatsApp. Se não fizermos, a gente diz.</p>
   <div class="bts"><a class="b" href="/#f">Testar o Radar</a><a class="b2" href="https://wa.me/5524988176659" target="_blank" rel="noopener">Perguntar no WhatsApp</a></div>
-</section>
+</div></section>
+<script>
+(function(){ // no celular mostra uma lista por vez
+  var b=[].slice.call(document.querySelectorAll('.troca button')),c=[].slice.call(document.querySelectorAll('.tri .col'));
+  b.forEach(function(x,i){x.querySelector('b').textContent=c[i].querySelectorAll('li').length;
+    x.addEventListener('click',function(){b.forEach(function(y,j){y.setAttribute('aria-pressed',j===i);c[j].classList.toggle('vis',j===i);});document.getElementById('lista').scrollIntoView();});});
+})();
+</script>

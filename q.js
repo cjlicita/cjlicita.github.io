@@ -71,12 +71,8 @@
     this.value = d.length > 6 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4) : d.length > 2 ? '(' + d.slice(0, 2) + ') ' + d.slice(2) : d;
   });
   el('cnpj').addEventListener('input', function () {
-    var d = this.value.replace(/\D/g, '').slice(0, 14), f = d;
-    if (d.length > 12) f = d.slice(0, 2) + '.' + d.slice(2, 5) + '.' + d.slice(5, 8) + '/' + d.slice(8, 12) + '-' + d.slice(12);
-    else if (d.length > 8) f = d.slice(0, 2) + '.' + d.slice(2, 5) + '.' + d.slice(5, 8) + '/' + d.slice(8);
-    else if (d.length > 5) f = d.slice(0, 2) + '.' + d.slice(2, 5) + '.' + d.slice(5);
-    else if (d.length > 2) f = d.slice(0, 2) + '.' + d.slice(2);
-    this.value = f;
+    var O = window.CJ_OBRAS, d = O.cnpjLimpo(this.value); // aceita o CNPJ novo, com letras
+    this.value = O.cnpjMascara(d);
     if (d.length === 14 && cnpjInfo.cnpj !== d) buscaCnpj();
   });
 
@@ -131,8 +127,8 @@
     calc();
   }
   function buscaCnpj() {
-    var d = el('cnpj').value.replace(/\D/g, ''), f = el('ficha');
-    if (d.length !== 14) { f.hidden = false; f.className = 'ficha erro'; f.textContent = 'O CNPJ tem 14 números.'; return; }
+    var O = window.CJ_OBRAS, d = O.cnpjLimpo(el('cnpj').value), f = el('ficha');
+    if (!O.cnpjOk(d)) { f.hidden = false; f.className = 'ficha erro'; f.textContent = d.length === 14 ? 'Confira o CNPJ: os dígitos finais não batem.' : 'O CNPJ tem 14 dígitos.'; return; }
     f.hidden = false; f.className = 'ficha'; f.innerHTML = '<div class="fk">Receita Federal</div>Buscando os dados do CNPJ...';
     window.CJ_RECEITA(d).then(function (j) {
       aplica(d, j);
@@ -237,7 +233,7 @@
     if (!d.responsavel) return falha('Preencha o seu nome.', 'responsavel');
     if (!d.email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return falha('Confira o e-mail: é nele que chega o teste do Radar.', 'email');
     if (d.whatsapp && d.whatsapp.replace(/\D/g, '').length < 10) return falha('Confira o WhatsApp: informe o DDD e o número.', 'whatsapp');
-    if (d.cnpj && d.cnpj.replace(/\D/g, '').length !== 14) return falha('Confira o CNPJ: ele tem 14 números. Pode deixar em branco.', 'cnpj');
+    if (d.cnpj && !window.CJ_OBRAS.cnpjOk(window.CJ_OBRAS.cnpjLimpo(d.cnpj))) return falha('Confira o CNPJ: são 14 dígitos e os finais precisam bater. Pode deixar em branco.', 'cnpj');
     if (!d.ufs.length) { el('ufs').scrollIntoView({behavior: 'smooth', block: 'center'}); return falha('Marque pelo menos um estado.'); }
     if (d.valor_min && d.valor_max && +d.valor_min > +d.valor_max) return falha('O valor mínimo está maior que o máximo.', 'vmin');
     if (!d.consentimento) return falha('Marque a autorização para enviarmos as respostas.');

@@ -19,25 +19,29 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=6">
+<link rel="stylesheet" href="/site.css?v=8">
+<script>document.documentElement.className="js"</script>
 </head>
 <body>
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
 <header class="top"><div class="in">
   <a class="mk" href="/"><img src="/logo-cj.png" alt="" width="38" height="38">Cj Licita</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="abas">Menu</button>
-  <nav id="abas"><a href="/como-funciona/">Como funciona</a><a href="/o-que-fazemos/" aria-current="page">Fazemos e não fazemos</a><a href="/planos/">Planos</a><a href="/perguntas/">Perguntas</a><a href="/loja/">Loja</a><a class="nb" href="/#f">Testar o Radar</a></nav>
+  <nav id="abas"><a href="/loja/">Loja</a><a href="/como-funciona/">Como funciona</a><a href="/planos/">Planos</a><a href="/iniciantes/">Para iniciantes</a><a href="/o-que-fazemos/" aria-current="page">Fazemos e não fazemos</a><a href="/perguntas/">Perguntas</a><a class="nb" href="/#f">Testar o Radar</a></nav>
 </div></header>
-<main>
+<main id="conteudo">
 <section class="ph"><div class="in">
   <div class="k">Transparência · sem letra miúda</div>
   <h1>O que a gente faz, o que <em>não faz</em> e o que só faz sob consulta.</h1>
   <p class="lead">Licitação é dinheiro e prazo da sua empresa. Por isso preferimos dizer antes o limite do serviço do que descobrir junto com você na hora da sessão.</p>
-  <p class="meta">Atualizado em 22/12/2026 · se algo mudar, esta página muda primeiro</p>
+  <p class="meta">Atualizado em 02/01/2027 · se algo mudar, esta página muda primeiro</p>
+  <nav class="folha" aria-label="Nesta página"><p><b>Nesta página</b><span>folha 4 de 7</span></p><a href="#lista"><i>1</i>Faz, não faz e sob consulta</a><a href="#limites"><i>2</i>Pontos cegos</a><a href="#fontes"><i>3</i>De onde vem cada dado</a><a href="#em-breve"><i>4</i>Em breve</a></nav>
 </div></section>
 
-<section class="sec"><div class="in">
+<section class="sec" id="lista"><div class="in">
+  <div class="troca" role="group" aria-label="Escolha a lista"><button type="button" aria-pressed="true">Fazemos <b></b></button><button type="button" aria-pressed="false">Não fazemos <b></b></button><button type="button" aria-pressed="false">Sob consulta <b></b></button></div>
   <div class="tri">
-    <div class="col sim">
+    <div class="col sim vis">
       <h3><i>✓</i>Fazemos</h3>
       <p>Faz parte do serviço, todo dia.</p>
       <ul>
@@ -71,9 +75,9 @@
       <p>Fazemos caso a caso, combinado antes, com escopo e prazo por escrito.</p>
       <ul>
         <li><b>Montar a proposta com você</b><span>Planilha, documentos e conferência final. Incluído no plano Assessoria; nos outros, sob consulta.</span></li>
-        <li><b>Consultoria com Luiz Fernandes</b><span>Ex-gerente da Comlurb, revisa proposta e orienta habilitação e contrato. Incluída no plano Assessoria.</span></li>
+        <li><b>Consultoria com Luiz Fernandes</b><span>Empresário e sócio-fundador do Grupo LF, revisa proposta e orienta habilitação e contrato. Incluída no plano Assessoria.</span></li>
         <li><b>Especialista em logística, da disputa à implantação</b><span>Mestre em logística para dimensionar a operação, acompanhar a disputa e implantar o contrato. Adicional da Assessoria, com custo à parte combinado antes.</span></li>
-        <li><b>Documentos e habilitação</b><span>Organizar certidões, atestados e cadastros para a empresa chegar pronta.</span></li>
+        <li><b>Documentos e habilitação</b><span>Organizar certidões, atestados e cadastros para a empresa chegar pronta. Faz parte do plano <a href="/iniciantes/#plano">Estrutura</a>, para quem está começando, e da Assessoria; nos outros, sob consulta.</span></li>
         <li><b>Impugnação e recurso</b><span>Com profissional habilitado. A gente organiza os fatos do edital; quem assina é ele.</span></li>
         <li><b>Acompanhar a disputa de lances</b><span>Feita por uma pessoa da sua confiança ou indicada por nós, nunca por robô.</span></li>
         <li><b>Outros estados e outros ramos</b><span>O Brasil inteiro publica no PNCP. Abrir um estado novo para você é configuração, não promessa: confirmamos antes.</span></li>
@@ -82,7 +86,7 @@
   </div>
 </div></section>
 
-<section class="sec alt"><div class="in">
+<section class="sec alt" id="limites"><div class="in">
   <div class="k">Limites que você precisa saber</div>
   <h2>Onde o Radar <em>pode não enxergar.</em></h2>
   <p class="sub">Nenhuma ferramenta lê tudo. Estes são os pontos cegos de hoje, e o que fazemos para reduzir cada um.</p>
@@ -94,17 +98,17 @@
   </div>
 </div></section>
 
-<section class="sec"><div class="in">
+<section class="sec" id="fontes"><div class="in">
   <div class="k">De onde vem cada informação</div>
   <h2>Fonte e data em <em>tudo.</em></h2>
-  <div class="tabw"><table>
-    <thead><tr><th>Informação</th><th>De onde vem</th><th>Quando</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Licitações abertas</th><td>PNCP, API pública do governo federal</td><td>Toda madrugada</td></tr>
-      <tr><th scope="row">Exigências do edital</th><td>O próprio edital e anexos publicados no PNCP</td><td>Na leitura do parecer</td></tr>
-      <tr><th scope="row">Mudança de prazo, suspensão, revogação</th><td>PNCP</td><td>Duas vezes por dia</td></tr>
-      <tr><th scope="row">Quem ganhou e por quanto</th><td>Resultado publicado no PNCP</td><td>Depois da sessão</td></tr>
-      <tr><th scope="row">Dados da sua empresa</th><td>Receita Federal (CNPJ) e o que você informa</td><td>No questionário</td></tr>
+  <div class="tabw"><table role="table">
+    <thead role="rowgroup"><tr role="row"><th role="columnheader">Informação</th><th role="columnheader">De onde vem</th><th role="columnheader">Quando</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th scope="row" role="rowheader">Licitações abertas</th><td role="cell" data-l="De onde vem">PNCP, API pública do governo federal</td><td role="cell" data-l="Quando">Toda madrugada</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Exigências do edital</th><td role="cell" data-l="De onde vem">O próprio edital e anexos publicados no PNCP</td><td role="cell" data-l="Quando">Na leitura do parecer</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Mudança de prazo, suspensão, revogação</th><td role="cell" data-l="De onde vem">PNCP</td><td role="cell" data-l="Quando">Duas vezes por dia</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Quem ganhou e por quanto</th><td role="cell" data-l="De onde vem">Resultado publicado no PNCP</td><td role="cell" data-l="Quando">Depois da sessão</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Dados da sua empresa</th><td role="cell" data-l="De onde vem">Receita Federal (CNPJ) e o que você informa</td><td role="cell" data-l="Quando">No questionário</td></tr>
     </tbody>
   </table></div>
 </div></section>
@@ -118,15 +122,22 @@
     <div><span class="st">Em estudo</span><b>Outros portais públicos</b><p>Portais de pregão e diários oficiais onde alguns órgãos ainda publicam sem passar pelo PNCP, para reduzir o ponto cego de hoje.</p></div>
     <div><span class="st">Em estudo</span><b>Caixa até a 1ª medição no parecer</b><p>Quanto a obra exige de caixa antes do primeiro pagamento: garantia, prazo de medição e retenções, lidos do edital. Estimativa, não análise de crédito.</p></div>
   </div>
-  <p style="color:var(--cinza);font-size:14px;margin-top:16px">Quer ser avisado quando entrar? Fale no <a href="https://wa.me/5524988176659" target="_blank" rel="noopener">WhatsApp</a>.</p>
+  <p class="obs">Quer ser avisado quando entrar? Fale no <a href="https://wa.me/5524988176659" target="_blank" rel="noopener">WhatsApp</a>.</p>
 </div></section>
 
-<section class="cta-f">
+<section class="cta-f"><div class="in">
   <div class="k">Ficou alguma dúvida?</div>
   <h2>Pergunte antes. A gente responde por escrito.</h2>
   <p>Se o que você precisa não está aqui, mande no WhatsApp. Se não fizermos, a gente diz.</p>
   <div class="bts"><a class="b" href="/#f">Testar o Radar</a><a class="b2" href="https://wa.me/5524988176659" target="_blank" rel="noopener">Perguntar no WhatsApp</a></div>
-</section>
+</div></section>
+<script>
+(function(){ // no celular mostra uma lista por vez
+  var b=[].slice.call(document.querySelectorAll('.troca button')),c=[].slice.call(document.querySelectorAll('.tri .col'));
+  b.forEach(function(x,i){x.querySelector('b').textContent=c[i].querySelectorAll('li').length;
+    x.addEventListener('click',function(){b.forEach(function(y,j){y.setAttribute('aria-pressed',j===i);c[j].classList.toggle('vis',j===i);});document.getElementById('lista').scrollIntoView();});});
+})();
+</script>
 </main>
 <footer class="rodape">
   <div class="in">
@@ -134,16 +145,16 @@
       <div class="mk"><img src="/logo-cj.png" alt="" width="34" height="34">Cj Licita</div>
       <p>Radar de licitações de obra e engenharia, com o edital lido e parecer de quem é da área. CJ Soluções Administrativas.</p>
     </div>
-    <div><b>O serviço</b><a href="/como-funciona/">Como funciona</a><a href="/o-que-fazemos/">Fazemos e não fazemos</a><a href="/planos/">Planos</a><a href="/perguntas/">Perguntas</a><a href="/loja/">Loja</a><a href="/#f">Testar o Radar</a></div>
+    <div><b>O serviço</b><a href="/loja/">Loja</a><a href="/como-funciona/">Como funciona</a><a href="/planos/">Planos</a><a href="/iniciantes/">Para iniciantes</a><a href="/o-que-fazemos/">Fazemos e não fazemos</a><a href="/perguntas/">Perguntas</a><a href="/#f">Testar o Radar</a></div>
     <div><b>Contato</b><a href="https://wa.me/5524988176659" target="_blank" rel="noopener">WhatsApp (24) 98817-6659</a>
       <a href="mailto:cjlicitacoes@gmail.com">cjlicitacoes@gmail.com</a><a href="https://instagram.com/cjlicita" target="_blank" rel="noopener">Instagram @cjlicita</a>
       <a href="/privacidade/">Privacidade e dados</a><a href="/condicoes/">Condições da Loja</a></div>
   </div>
-  <div class="fim"><span>© 2026 Cj Licita · Dados de licitação: PNCP (Portal Nacional de Contratações Públicas)</span><span>Nenhum resultado é garantido: o Radar ajuda a decidir, quem disputa é a sua empresa.</span></div>
+  <div class="fim"><span>© 2027 Cj Licita · Dados de licitação: PNCP (Portal Nacional de Contratações Públicas)</span><span>Nenhum resultado é garantido: o Radar ajuda a decidir, quem disputa é a sua empresa.</span></div>
 </footer>
 <a class="wpp" id="wpp" href="https://wa.me/5524988176659" target="_blank" rel="noopener" aria-label="Falar com a Cj Licita no WhatsApp">
   <i><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2a13.2 13.2 0 0 0 6.6 1.7c7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.5 10.5 0 0 1-1.7-5.8C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></i>
-  <span>Dúvidas? <b>WhatsApp</b></span>
+  <span>Falar no WhatsApp</span>
 </a>
 <script src="/de.js?v=1"></script>
 <script>
@@ -151,7 +162,7 @@
   var b=document.querySelector('.top .menu'),n=document.getElementById('abas');
   b.addEventListener('click',function(){var a=n.classList.toggle('aberto');b.setAttribute('aria-expanded',a);});
   var t='Olá! Vim pelo site (o-que-fazemos'+(window.CJ_DE?', '+window.CJ_DE:'')+') e quero saber mais sobre o Radar de Licitações.';
-  document.querySelectorAll('a[href^="https://wa.me/5524988176659"]').forEach(function(a){a.href='https://wa.me/5524988176659?text='+encodeURIComponent(t);});
+  document.querySelectorAll('a[href^="https://wa.me/5524988176659"]').forEach(function(a){a.href='https://wa.me/5524988176659?text='+encodeURIComponent(a.dataset.zap?'Olá! '+a.dataset.zap+(window.CJ_DE?' ('+window.CJ_DE+')':''):t);});
 })();
 </script>
 </body>

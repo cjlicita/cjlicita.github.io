@@ -19,90 +19,104 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=6">
+<link rel="stylesheet" href="/site.css?v=8">
+<script>document.documentElement.className="js"</script>
 </head>
 <body>
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
 <header class="top"><div class="in">
   <a class="mk" href="/"><img src="/logo-cj.png" alt="" width="38" height="38">Cj Licita</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="abas">Menu</button>
-  <nav id="abas"><a href="/como-funciona/" aria-current="page">Como funciona</a><a href="/o-que-fazemos/">Fazemos e não fazemos</a><a href="/planos/">Planos</a><a href="/perguntas/">Perguntas</a><a href="/loja/">Loja</a><a class="nb" href="/#f">Testar o Radar</a></nav>
+  <nav id="abas"><a href="/loja/">Loja</a><a href="/como-funciona/" aria-current="page">Como funciona</a><a href="/planos/">Planos</a><a href="/iniciantes/">Para iniciantes</a><a href="/o-que-fazemos/">Fazemos e não fazemos</a><a href="/perguntas/">Perguntas</a><a class="nb" href="/#f">Testar o Radar</a></nav>
 </div></header>
-<main>
+<main id="conteudo">
 <section class="ph"><div class="in">
   <div class="k">Como funciona</div>
   <h1>Do portal do governo ao <em>vale ou não disputar</em>, passo a passo.</h1>
   <p class="lead">O que acontece com cada licitação desde que o órgão publica até a hora em que ela chega, lida e conferida, no seu e-mail.</p>
+  <nav class="folha" aria-label="Nesta página"><p><b>Nesta página</b><span>folha 1 de 7</span></p><a href="#caminho"><i>1</i>O caminho do edital</a><a href="#parecer"><i>2</i>O que vem num parecer</a><a href="#avulso"><i>3</i>Só uma obra</a></nav>
 </div></section>
 
-<section class="sec"><div class="in">
+<section class="sec" id="caminho"><div class="in">
   <ol class="tl">
-    <li><span class="n">01</span><time>Antes de começar</time>
+    <li><div class="tx"><span class="n">01</span><time>Antes de começar</time>
       <h3>Você conta o que a empresa faz</h3>
       <p>Um questionário de 2 minutos: CNPJ, ramo, estados, faixa de valor, capital e atestados. Com o CNPJ, buscamos os dados públicos da Receita e preenchemos o que der. Não precisa de cadastro nem de senha.</p>
-      <div class="det"><span>ramo e especialidades</span><span>o que NÃO faz</span><span>estados e cidades</span><span>faixa de valor</span><span>capital e patrimônio</span></div>
+      <div class="det"><span>ramo e especialidades</span><span>o que NÃO faz</span><span>estados e cidades</span><span>faixa de valor</span><span>capital e patrimônio</span></div></div>
+      <div class="qd"><header>Perfil da empresa<i>exemplo</i></header><dl><div><dt>Ramo</dt><dd>Pavimentação e drenagem</dd></div><div><dt>Estados</dt><dd>RJ e MG</dd></div><div><dt>Faixa de valor</dt><dd>R$ 300 mil a 5 milhões</dd></div><div><dt>Não faz</dt><dd>projeto e elétrica</dd></div></dl></div>
     </li>
-    <li><span class="n">02</span><time>Toda madrugada</time>
+    <li><div class="tx"><span class="n">02</span><time>Toda madrugada</time>
       <h3>O Radar lê o PNCP inteiro dos seus estados</h3>
       <p>Toda licitação publicada no Portal Nacional de Contratações Públicas entra na leitura. O que não é obra nem engenharia sai na hora: material de escritório, merenda, limpeza, locação de veículos, medicamentos.</p>
-      <div class="det"><span>fonte: PNCP</span><span>hoje: RJ, SP, MG e ES</span><span>só obra e engenharia</span></div>
+      <div class="det"><span>fonte: PNCP</span><span>hoje: RJ, SP, MG e ES</span><span>só obra e engenharia</span></div></div>
+      <div class="qd"><header>O que entra e o que sai<i>exemplo</i></header><ul><li>Pavimentação de vias <b class="v">entra</b></li><li>Construção de creche <b class="v">entra</b></li><li><s>Material de escritório</s> <b class="r">sai</b></li><li><s>Merenda escolar</s> <b class="r">sai</b></li><li><s>Locação de veículos</s> <b class="r">sai</b></li></ul></div>
     </li>
-    <li><span class="n">03</span><time>Ainda de madrugada</time>
+    <li><div class="tx"><span class="n">03</span><time>Ainda de madrugada</time>
       <h3>Cada edital ganha uma nota para a sua empresa</h3>
       <p>Ramo, região, tamanho da obra e o que a empresa não faz. O edital que não cabe fica de fora; o que cabe vem com o motivo escrito. Você recebe uma lista curta, não mil resultados.</p>
-      <div class="det"><span>nota por edital</span><span>motivo de cada uma</span><span>teto pelo seu capital</span></div>
+      <div class="det"><span>nota por edital</span><span>motivo de cada uma</span><span>teto pelo seu capital</span></div></div>
+      <div class="qd"><header>Nota de 0 a 100<i>exemplo</i></header><ul><li><span>Drenagem de águas pluviais<br><small>mesmo ramo, dentro do seu teto</small></span> <b class="pt">88</b></li><li><span>Reforma de praça<br><small>ramo próximo, valor pequeno</small></span> <b class="pt">67</b></li><li><span><s>Subestação elétrica</s><br><small>a empresa não faz elétrica</small></span> <b class="r">fora</b></li></ul></div>
     </li>
-    <li><span class="n">04</span><time>Quando você pede</time>
+    <li><div class="tx"><span class="n">04</span><time>Quando você pede</time>
       <h3>O edital é lido inteiro e conferido</h3>
       <p>Viu uma obra boa? É só marcar "vamos disputar" na planilha. O Radar baixa o edital e os anexos e lê tudo: visita técnica, capital ou patrimônio mínimo, atestados, garantia, prazo e o que pode eliminar a empresa na habilitação.</p>
-      <p style="margin-top:10px">Depois, uma <b>segunda leitura independente</b> confere valor, data e exigências. Se as duas discordam, uma pessoa revisa antes de o parecer chegar a você.</p>
-      <div class="det"><span>edital + anexos</span><span>2 leituras</span><span>revisão humana na divergência</span><span>parecer: vale ou não</span></div>
+      <p>Depois, uma <b>segunda leitura independente</b> confere valor, data e exigências. Se as duas discordam, uma pessoa revisa antes de o parecer chegar a você.</p>
+      <div class="det"><span>edital + anexos</span><span>2 leituras</span><span>revisão humana na divergência</span><span>parecer: vale ou não</span></div></div>
+      <div class="qd"><header>Duas leituras, lado a lado<i>exemplo</i></header><ul><li>Valor estimado <b class="v">iguais</b></li><li>Dia e hora da sessão <b class="v">iguais</b></li><li>Patrimônio mínimo <b class="v">iguais</b></li><li>Visita técnica <b class="a">divergem: uma pessoa revisa</b></li></ul></div>
     </li>
-    <li><span class="n">05</span><time>No dia que você escolher</time>
+    <li><div class="tx"><span class="n">05</span><time>No dia que você escolher</time>
       <h3>Chega no seu e-mail</h3>
       <p>A lista do período, os pareceres prontos e a planilha de acompanhamento atualizada. Tudo com fonte e data.</p>
-      <div class="det"><span>e-mail</span><span>planilha</span><span>WhatsApp para dúvidas</span></div>
+      <div class="det"><span>e-mail</span><span>planilha</span><span>WhatsApp para dúvidas</span></div></div>
+      <div class="qd"><header>No seu e-mail<i>às 10h</i></header><ul><li>Lista do período <b>nota e motivo de cada uma</b></li><li>Pareceres prontos <b>em PDF</b></li><li>Planilha <b>atualizada</b></li></ul></div>
     </li>
-    <li><span class="n">06</span><time>12h10 e 17h10, todo dia</time>
+    <li><div class="tx"><span class="n">06</span><time>12h10 e 17h10, todo dia</time>
       <h3>A vigia confere o que já foi enviado</h3>
       <p>Prazo mudou, edital suspenso, revogado ou anulado: você fica sabendo no mesmo dia, antes de gastar com orçamento à toa.</p>
-      <div class="det"><span>mudança de prazo</span><span>suspensão</span><span>revogação</span></div>
+      <div class="det"><span>mudança de prazo</span><span>suspensão</span><span>revogação</span></div></div>
+      <div class="qd"><header>Vigia de um edital<i>exemplo</i></header><ul><li>12h10 <b class="v">sem mudança</b></li><li>17h10 <b class="a">sessão adiada em 7 dias</b></li><li>Aviso no e-mail <b>no mesmo dia</b></li></ul></div>
     </li>
-    <li><span class="n">07</span><time>Depois da sessão</time>
+    <li><div class="tx"><span class="n">07</span><time>Depois da sessão</time>
       <h3>Quem ganhou e por quanto</h3>
-      <p>O resultado publicado vira histórico: quem disputa na sua região, com que desconto, em que tipo de obra. Ajuda na próxima proposta.</p>
+      <p>O resultado publicado vira histórico: quem disputa na sua região, com que desconto, em que tipo de obra. Ajuda na próxima proposta.</p></div>
+      <div class="qd"><header>Resultado da disputa<i>exemplo</i></header><dl><div><dt>Quem ganhou</dt><dd>empresa e CNPJ</dd></div><div><dt>Por quanto</dt><dd>valor homologado</dd></div><div><dt>Desconto</dt><dd>sobre o valor estimado</dd></div><div><dt>Fonte</dt><dd>PNCP</dd></div></dl></div>
     </li>
   </ol>
+</div></section>
+
+<section class="sec alt" id="parecer"><div class="in">
+  <div class="k">O que vem num parecer</div>
+  <h2>A decisão em cima, <em>o porquê embaixo.</em></h2>
+  <p class="sub">Um parecer responde o que decide se vale gastar com orçamento. Veja também a primeira folha de um que entregamos de verdade.</p>
+  <div class="duas"><div>
+  <div class="tabw"><table role="table">
+    <thead role="rowgroup"><tr role="row"><th role="columnheader">Bloco</th><th role="columnheader">O que responde</th></tr></thead>
+    <tbody role="rowgroup">
+      <tr role="row"><th scope="row" role="rowheader">Veredito</th><td role="cell">Vale disputar, vale com ressalvas ou não vale, com o motivo em uma linha.</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Habilitação</th><td role="cell">Atestados, capital ou patrimônio, certidões: o que a sua empresa já cumpre e o que falta.</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Datas</th><td role="cell">Sessão, prazo de proposta, visita técnica, esclarecimentos e impugnação.</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Riscos</th><td role="cell">Cláusulas que pesam: garantia, multa, prazo de execução, forma de medição.</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Conferência</th><td role="cell">Se a segunda leitura concordou ou o que foi revisado à mão.</td></tr>
+      <tr role="row"><th scope="row" role="rowheader">Fonte</th><td role="cell">Link do edital no PNCP e data da leitura.</td></tr>
+    </tbody>
+  </table></div></div>
+  <div><a class="fol" href="/loja/parecer-exemplo.pdf" target="_blank" rel="noopener"><img src="/loja/parecer-exemplo-1.webp" width="900" height="1229" loading="lazy" alt="Primeira folha de um parecer real da Cj Licita, com data da disputa, valor máximo, resumo da obra e as exigências comparadas com a empresa"></a>
+    <p class="obs">Parecer real, de um edital encerrado em 10/12/2026, sem os dados da empresa cliente. <a href="/loja/parecer-exemplo.pdf" target="_blank" rel="noopener">Abrir inteiro em PDF</a></p></div></div>
 </div></section>
 
 <section class="sec" id="avulso"><div class="in">
   <div class="k">Sem mensalidade</div>
   <h2>Quer só uma obra? <em>Existe a Loja.</em></h2>
   <p class="sub">O caminho acima é o do Radar, que acompanha a sua empresa toda semana. Na Loja você busca as obras abertas por estado, valor e tipo, escolhe as que interessam e recebe o parecer só delas, em até 2 dias úteis.</p>
-  <div class="bts" style="justify-content:flex-start"><a class="b" href="/loja/">Ver as obras na Loja</a><a class="b2" href="/loja/parecer-exemplo.pdf" target="_blank" rel="noopener">Ver um parecer de exemplo</a></div>
+  <div class="bts"><a class="b" href="/loja/">Ver as obras na Loja</a><a class="b2" href="/loja/parecer-exemplo.pdf" target="_blank" rel="noopener">Ver um parecer de exemplo</a></div>
 </div></section>
 
-<section class="sec alt"><div class="in">
-  <div class="k">O que vem num parecer</div>
-  <h2>Uma página, <em>a decisão em cima.</em></h2>
-  <div class="tabw"><table>
-    <thead><tr><th>Bloco</th><th>O que responde</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Veredito</th><td style="text-align:left">Vale disputar, vale com ressalvas ou não vale, com o motivo em uma linha.</td></tr>
-      <tr><th scope="row">Habilitação</th><td style="text-align:left">Atestados, capital ou patrimônio, certidões: o que a sua empresa já cumpre e o que falta.</td></tr>
-      <tr><th scope="row">Datas</th><td style="text-align:left">Sessão, prazo de proposta, visita técnica, esclarecimentos e impugnação.</td></tr>
-      <tr><th scope="row">Riscos</th><td style="text-align:left">Cláusulas que pesam: garantia, multa, prazo de execução, forma de medição.</td></tr>
-      <tr><th scope="row">Conferência</th><td style="text-align:left">Se a segunda leitura concordou ou o que foi revisado à mão.</td></tr>
-      <tr><th scope="row">Fonte</th><td style="text-align:left">Link do edital no PNCP e data da leitura.</td></tr>
-    </tbody>
-  </table></div>
-</div></section>
-
-<section class="cta-f">
+<section class="cta-f"><div class="in">
   <div class="k">Veja com as obras do seu estado</div>
   <h2>O teste do Radar chega em poucas horas.</h2>
   <p>Responda o questionário e receba licitações abertas agora para o seu perfil, com nota e motivo.</p>
   <div class="bts"><a class="b" href="/#f">Testar o Radar</a><a class="b2" href="/o-que-fazemos/">O que fazemos e não fazemos</a></div>
-</section>
+</div></section>
 </main>
 <footer class="rodape">
   <div class="in">
@@ -110,16 +124,16 @@
       <div class="mk"><img src="/logo-cj.png" alt="" width="34" height="34">Cj Licita</div>
       <p>Radar de licitações de obra e engenharia, com o edital lido e parecer de quem é da área. CJ Soluções Administrativas.</p>
     </div>
-    <div><b>O serviço</b><a href="/como-funciona/">Como funciona</a><a href="/o-que-fazemos/">Fazemos e não fazemos</a><a href="/planos/">Planos</a><a href="/perguntas/">Perguntas</a><a href="/loja/">Loja</a><a href="/#f">Testar o Radar</a></div>
+    <div><b>O serviço</b><a href="/loja/">Loja</a><a href="/como-funciona/">Como funciona</a><a href="/planos/">Planos</a><a href="/iniciantes/">Para iniciantes</a><a href="/o-que-fazemos/">Fazemos e não fazemos</a><a href="/perguntas/">Perguntas</a><a href="/#f">Testar o Radar</a></div>
     <div><b>Contato</b><a href="https://wa.me/5524988176659" target="_blank" rel="noopener">WhatsApp (24) 98817-6659</a>
       <a href="mailto:cjlicitacoes@gmail.com">cjlicitacoes@gmail.com</a><a href="https://instagram.com/cjlicita" target="_blank" rel="noopener">Instagram @cjlicita</a>
       <a href="/privacidade/">Privacidade e dados</a><a href="/condicoes/">Condições da Loja</a></div>
   </div>
-  <div class="fim"><span>© 2026 Cj Licita · Dados de licitação: PNCP (Portal Nacional de Contratações Públicas)</span><span>Nenhum resultado é garantido: o Radar ajuda a decidir, quem disputa é a sua empresa.</span></div>
+  <div class="fim"><span>© 2027 Cj Licita · Dados de licitação: PNCP (Portal Nacional de Contratações Públicas)</span><span>Nenhum resultado é garantido: o Radar ajuda a decidir, quem disputa é a sua empresa.</span></div>
 </footer>
 <a class="wpp" id="wpp" href="https://wa.me/5524988176659" target="_blank" rel="noopener" aria-label="Falar com a Cj Licita no WhatsApp">
   <i><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2a13.2 13.2 0 0 0 6.6 1.7c7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.5 10.5 0 0 1-1.7-5.8C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></i>
-  <span>Dúvidas? <b>WhatsApp</b></span>
+  <span>Falar no WhatsApp</span>
 </a>
 <script src="/de.js?v=1"></script>
 <script>
@@ -127,7 +141,7 @@
   var b=document.querySelector('.top .menu'),n=document.getElementById('abas');
   b.addEventListener('click',function(){var a=n.classList.toggle('aberto');b.setAttribute('aria-expanded',a);});
   var t='Olá! Vim pelo site (como-funciona'+(window.CJ_DE?', '+window.CJ_DE:'')+') e quero saber mais sobre o Radar de Licitações.';
-  document.querySelectorAll('a[href^="https://wa.me/5524988176659"]').forEach(function(a){a.href='https://wa.me/5524988176659?text='+encodeURIComponent(t);});
+  document.querySelectorAll('a[href^="https://wa.me/5524988176659"]').forEach(function(a){a.href='https://wa.me/5524988176659?text='+encodeURIComponent(a.dataset.zap?'Olá! '+a.dataset.zap+(window.CJ_DE?' ('+window.CJ_DE+')':''):t);});
 })();
 </script>
 </body>

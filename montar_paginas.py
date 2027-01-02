@@ -12,12 +12,15 @@ import logging
 import pathlib
 import re
 import sys
+import unicodedata
 
 DOMINIO = "https://cjlicita.github.io"
 RAIZ = pathlib.Path(__file__).resolve().parent
 ZAP = "https://wa.me/5524988176659"
-ABAS = [("/como-funciona/", "Como funciona"), ("/o-que-fazemos/", "Fazemos e não fazemos"),
-        ("/planos/", "Planos"), ("/perguntas/", "Perguntas"), ("/loja/", "Loja")]
+# Mesma ordem do menu em index.html e loja/index.html (páginas próprias: mudou aqui, mude lá).
+ABAS = [("/loja/", "Loja"), ("/como-funciona/", "Como funciona"), ("/planos/", "Planos"), ("/iniciantes/", "Para iniciantes"),
+        ("/o-que-fazemos/", "Fazemos e não fazemos"), ("/perguntas/", "Perguntas")]
+VCSS = 8  # versão do site.css no endereço (muda quando o estilo muda, para o navegador baixar de novo)
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 log = logging.getLogger("paginas")
@@ -43,15 +46,17 @@ TOPO = """<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=6">
+<link rel="stylesheet" href="/site.css?v={vcss}">
+{css}<script>document.documentElement.className="js"</script>
 {ld}</head>
 <body>
+<a class="pula" href="#conteudo">Pular para o conteúdo</a>
 <header class="top"><div class="in">
   <a class="mk" href="/"><img src="/logo-cj.png" alt="" width="38" height="38">Cj Licita</a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="abas">Menu</button>
   <nav id="abas">{abas}<a class="nb" href="/#f">Testar o Radar</a></nav>
 </div></header>
-<main>
+<main id="conteudo">
 """
 
 RODAPE = """</main>
@@ -70,7 +75,7 @@ RODAPE = """</main>
 </footer>
 <a class="wpp" id="wpp" href="{zap}" target="_blank" rel="noopener" aria-label="Falar com a Cj Licita no WhatsApp">
   <i><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2a13.2 13.2 0 0 0 6.6 1.7c7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.5 10.5 0 0 1-1.7-5.8C5.1 10 10 5.2 16 5.2S26.9 10 26.9 15.8 22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.8.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4.1.8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></i>
-  <span>Dúvidas? <b>WhatsApp</b></span>
+  <span>Falar no WhatsApp</span>
 </a>
 <script src="/de.js?v=1"></script>
 <script>
@@ -78,7 +83,7 @@ RODAPE = """</main>
   var b=document.querySelector('.top .menu'),n=document.getElementById('abas');
   b.addEventListener('click',function(){{var a=n.classList.toggle('aberto');b.setAttribute('aria-expanded',a);}});
   var t='Olá! Vim pelo site ({rota}'+(window.CJ_DE?', '+window.CJ_DE:'')+') e quero saber mais sobre o Radar de Licitações.';
-  document.querySelectorAll('a[href^="{zap}"]').forEach(function(a){{a.href='{zap}?text='+encodeURIComponent(t);}});
+  document.querySelectorAll('a[href^="{zap}"]').forEach(function(a){{a.href='{zap}?text='+encodeURIComponent(a.dataset.zap?'Olá! '+a.dataset.zap+(window.CJ_DE?' ('+window.CJ_DE+')':''):t);}});
 }})();
 </script>
 </body>
@@ -102,6 +107,47 @@ def dados_faq(corpo: str) -> str:
     faq = [{"@type": "Question", "name": limpo(p), "acceptedAnswer": {"@type": "Answer", "text": limpo(r)}} for p, r in pares]
     dados = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq}, ensure_ascii=False)
     return f'<script type="application/ld+json">{dados.replace("</", "<\\/")}</script>\n'
+
+
+def tabelas(corpo: str) -> str:
+    """No celular cada linha da tabela vira um cartão: a célula leva o nome da coluna em data-l e os papéis de tabela
+    (role), porque mudar o display faz o leitor de tela perder a tabela."""
+    def uma(m: re.Match) -> str:
+        t = m[0]
+        cab = [html.unescape(re.sub(r"<[^>]+>", "", c)).strip() for c in re.findall(r"<th[^>]*>(.*?)</th>", re.search(r"<thead>.*?</thead>", t, re.S)[0], re.S)]
+        def linha(l: re.Match) -> str:
+            n = [0]
+            def cel(c: re.Match) -> str:
+                n[0] += 1
+                if len(cab) < 3:  # com uma coluna só de resposta, repetir o nome dela em cada cartão não ajuda
+                    return f'<td role="cell"{c[1]}>'
+                return f'<td role="cell" data-l="{html.escape(cab[n[0]], quote=True)}"{c[1]}>'
+            return re.sub(r"<td([^>]*)>", cel, l[0])
+        t = re.sub(r"<tbody>.*?</tbody>", lambda b: re.sub(r"<tr>.*?</tr>", linha, b[0], flags=re.S), t, flags=re.S)
+        for a, b in (("<table", '<table role="table"'), ("<thead>", '<thead role="rowgroup">'), ("<tbody>", '<tbody role="rowgroup">'), ("<tr>", '<tr role="row">'),
+                     ('<th scope="row">', '<th scope="row" role="rowheader">'), ("<th>", '<th role="columnheader">')):
+            t = t.replace(a, b)
+        return t
+    return re.sub(r"<table.*?</table>", uma, corpo, flags=re.S)
+
+
+def slug(t: str) -> str:
+    t = unicodedata.normalize("NFD", html.unescape(re.sub(r"<[^>]+>", "", t))).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:60].rstrip("-")
+
+
+def ids_faq(corpo: str) -> str:
+    """Cada pergunta ganha um endereço próprio (/perguntas/#quanto-custa), para mandar o link da resposta."""
+    return re.sub(r"<details><summary>(.*?)</summary>", lambda m: f'<details id="{slug(m[1])}"><summary>{m[1]}</summary>', corpo, flags=re.S)
+
+
+def folha(meta: dict, n: int, total: int) -> str:
+    """Carimbo com o índice da página, a partir de 'nesta: #id=Texto | #id=Texto' no cabeçalho do arquivo."""
+    itens = [x.strip().split("=", 1) for x in meta.get("nesta", "").split("|") if "=" in x]
+    if not itens:
+        return ""
+    lis = "".join(f'<a href="{html.escape(h)}"><i>{i}</i>{html.escape(t)}</a>' for i, (h, t) in enumerate(itens, 1))
+    return f'<nav class="folha" aria-label="Nesta página"><p><b>Nesta página</b><span>folha {n} de {total}</span></p>{lis}</nav>'
 
 
 def vendedor() -> dict:
@@ -132,7 +178,10 @@ def montar() -> int:
         arq.write_bytes(trocar_bloco(t, curto).encode("utf-8"))
     ano = dt.date.today().year
     rotas = ["/"]
-    for arq in sorted((RAIZ / "_paginas").glob("*.html")):
+    paginas = sorted((RAIZ / "_paginas").glob("*.html"))
+    ordem = [r.strip("/") for r, _ in ABAS]
+    folhas = sorted((p.stem for p in paginas), key=lambda x: ordem.index(x) if x in ordem else 99)
+    for arq in paginas:
         try:
             meta, corpo = ler(arq)
             corpo = trocar_bloco(corpo, completo)
@@ -140,7 +189,10 @@ def montar() -> int:
             abas = "".join(f'<a href="{r}"{" aria-current=\"page\"" if r == rota else ""}>{t}</a>' for r, t in ABAS)
             abas_rod = "".join(f'<a href="{r}">{t}</a>' for r, t in ABAS)
             esc = {k: html.escape(v, quote=True) for k, v in meta.items()}
-            pag = (TOPO.format(titulo=esc["titulo"], desc=esc["descricao"], dominio=DOMINIO, rota=rota, abas=abas, ld=dados_faq(corpo))
+            ld = dados_faq(corpo)
+            css = f'<link rel="stylesheet" href="/{esc["css"]}">\n' if meta.get("css") else ""  # estilo só desta página
+            corpo = ids_faq(tabelas(corpo)).replace("<!--folha-->", folha(meta, folhas.index(arq.stem) + 1, len(folhas)))
+            pag = (TOPO.format(titulo=esc["titulo"], desc=esc["descricao"], dominio=DOMINIO, rota=rota, abas=abas, ld=ld, css=css, vcss=VCSS)
                    + corpo.strip() + "\n"
                    + RODAPE.format(abas_rod=abas_rod, zap=ZAP, ano=ano, rota=arq.stem))
             saida = RAIZ / arq.stem / "index.html"

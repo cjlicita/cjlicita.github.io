@@ -1,154 +1,67 @@
-/* "Por dentro": mostra o Radar trabalhando com dados públicos reais do PNCP (ponte Supabase, chave só de leitura).
-   Sem rede ou sem dados: usa a foto embutida (SNAP) e avisa a data. Nunca mostra cliente. */
+/* "Por dentro": o Radar trabalhando, com dados públicos do PNCP (obras.js, rota /vitrine: totais por estado e uma obra de demonstração por estado).
+   Sem rede ou sem dados: usa a foto embutida (SNAP), com a data dela na tela. Nunca mostra cliente. */
 (function () {
   'use strict';
-  var URL_P = 'https://ushpqjrbxicnmsvobpnl.supabase.co/rest/v1/';
-  var KEY = 'sb_publishable_eC3eg6R9GswbMee6IQpe6g_CtTvUfIq';
-  var DUR = 7000;
-  var SNAP = { // levantamento do Radar em 10/12/2026 (usado só se a consulta falhar)
-    uf: [{ uf: 'SP', licitacoes: 33, valor_total: 48932109, cidades: 23 }, { uf: 'RJ', licitacoes: 36, valor_total: 44382025, cidades: 20 },
-         { uf: 'MG', licitacoes: 24, valor_total: 21459023, cidades: 19 }, { uf: 'ES', licitacoes: 6, valor_total: 8362747, cidades: 5 }],
-    ed: [
-      { municipio: 'Teresópolis', uf: 'RJ', orgao: 'MUNICIPIO DE TERESOPOLIS', modalidade: 'Concorrência - Eletrônica', objeto: 'Construção da creche Tipo 2 (FNDE/Proinfância), com projeto executivo', valor_estimado: 4889116, propostas_ate: '2027-01-25T14:00:00+00:00', alertas: [] },
-      { municipio: 'Boracéia', uf: 'SP', orgao: 'MUNICIPIO DE BORACEIA', modalidade: 'Concorrência', objeto: 'Obra de infraestrutura urbana: implantação de avenida projetada', valor_estimado: 4307280.92, propostas_ate: '2026-12-22T12:00:00+00:00', alertas: ['prevê visita técnica (facultativa)'] },
-      { municipio: 'Ecoporanga', uf: 'ES', orgao: 'MUNICIPIO DE ECOPORANGA', modalidade: 'Concorrência', objeto: 'Urbanização da avenida beira-rio', valor_estimado: 3183492.29, propostas_ate: '2026-12-15T10:00:00+00:00', alertas: ['atestados exigem 40% do quantitativo (conferir acervo)', 'exige patrimônio líquido mínimo de 5% do valor estimado (≈ R$ 159.175)'] },
-      { municipio: 'Juiz de Fora', uf: 'MG', orgao: 'EMPRESA BRASILEIRA DE SERVICOS HOSPITALARES - EBSERH', modalidade: 'Pregão - Eletrônico', objeto: 'Recuperação de fachadas', valor_estimado: 2298710.14, propostas_ate: '2026-12-16T12:00:00+00:00', alertas: [] }
-    ],
-    em: '2026-12-10T15:21:20+00:00'
+  const C = window.CJ_OBRAS, raiz = document.getElementById('por-dentro'); if (!C || !raiz) return;
+  const DUR = 8000, $ = i => document.getElementById(i), { esc, pl, grande, sp, dm } = C;
+  const SNAP = { // levantamento de 30/12/2026
+    em: '2026-12-30T09:30:00Z', estados: { RJ: { total: 43, soma: 698135111, cidades: 17 }, SP: { total: 205, soma: 1511611386, cidades: 111 }, MG: { total: 204, soma: 1932706668, cidades: 127 }, ES: { total: 30, soma: 635229370, cidades: 19 } },
+    amostra: [
+      { m: 'Resende', uf: 'RJ', d: 'Reforma de praça', org: 'MUNICIPIO DE RESENDE', mod: 'Pregão - Eletrônico', v: 1454699.49, fecha: '2027-01-19T15:00:00Z', al: ['visita técnica obrigatória (confirmar data)', 'exige patrimônio líquido mínimo de 10% do valor estimado (≈ R$ 145.470)', 'garantia de proposta de 1%'] },
+      { m: 'São Paulo', uf: 'SP', d: 'Iluminação', org: 'SECRETARIA MUNICIPAL DE ESPORTES E LAZER', mod: 'Concorrência - Eletrônica', v: 1499982.52, fecha: '2027-02-05T13:30:00Z', al: ['prevê visita técnica (facultativa)'] },
+      { m: 'Iapu', uf: 'MG', d: 'Construção de centro de assistência social', org: 'MUNICIPIO DE IAPU', mod: 'Concorrência - Eletrônica', v: 1148974.84, fecha: '2027-01-13T15:59:00Z', al: [] },
+      { m: 'Santa Leopoldina', uf: 'ES', d: 'Pavimentação de vias', org: 'MUNICIPIO DE SANTA LEOPOLDINA', mod: 'Concorrência - Eletrônica', v: 1282180.2, fecha: '2027-01-14T12:00:00Z', al: [] }]
   };
-  var TIPOS = [[/creche/i, 'Construção de creche'], [/\bUBS\b|unidade b[aá]sica de sa[uú]de/i, 'Construção de UBS'],
-    [/escola|unidade escolar|sala de aula/i, 'Obra em escola'], [/fachada/i, 'Recuperação de fachadas'],
-    [/avenida/i, 'Abertura de avenida'], [/beira.?rio|orla/i, 'Urbanização de orla'], [/quadra/i, 'Quadra coberta'],
-    [/pavimenta|asfalt|recapeamento/i, 'Pavimentação'], [/drenagem|galeria pluvial/i, 'Drenagem'],
-    [/conten[cç][aã]o|encosta|muro de arrimo/i, 'Contenção de encosta'], [/ponte|viaduto/i, 'Ponte / viaduto'],
-    [/habitacion|unidades habitacionais|casas/i, 'Habitação popular'], [/acesso vi[aá]rio|estrada|rodovia/i, 'Acesso viário'],
-    [/reforma|amplia[cç][aã]o/i, 'Reforma e ampliação'], [/saneamento|esgoto|abastecimento de [aá]gua/i, 'Saneamento']];
-
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
-  function fisica(o) { for (var i = 0; i < TIPOS.length; i++) if (TIPOS[i][0].test(o)) return true; return false; }
-  function tipo(o, org) { if (org && /DESENVOLVIMENTO DA EDUCACAO/i.test(org)) return 'Obras em escolas estaduais'; for (var i = 0; i < TIPOS.length; i++) if (TIPOS[i][0].test(o)) return TIPOS[i][1]; o = String(o || ''); return o.length > 46 ? o.slice(0, 44).replace(/\s\S*$/, '') + '…' : o; }
-  function cap(s) { return String(s || '').toLowerCase().replace(/(^|[\s(/-])(\S)/g, function (m, a, b) { return a + b.toUpperCase(); }).replace(/\b(De|Da|Do|Das|Dos|E)\b/g, function (m) { return m.toLowerCase(); }); }
+  const cap = s => String(s || '').toLowerCase().replace(/[_\s]+/g, ' ').replace(/(^|[\s(/-])(\S)/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(De|Da|Do|Das|Dos|E)\b/g, m => m.toLowerCase()).trim();
   function orgao(e) {
-    var o = String(e.orgao || '');
-    if (/^MUNIC[IÍ]PIO DE|^PREFEITURA/i.test(o)) return 'Prefeitura de ' + e.municipio;
-    if (/DESENVOLVIMENTO DA EDUCACAO/i.test(o)) return 'FDE (Governo de SP)';
-    if (/EBSERH|SERVICOS HOSPITALARES/i.test(o)) return 'Ebserh (federal) · ' + e.municipio;
-    if (/^ESTADO D|SECRETARIA DE ESTADO|GOVERNO DO ESTADO/i.test(o)) return 'Governo do Estado · ' + e.uf;
-    return cap(o).slice(0, 60) + ' · ' + e.municipio;
+    if (/^(FUNDO )?MUNIC[IÍ]P|^PREFEITURA/i.test(e.org)) return 'Prefeitura de ' + e.m;
+    if (/^ESTADO D|SECRETARIA DE ESTADO|GOVERNO DO ESTADO/i.test(e.org)) return 'Governo do Estado, ' + e.uf;
+    return cap(e.org).replace(/ - \w+$|( Seme)$/, '').slice(0, 60);
   }
-  function mi(v) { v = +v || 0; return v >= 1e6 ? 'R$ ' + (v / 1e6).toFixed(1).replace('.', ',') + ' mi' : 'R$ ' + Math.round(v / 1e3) + ' mil'; }
-  function reais(v) { return 'R$ ' + Math.round(+v || 0).toLocaleString('pt-BR'); }
-  function dia(iso) { var d = new Date(iso); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2); }
-  function dias(iso) { return Math.max(0, Math.ceil((new Date(iso) - Date.now()) / 864e5)); }
+  const mil = v => v >= 1e6 ? 'R$ ' + (v / 1e6).toFixed(1).replace('.', ',') + ' mi' : 'R$ ' + Math.round(v / 1e3) + ' mil';
+  const modo = m => String(m).split(' - ')[0].toLowerCase() + (/eletr/i.test(m) ? ' eletrônic' + (/^preg/i.test(m) ? 'o' : 'a') : /presenc/i.test(m) ? ' presencial' : '');
 
-  function get(path) {
-    var c = new AbortController(); var t = setTimeout(function () { c.abort(); }, 12000);
-    return fetch(URL_P + path, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY }, signal: c.signal })
-      .then(function (r) { clearTimeout(t); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  function montar(est, am, em, agora) {
+    const u = Object.keys(est).filter(k => est[k].total).sort((a, b) => est[b].total - est[a].total), soma = k => u.reduce((a, x) => a + (+est[x][k] || 0), 0), mx = Math.max(...u.map(x => est[x].total));
+    const val = soma('soma'), dias = e => Math.max(0, Math.ceil((Date.parse(e.fecha) - agora) / C.DIA)), ate = e => dm(sp(Date.parse(e.fecha)));
+    $('heroTot').textContent = soma('total');
+    $('pdTot').innerHTML = soma('total') + '<small>obras abertas</small>';
+    $('pdTotV').textContent = (val >= 1e9 ? 'R$ ' + (val / 1e9).toFixed(1).replace('.', ',') + ' bilhões' : 'R$ ' + Math.round(val / 1e6) + ' milhões') + ' somados, em ' + soma('cidades') + ' cidades.';
+    $('pdUf').innerHTML = u.map(x => `<div class="pdu"><b>${x}</b><div class="t"><i data-w="${Math.round(100 * est[x].total / mx)}"></i></div><span>${est[x].total} · ${grande(est[x].soma)}</span></div>`).join('');
+    const vivos = am.filter(e => dias(e) >= 3), l = vivos.length ? vivos : am, d = l.filter(e => e.al.length && dias(e) >= 5)[0] || l[0], n = dias(d);
+    $('pdLista').innerHTML = [d].concat(l.filter(e => e !== d)).map(e => `<div class="item${e === d ? ' dest' : ''}"><div class="o">${esc(e.d)}, ${esc(e.m)}/${e.uf}</div><div class="v">${mil(e.v)}</div><div class="s">${esc(orgao(e))} · ${esc(modo(e.mod))}</div><div class="d">até ${ate(e)} · ${pl(dias(e), 'dia', 'dias')}</div></div>`).join('');
+    $('pdTit').textContent = d.d + ', ' + d.m + '/' + d.uf; $('pdOrg').textContent = orgao(d) + ' · ' + modo(d.mod);
+    $('pdCampos').innerHTML = `<div class="campo"><small>Valor estimado</small><b>R$ ${Math.round(d.v).toLocaleString('pt-BR')}</b></div><div class="campo"><small>Proposta até</small><b>${ate(d)}</b></div><div class="campo"><small>Tempo</small><b>${pl(n, 'dia', 'dias')}</b></div>`;
+    $('pdAl').innerHTML = (d.al.length ? d.al : ['nenhuma exigência fora do comum no resumo do edital']).map(a => `<div class="alerta"><i>!</i><span>${esc(a[0].toUpperCase() + a.slice(1))}</span></div>`).join('');
+    const vis = d.al.some(a => /visita/i.test(a)), pat = d.al.some(a => /patrim/i.test(a));
+    $('pdPar').innerHTML = '<b>Leitura rápida:</b> ' + (n <= 7 ? 'prazo curto, só vale com os atestados à mão. ' : 'dá tempo de orçar com calma. ') + (vis ? 'Marque logo a visita técnica, porque a agenda do órgão enche. ' : '') + (pat ? 'Confira o patrimônio líquido antes de gastar com orçamento.' : 'Próximo passo: conferir se os atestados cobrem as parcelas de maior valor.');
+    $('pdV1').textContent = dm(sp(em)); $('pdV2').textContent = 'Proposta até ' + ate(d) + '. Se o órgão mudar a data, a planilha atualiza e você recebe o aviso.';
+    $('pdFonte').innerHTML = `Obras e valores reais do PNCP, no levantamento de <b>${dm(sp(em))}</b>, com 7 dias ou mais de prazo. Valores estimados pelos órgãos.`;
+    if (raiz.querySelector('.cena').classList.contains('on')) barras();
   }
+  const barras = () => setTimeout(() => raiz.querySelectorAll('.pdu .t i').forEach(x => { x.style.width = x.dataset.w + '%'; }), 60);
 
-  function escolher(ed) {
-    var bons = ed.filter(function (e) { return dias(e.propostas_ate) >= 3; });
-    var fis = bons.filter(function (e) { return fisica(e.objeto); });
-    var dest = fis.filter(function (e) { return (e.alertas || []).length && dias(e.propostas_ate) >= 5; })[0] || fis[0] || bons[0] || ed[0];
-    var lista = [dest], ufs = {}; ufs[dest.uf] = 1;
-    bons.forEach(function (e) { if (lista.length < 4 && !ufs[e.uf]) { ufs[e.uf] = 1; lista.push(e); } });
-    bons.forEach(function (e) { if (lista.length < 4 && lista.indexOf(e) < 0) lista.push(e); });
-    return { dest: dest, lista: lista };
-  }
-
-  function montar(uf, ed, em, aoVivo) {
-    var tot = uf.reduce(function (a, u) { return a + u.licitacoes; }, 0);
-    var val = uf.reduce(function (a, u) { return a + (+u.valor_total || 0); }, 0);
-    var cid = uf.reduce(function (a, u) { return a + u.cidades; }, 0);
-    var max = Math.max.apply(null, uf.map(function (u) { return u.licitacoes; }));
-    uf.sort(function (a, b) { return b.licitacoes - a.licitacoes; });
-    $('#pdTot').innerHTML = tot + '<small>obras abertas</small>';
-    $('#pdTotV').textContent = mi(val).replace(' mi', ' milhões') + ' somados em ' + cid + ' cidades de RJ, SP, MG e ES.';
-    $('#pdUf').innerHTML = uf.map(function (u) {
-      return '<div class="pdu"><b>' + esc(u.uf) + '</b><div class="t"><i data-w="' + Math.round(100 * u.licitacoes / max) + '"></i></div><span>' + u.licitacoes + ' · ' + mi(u.valor_total) + '</span></div>';
-    }).join('');
-
-    var esc_ = escolher(ed), d = esc_.dest;
-    $('#pdLista').innerHTML = esc_.lista.map(function (e) {
-      var n = dias(e.propostas_ate);
-      return '<div class="item' + (e === d ? ' dest' : '') + '"><div class="o">' + esc(tipo(e.objeto, e.orgao)) + ' · ' + esc(e.municipio) + '-' + esc(e.uf) + '</div>' +
-        '<div class="v">' + mi(e.valor_estimado) + '</div><div class="s">' + esc(orgao(e)) + ' · ' + esc(e.modalidade) + '</div>' +
-        '<div class="d' + (n <= 5 ? ' q' : '') + '">até ' + dia(e.propostas_ate) + ' · ' + n + ' dias</div></div>';
-    }).join('');
-
-    var n = dias(d.propostas_ate), al = (d.alertas || []);
-    $('#pdTit').textContent = tipo(d.objeto, d.orgao) + ' · ' + d.municipio + '-' + d.uf;
-    $('#pdOrg').textContent = orgao(d) + ' · ' + d.modalidade;
-    $('#pdCampos').innerHTML =
-      '<div class="campo"><small>Valor estimado</small><b>' + reais(d.valor_estimado) + '</b></div>' +
-      '<div class="campo"><small>Propostas até</small><b>' + dia(d.propostas_ate) + '</b></div>' +
-      '<div class="campo"><small>Tempo</small><b>' + n + ' dias</b></div>';
-    $('#pdAl').innerHTML = (al.length ? al : ['nenhuma exigência fora do comum encontrada no resumo do edital']).map(function (a) {
-      return '<div class="alerta"><i>!</i><span>' + esc(a.charAt(0).toUpperCase() + a.slice(1)) + '</span></div>';
-    }).join('');
-    var visita = al.some(function (a) { return /visita/i.test(a); });
-    var pl = al.filter(function (a) { return /patrim/i.test(a); })[0];
-    $('#pdPar').innerHTML = '<b>Leitura rápida:</b> ' +
-      (n <= 7 ? 'prazo curto, ' + n + ' dias: só vale se você já tem os atestados à mão. ' : n + ' dias até a proposta: dá tempo de orçar com calma. ') +
-      (visita ? 'Tem visita técnica: marque logo, porque a agenda do órgão enche. ' : '') +
-      (pl ? 'Confira o seu patrimônio líquido antes de gastar com orçamento.' : 'Próximo passo: conferir se os seus atestados cobrem as parcelas de maior valor.');
-
-    $('#pdV1').textContent = dia(em) + ' · ' + 'Situação no PNCP: aberta (conferido)';
-    $('#pdV2').textContent = 'Prazo de proposta: ' + dia(d.propostas_ate) + '. Se o órgão mudar a data, a planilha atualiza e você recebe o aviso.';
-    $('#pdFonte').innerHTML = (aoVivo ? 'Dados <b>reais</b>, ao vivo' : 'Dados <b>reais</b>') + ' do PNCP · levantamento do Radar em <b>' + dia(em) + '</b> · valores estimados pelos órgãos';
-  }
-
-  // número do topo do site: só o de agora; se a consulta falhar, o da foto com a data dela
-  function topo(uf, data) {
-    var n = $('#heroTot'), t = $('#heroTotL'); if (!n) return;
-    n.textContent = uf.reduce(function (a, u) { return a + u.licitacoes; }, 0);
-    if (t && data) t.innerHTML = 'obras com proposta aberta em ' + data + '<br>no PNCP (RJ, SP, MG e ES)';
-  }
-
-  function iniciarPalco(raiz) {
-    var passos = [].slice.call(raiz.querySelectorAll('.pdpi')), cenas = [].slice.call(raiz.querySelectorAll('.cena'));
-    var i = 0, tm = null, auto = true, visivel = false;
-    function ir(k) {
-      i = (k + passos.length) % passos.length;
-      passos.forEach(function (p, j) { p.setAttribute('aria-selected', j === i ? 'true' : 'false'); var b = p.querySelector('.bar'); if (b) { b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; } });
-      cenas.forEach(function (c, j) { c.classList.toggle('on', j === i); });
-      if (i === 0) setTimeout(function () { [].forEach.call(raiz.querySelectorAll('.pdu .t i'), function (x) { x.style.width = x.getAttribute('data-w') + '%'; }); }, 60);
-      clearTimeout(tm); if (auto && visivel) tm = setTimeout(function () { ir(i + 1); }, DUR);
-    }
-    passos.forEach(function (p, j) {
-      p.addEventListener('click', function () { auto = false; raiz.classList.add('pausado'); ir(j); });
-      p.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.click(); } });
-    });
+  function palco() {
+    const ps = [...raiz.querySelectorAll('.pdpi')], cs = [...raiz.querySelectorAll('.cena')], bt = $('pdPausa'); let i = 0, tm = 0, auto = !matchMedia('(prefers-reduced-motion:reduce)').matches, vis = false;
     raiz.style.setProperty('--dur', DUR / 1000 + 's');
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; if (visivel && auto) ir(i); else clearTimeout(tm); }, { threshold: .35 }).observe(raiz.querySelector('.palco'));
-    } else { visivel = true; ir(0); }
+    function ir(k, foco) {
+      i = (k + ps.length) % ps.length;
+      ps.forEach((p, j) => { p.setAttribute('aria-selected', j === i); p.tabIndex = j === i ? 0 : -1; const u = p.querySelector('u'); u.style.animation = 'none'; void u.offsetWidth; u.style.animation = ''; });
+      cs.forEach((c, j) => c.classList.toggle('on', j === i)); if (!i) barras(); if (foco) ps[i].focus();
+      $('pdDiz').textContent = ps[i].querySelector('span').textContent;
+      clearTimeout(tm); if (auto && vis) tm = setTimeout(() => ir(i + 1), DUR);
+    }
+    function para(sim) { auto = !sim; raiz.classList.toggle('pausado', sim); bt.textContent = sim ? 'Passar sozinho' : 'Pausar'; clearTimeout(tm); if (auto) ir(i); }
+    ps.forEach((p, j) => p.addEventListener('click', () => { if (auto) para(true); ir(j); }));
+    raiz.querySelector('.pdp').addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); if (auto) para(true); ir(i + d, true); } });
+    bt.addEventListener('click', () => para(auto)); if (!auto) para(true);
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && auto) ir(i); else clearTimeout(tm); }, { threshold: .3 }).observe(raiz.querySelector('.palco'));
     ir(0);
   }
 
-  function zap() {
-    var de = (new URLSearchParams(location.search).get('de') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 20);
-    var t = 'Olá! Vi no site como o Radar funciona por dentro e quero ver as obras abertas do meu estado.' + (de ? ' (' + de + ')' : '') + ' [DENTRO]';
-    $('#pdZap').href = 'https://wa.me/5524988176659?text=' + encodeURIComponent(t);
-  }
-
-  function go() {
-    var raiz = document.getElementById('por-dentro'); if (!raiz) return;
-    zap();
-    montar(SNAP.uf.slice(), SNAP.ed.slice(), SNAP.em, false);
-    iniciarPalco(raiz);
-    var hoje = new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10);
-    Promise.all([
-      get('resumo_por_uf?select=uf,licitacoes,valor_total,cidades,levantado_em'),
-      get('editais_abertos?select=municipio,uf,orgao,modalidade,objeto,valor_estimado,propostas_ate,alertas,levantado_em&propostas_ate=gte.' + hoje + '&order=valor_estimado.desc&limit=40')
-    ]).then(function (r) {
-      var uf = r[0], ed = r[1];
-      if (!uf.length || !ed.length) throw new Error('sem dados');
-      montar(uf, ed, ed[0].levantado_em || uf[0].levantado_em, true); topo(uf, '');
-      if (raiz.querySelector('.cena.on') === raiz.querySelector('.cena')) [].forEach.call(raiz.querySelectorAll('.pdu .t i'), function (x) { x.style.width = x.getAttribute('data-w') + '%'; });
-    }).catch(function (e) { topo(SNAP.uf, dia(SNAP.em)); if (window.console) console.warn('por dentro: usando a foto de 10/12 (' + e.message + ')'); });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  const t0 = Date.parse(SNAP.em); montar(SNAP.estados, SNAP.amostra, t0, t0); palco();
+  C.vitrine().then(v => { const e = v.estados, ok = Object.keys(e).some(k => e[k].total); if (!ok) throw new Error('sem dados'); montar(e, v.amostra.length ? v.amostra : SNAP.amostra, v.em ? +v.em + 108e5 : Date.now(), Date.now()); })
+    .catch(e => { $('heroTotL').textContent = 'obras com proposta aberta em ' + dm(sp(t0)) + ' (RJ, SP, MG e ES)'; console.warn('por dentro: usando a foto de ' + dm(sp(t0)), e.message); });
+  $('cmpT').addEventListener('click', e => { raiz.querySelector('.tabw').classList.add('tudo'); e.target.setAttribute('aria-expanded', 'true'); e.target.hidden = true; });
+  const z = $('pdZap'); z.href = z.href.split('?')[0] + '?text=' + encodeURIComponent('Olá! Vi no site como o Radar funciona por dentro e quero ver as obras abertas do meu estado.' + (window.CJ_DE ? ' (' + window.CJ_DE + ')' : '') + ' [DENTRO]');
 })();
